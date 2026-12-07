@@ -317,6 +317,43 @@ let code = null;
     String(r2.headers.get("subscription-userinfo")));
 }
 
+// manual used amount: hand-filled used is served as the download
+// counter when the source reports no usage of its own, and a
+// regenerate with a new used value updates the stored record
+{
+  const linkNodes =
+    "ss://YWVzLTI1Ni1nY206cHc@jp1.example.com:8388#JP01";
+  const r = await shorten({ target: "clash", url: linkNodes,
+    traffic: "100G", used: "20G" });
+  const code = (await r.text()).split("/").pop();
+  const g = await call("/m/" + code);
+  check("manual used header",
+    g.headers.get("subscription-userinfo") ===
+      "upload=0; download=20000000000; total=100000000000",
+    String(g.headers.get("subscription-userinfo")));
+  const r2 = await shorten({ target: "clash", url: linkNodes,
+    traffic: "100G", used: "30G" });
+  const code2 = (await r2.text()).split("/").pop();
+  check("manual used update reuses code", code2 === code,
+    `${code2} vs ${code}`);
+  const g2 = await call("/m/" + code);
+  check("manual used updated header",
+    g2.headers.get("subscription-userinfo") ===
+      "upload=0; download=30000000000; total=100000000000",
+    String(g2.headers.get("subscription-userinfo")));
+  const r3 = await shorten({ target: "clash", url: linkNodes,
+    traffic: "100G", used: "30G", expire: "2027-01-01" });
+  const code3 = (await r3.text()).split("/").pop();
+  check("manual expire reuses code", code3 === code,
+    `${code3} vs ${code}`);
+  const g3 = await call("/m/" + code);
+  check("manual expire header",
+    g3.headers.get("subscription-userinfo") ===
+      "upload=0; download=30000000000; total=100000000000; " +
+      "expire=1798819199",
+    String(g3.headers.get("subscription-userinfo")));
+}
+
 // (d) custom code: first come first served, conflict is a 409
 {
   const r1 = await shorten({
