@@ -597,6 +597,21 @@ let code = null;
     `${crossed} crossed`);
 }
 
+// ------------------------------------------ skeleton empty-fallback
+// EVERY group in the bundled clash skeleton must carry an explicit
+// empty-fallback. A group without one makes the core fall back to
+// COMPATIBLE (= a direct connection) when its member list empties at
+// runtime; for the chain tier groups (\u26d3 \u51fa\u53e3\u4f18\u9009 /
+// \u26d3 \u5165\u53e3\u4f18\u9009) that silently turns chained traffic
+// into a direct leak (T569).
+{
+  const missing = (skeletonClash["proxy-groups"] || [])
+    .filter((g) => !g || !g["empty-fallback"])
+    .map((g) => g && g.name);
+  check("every skeleton group carries empty-fallback",
+    missing.length === 0, missing.join(","));
+}
+
 console.log(failures === 0
   ? "SMOKE OK — all assertions passed"
   : `SMOKE FAILED — ${failures} assertion(s) failed`);

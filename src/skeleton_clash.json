@@ -338,6 +338,7 @@
       "lazy": false,
       "timeout": 5000,
       "max-failed-times": 3,
+      "empty-fallback": "REJECT",
       "proxies": [
         "@EXITS@"
       ]
@@ -351,6 +352,7 @@
       "lazy": false,
       "timeout": 5000,
       "max-failed-times": 3,
+      "empty-fallback": "REJECT",
       "proxies": [
         "@ENTRIES@"
       ]
