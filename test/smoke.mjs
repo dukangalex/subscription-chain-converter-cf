@@ -476,8 +476,9 @@ let code = null;
     byName["日本"].proxies[0] === "日本-自动选择");
   check("plain clash region groups rank first in the list",
     groups[0]?.name === "日本-自动选择" && groups[1]?.name === "日本");
-  check("plain clash regions lead the default group",
-    byName["默认代理"]?.proxies?.[0] === "日本");
+  check("plain clash auto-pick leads the default group",
+    byName["默认代理"]?.proxies?.[0] === "自动选择" &&
+    byName["默认代理"]?.proxies?.[1] === "日本");
   check("plain clash info node proves no region", !byName["英国"]);
   const r2 = await shorten({ target: "singbox", url: nodes });
   const scode = (await r2.text()).split("/").pop();
@@ -494,8 +495,10 @@ let code = null;
   check("plain sing-box region groups rank first among groups",
     (doc2.outbounds || []).findIndex((o) => o.tag === "日本-自动选择") <
     (doc2.outbounds || []).findIndex((o) => o.tag === "默认代理"));
-  check("plain sing-box regions lead the default group",
-    tags["默认代理"]?.outbounds?.[0] === "日本");
+  check("plain sing-box auto-pick leads the default group",
+    tags["默认代理"]?.outbounds?.[0] === "自动选择" &&
+    tags["默认代理"]?.default === "自动选择" &&
+    tags["默认代理"]?.outbounds?.[1] === "日本");
 }
 
 // ------------------------------------------ mrs behavior mapping
