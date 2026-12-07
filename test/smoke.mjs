@@ -154,6 +154,22 @@ globalThis.fetch = async (url) => {
     }
     return worker.fetch(new Request(u, { method: "POST" }), target, ctx);
   }
+  if (u.startsWith("https://sub.test/plan")) {
+    // Source subscription carrying its own usage counters: the
+    // converter must relay them on the converted subscription.
+    const body = Buffer.from(
+      "ss://YWVzLTI1Ni1nY206cHc@jp1.example.com:8388#JP01", "utf8"
+    ).toString("base64");
+    return new Response(body, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/plain",
+        "subscription-userinfo":
+          "upload=1000; download=2000; total=100000000000; " +
+          "expire=1893456000",
+      },
+    });
+  }
   if (u.startsWith("https://dns.alidns.com/resolve")) {
     // Canned DNS HTTPS answer in the shape _fetch_ech_config parses.
     return Response.json({
@@ -279,6 +295,26 @@ let code = null;
   const text = await r.text();
   check("same content returns the same code",
     text.split("/").pop() === code, text);
+}
+
+// usage relay: a source subscription's own subscription-userinfo
+// counters are re-served on the converted subscription; a manual
+// traffic value overrides only the total
+{
+  const sub = encodeURIComponent("https://sub.test/plan");
+  const r = await call(`/conv?target=clash&url=${sub}`);
+  check("usage relay status 200", r.status === 200, `got ${r.status}`);
+  check("usage relay header",
+    r.headers.get("subscription-userinfo") ===
+      "upload=1000; download=2000; total=100000000000; " +
+      "expire=1893456000",
+    String(r.headers.get("subscription-userinfo")));
+  const r2 = await call(`/conv?target=clash&traffic=50G&url=${sub}`);
+  check("usage relay manual total override",
+    r2.headers.get("subscription-userinfo") ===
+      "upload=1000; download=2000; total=50000000000; " +
+      "expire=1893456000",
+    String(r2.headers.get("subscription-userinfo")));
 }
 
 // (d) custom code: first come first served, conflict is a 409
