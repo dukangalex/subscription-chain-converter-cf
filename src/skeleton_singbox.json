@@ -160,7 +160,7 @@
         "⛓ 出口优选"
       ],
       "interrupt_exist_connections": false,
-      "default": "⛓ 出口优选"
+      "default": "默认代理"
     },
     {
       "type": "selector",
@@ -172,7 +172,7 @@
         "⛓ 出口优选"
       ],
       "interrupt_exist_connections": false,
-      "default": "⛓ 出口优选"
+      "default": "默认代理"
     },
     {
       "type": "selector",
@@ -327,7 +327,7 @@
         "⛓ 出口优选"
       ],
       "interrupt_exist_connections": false,
-      "default": "⛓ 出口优选"
+      "default": "默认代理"
     },
     {
       "type": "selector",
