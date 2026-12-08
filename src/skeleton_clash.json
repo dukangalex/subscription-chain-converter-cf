@@ -16,11 +16,11 @@
       "rule-set:googlefcm"
     ],
     "default-nameserver": [
-      "tls://223.5.5.5#DIRECT",
+      "https://223.5.5.5/dns-query#DIRECT",
       "https://1.12.12.12/dns-query#DIRECT"
     ],
     "proxy-server-nameserver": [
-      "tls://223.5.5.5#DIRECT",
+      "https://223.5.5.5/dns-query#DIRECT",
       "https://doh.pub/dns-query#DIRECT"
     ],
     "nameserver": [

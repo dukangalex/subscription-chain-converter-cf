@@ -1794,9 +1794,13 @@ function assembleSurge(entries, exits) {
     lines.push(`${EXIT_AUTO} = url-test, ${xn.join(", ")}, ` +
       `url=${TEST_URL}, interval=20, tolerance=100`);
   }
+  // T578 (B2): the main select group carries no DIRECT member —
+  // a direct entry may only live in a group with an explicit
+  // direct-traffic purpose, matching the clash/sing-box outputs.
+  // Direct stays reachable through the CN/private rules below.
   lines.push("Proxy = select, " +
     (entries ? `${EXIT_AUTO}, ${ENTRY_AUTO}, ` : "") +
-    `${AUTO_GROUP}, ${all.join(", ")}, DIRECT`);
+    `${AUTO_GROUP}, ${all.join(", ")}`);
   lines.push(`${AUTO_GROUP} = url-test, ${xn.join(", ")}, ` +
     `url=${TEST_URL}, interval=20, tolerance=100`);
   lines.push("", "[Rule]");
@@ -1833,9 +1837,10 @@ function assembleLoon(entries, exits) {
     lines.push(`${EXIT_AUTO} = url-test,${xn.join(",")},` +
       `url=${TEST_URL},interval=20,tolerance=100`);
   }
+  // T578 (B2): no DIRECT member in the main group (see Surge note).
   lines.push("Proxy = select," +
     (entries ? `${CHAIN_GROUP},${EXIT_AUTO},${ENTRY_AUTO},` : "") +
-    `${AUTO_GROUP},${all.join(",")},DIRECT`);
+    `${AUTO_GROUP},${all.join(",")}`);
   lines.push(`${AUTO_GROUP} = url-test,${xn.join(",")},` +
     `url=${TEST_URL},interval=20,tolerance=100`);
   lines.push("", "[Rule]");
@@ -1868,9 +1873,10 @@ function assembleQuanx(entries, exits) {
     lines.push(`url-latency-benchmark=${EXIT_AUTO}, ${xn.join(", ")}, ` +
       "check-interval=20, tolerance=100");
   }
+  // T578 (B2): no direct member in the main group (see Surge note).
   lines.push("static=Proxy, " +
     (entries ? `${EXIT_AUTO}, ${ENTRY_AUTO}, ` : "") +
-    `${AUTO_GROUP}, ${all.join(", ")}, direct`);
+    `${AUTO_GROUP}, ${all.join(", ")}`);
   lines.push(`url-latency-benchmark=${AUTO_GROUP}, ${xn.join(", ")}, ` +
     "check-interval=20, tolerance=100");
   lines.push("", "[filter_local]");

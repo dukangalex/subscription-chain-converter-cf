@@ -210,6 +210,21 @@ function checkRefs(label, defined, groupLines, builtins,
   check(`${label}: all group references resolve`, ok);
 }
 
+
+// T578 (B2): the main select group must not carry a DIRECT/direct
+// member — a direct entry may only live in a group with an explicit
+// direct-traffic purpose. (CN/private rules still target DIRECT;
+// that is the rules layer, not a group membership.)
+function checkMainGroupNoDirect(label, groupLines, kind, builtin) {
+  const main = (groupLines || []).find((l) =>
+    kind === "quanx" ? l.startsWith("static=Proxy") : l.startsWith("Proxy ="));
+  check(`${label}: main group exists`, !!main, (groupLines || []).join(" | "));
+  if (!main) return;
+  const members = groupMembersOf(main, kind);
+  check(`${label}: main group has no ${builtin} member (T578)`,
+    !members.includes(builtin), main);
+}
+
 // ------------------------------------------------------------ plain: surge
 {
   const { status, body } = await conv("surge");
@@ -236,6 +251,7 @@ function checkRefs(label, defined, groupLines, builtins,
   const sections = parseSections(body);
   checkRefs("surge", lines.map((l) => l.split(" = ")[0]),
     sections.get("Proxy Group"), ["DIRECT", "REJECT"]);
+  checkMainGroupNoDirect("surge", sections.get("Proxy Group"), "ini", "DIRECT");
   check("surge: rules intent",
     body.includes("GEOIP,CN,DIRECT") && body.includes("FINAL,Proxy") &&
     body.includes("IP-CIDR,192.168.0.0/16,DIRECT,no-resolve"));
@@ -267,6 +283,7 @@ function checkRefs(label, defined, groupLines, builtins,
   const sections = parseSections(body);
   checkRefs("loon", lines.map((l) => l.split(" = ")[0]),
     sections.get("Proxy Group"), ["DIRECT", "REJECT"]);
+  checkMainGroupNoDirect("loon", sections.get("Proxy Group"), "ini", "DIRECT");
   check("loon: rules intent",
     body.includes("GEOIP,CN,DIRECT") && body.includes("FINAL,Proxy"));
 }
@@ -302,6 +319,7 @@ function checkRefs(label, defined, groupLines, builtins,
   const tags = lines.map((l) => l.match(/, tag=(.+)$/)[1]);
   checkRefs("quanx", tags, sections.get("policy"), ["direct", "reject"],
     "quanx");
+  checkMainGroupNoDirect("quanx", sections.get("policy"), "quanx", "direct");
   check("quanx: filter intent",
     body.includes("geoip, cn, direct") && body.includes("final, Proxy") &&
     body.includes("ip-cidr, 192.168.0.0/16, direct"));
@@ -333,6 +351,7 @@ const chainUrl = (target) =>
   const sections = parseSections(body);
   checkRefs("surge chain", lines.map((l) => l.split(" = ")[0]),
     sections.get("Proxy Group"), ["DIRECT", "REJECT"]);
+  checkMainGroupNoDirect("surge chain", sections.get("Proxy Group"), "ini", "DIRECT");
   console.log("\n----- surge chain sample -----\n" + body);
 }
 
@@ -354,6 +373,7 @@ const chainUrl = (target) =>
   checkRefs("loon chain groups", lines.map((l) => l.split(" = ")[0]),
     sections.get("Proxy Group"), ["DIRECT", "REJECT"], "ini",
     loonChainNames);
+  checkMainGroupNoDirect("loon chain", sections.get("Proxy Group"), "ini", "DIRECT");
   const loonGroupNames = sections.get("Proxy Group")
     .map((l) => groupNameOf(l, "ini"));
   checkRefs("loon chain hops", lines.map((l) => l.split(" = ")[0]),
@@ -391,6 +411,7 @@ const chainUrl = (target) =>
   const tags = lines.map((l) => l.match(/, tag=(.+)$/)[1]);
   checkRefs("quanx chain", tags, sections.get("policy"),
     ["direct", "reject"], "quanx");
+  checkMainGroupNoDirect("quanx chain", sections.get("policy"), "quanx", "direct");
   console.log("\n----- quanx chain sample -----\n" + body);
 }
 
