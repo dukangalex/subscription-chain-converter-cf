@@ -223,6 +223,11 @@ KV 免费层：1 GB 存储、每天 10 万次读、1000 次写。只有 KV 的
   有外观差异。校验过的是解析后的内容相等。
 - **KV 是最终一致**：新建的短链通常立即可读，但个别地区
   传播可能短暂滞后。
+- **DNS 双栈（IPv4+IPv6）**：Clash 国内解析（阿里 / DNSPod，
+  v4+v6 DoH 端点）标 `#DIRECT`，海外解析（Cloudflare / Google，
+  v4+v6）走主选择器，无 fallback；sing-box 为 `prefer_ipv4`，
+  fake-ip 带 `inet6_range`，另有 `dns-cn6` / `dns-remote6`
+  专用服务器。ECH 专用 `ech-dns` 引导保持 IPv4。
 - **ECH**：带 ECH 的条目在生成时从阿里 DNS 的 DoH 拉取
   ECHConfigList 并内联（PEM 标签 `ECH CONFIGS`），另有专用
   的 `ech-dns` 路由兜底。

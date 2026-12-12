@@ -1110,7 +1110,8 @@
       {
         "type": "fakeip",
         "tag": "dns-fakeip",
-        "inet4_range": "198.18.0.0/15"
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "fc00::/18"
       },
       {
         "type": "udp",
@@ -1125,6 +1126,20 @@
         "server": "1.1.1.1",
         "server_port": 53,
         "detour": "默认代理"
+      },
+      {
+        "type": "udp",
+        "tag": "dns-cn6",
+        "server": "2400:3200::1",
+        "server_port": 53,
+        "detour": "direct"
+      },
+      {
+        "type": "tcp",
+        "tag": "dns-remote6",
+        "server": "2606:4700:4700::1111",
+        "server_port": 53,
+        "detour": "默认代理"
       }
     ],
     "rules": [
@@ -1133,6 +1148,16 @@
           "cloudflare-ech.com"
         ],
         "server": "dns-cn"
+      },
+      {
+        "rule_set": [
+          "geosite-cn",
+          "geosite-geolocation-cn"
+        ],
+        "query_type": [
+          "AAAA"
+        ],
+        "server": "dns-cn6"
       },
       {
         "rule_set": [
@@ -1157,7 +1182,7 @@
       }
     ],
     "final": "dns-remote",
-    "strategy": "ipv4_only"
+    "strategy": "prefer_ipv4"
   },
   "inbounds": [
     {

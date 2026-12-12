@@ -260,6 +260,12 @@ fits comfortably in the free tier.
 - **KV is eventually consistent**: a freshly created short link
   is normally readable immediately, but propagation can lag
   briefly in some regions.
+- **DNS is dual-stack (IPv4+IPv6)**: clash domestic resolvers
+  (AliDNS / DNSPod, v4+v6 DoH endpoints) are tagged `#DIRECT`,
+  overseas resolvers (Cloudflare / Google, v4+v6) ride the main
+  selector, with no fallback; sing-box runs `prefer_ipv4` with a
+  fake-ip `inet6_range` and dedicated `dns-cn6` / `dns-remote6`
+  servers. The ECH-dedicated `ech-dns` bootstrap stays IPv4.
 - **ECH**: for ECH-carrying entries, the ECHConfigList is fetched
   from AliDNS DoH at generation time and inlined (PEM label
   `ECH CONFIGS`), with a dedicated `ech-dns` route as fallback.

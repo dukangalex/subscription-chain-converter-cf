@@ -612,6 +612,98 @@ let code = null;
     missing.length === 0, missing.join(","));
 }
 
+// ------------------------------------------ DNS dual-stack (IPv4+IPv6)
+// Generated clash + sing-box configs must carry IPv6 DNS endpoints
+// with the direct/proxy posture intact: domestic resolvers tagged
+// #DIRECT, overseas resolvers tagged #默认代理, no fallback, and
+// sing-box prefer_ipv4 with a fake-ip inet6 range plus dedicated
+// dns-cn6 / dns-remote6 servers.
+{
+  const DOMESTIC = [
+    "https://223.5.5.5/dns-query#DIRECT",
+    "https://1.12.12.12/dns-query#DIRECT",
+    "https://[2400:3200::1]/dns-query#DIRECT",
+    "https://[2402:4e00::]/dns-query#DIRECT",
+  ];
+  const PROXY_SRV = [
+    "https://223.5.5.5/dns-query#DIRECT",
+    "https://doh.pub/dns-query#DIRECT",
+    "https://[2400:3200::1]/dns-query#DIRECT",
+    "https://[2402:4e00::]/dns-query#DIRECT",
+  ];
+  const FOREIGN = [
+    "https://cloudflare-dns.com/dns-query#默认代理",
+    "https://dns.google/dns-query#默认代理",
+    "https://[2606:4700:4700::1111]/dns-query#默认代理",
+    "https://[2001:4860:4860::8888]/dns-query#默认代理",
+  ];
+  const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const nodes =
+    "vless://33333333-3333-3333-3333-333333333333@jp1.example.com:443?security=none#" +
+    encodeURIComponent("🇯🇵 日本 tokyo-1");
+
+  const yamlMod = await import("js-yaml");
+  const yamlLoad = yamlMod.load || (yamlMod.default && yamlMod.default.load);
+  const rc = await shorten({ target: "clash", url: nodes });
+  const ccode = (await rc.text()).split("/").pop();
+  const cdoc = yamlLoad(await (await call("/m/" + ccode)).text());
+  const cdns = cdoc.dns || {};
+  check("dual-stack clash ipv6 on + fake-ip-range6",
+    cdns.ipv6 === true && cdns["fake-ip-range6"] === "2001:2::1/48");
+  check("dual-stack clash default-nameserver v4+v6 #DIRECT",
+    eq(cdns["default-nameserver"], DOMESTIC),
+    JSON.stringify(cdns["default-nameserver"]));
+  check("dual-stack clash proxy-server-nameserver v4+v6 #DIRECT",
+    eq(cdns["proxy-server-nameserver"], PROXY_SRV),
+    JSON.stringify(cdns["proxy-server-nameserver"]));
+  check("dual-stack clash nameserver v4+v6 #默认代理",
+    eq(cdns.nameserver, FOREIGN), JSON.stringify(cdns.nameserver));
+  check("dual-stack clash nameserver-policy cn = domestic",
+    eq(cdns["nameserver-policy"]?.["rule-set:cn"], DOMESTIC));
+  check("dual-stack clash direct-nameserver = domestic",
+    eq(cdns["direct-nameserver"], DOMESTIC));
+  check("dual-stack clash no fallback, respect-rules false",
+    !("fallback" in cdns) && cdns["respect-rules"] === false);
+  // chain output carries the same DNS section
+  const kdoc = yamlLoad(await (await call("/m/" + code)).text());
+  check("dual-stack clash chain dns identical to plain",
+    eq(kdoc.dns, cdns));
+
+  const rs = await shorten({ target: "singbox", url: nodes });
+  const scode = (await rs.text()).split("/").pop();
+  const sdoc = JSON.parse(await (await call("/s/" + scode)).text());
+  const sdns = sdoc.dns || {};
+  const servers = Object.fromEntries(
+    (sdns.servers || []).map((s) => [s.tag, s]));
+  check("dual-stack sing-box strategy prefer_ipv4",
+    sdns.strategy === "prefer_ipv4", String(sdns.strategy));
+  check("dual-stack sing-box fakeip inet6_range",
+    servers["dns-fakeip"]?.inet6_range === "fc00::/18" &&
+    servers["dns-fakeip"]?.inet4_range === "198.18.0.0/15");
+  check("dual-stack sing-box dns-cn6 udp direct",
+    servers["dns-cn6"]?.type === "udp" &&
+    servers["dns-cn6"]?.server === "2400:3200::1" &&
+    servers["dns-cn6"]?.detour === "direct");
+  check("dual-stack sing-box dns-remote6 tcp via 默认代理",
+    servers["dns-remote6"]?.type === "tcp" &&
+    servers["dns-remote6"]?.server === "2606:4700:4700::1111" &&
+    servers["dns-remote6"]?.detour === "默认代理");
+  const rules = sdns.rules || [];
+  const idxCn6 = rules.findIndex((r) => r.server === "dns-cn6" &&
+    eq(r.query_type, ["AAAA"]) &&
+    eq(r.rule_set, ["geosite-cn", "geosite-geolocation-cn"]));
+  const idxCn = rules.findIndex((r) => r.server === "dns-cn" &&
+    eq(r.rule_set, ["geosite-cn", "geosite-geolocation-cn"]));
+  check("dual-stack sing-box CN AAAA rule before CN rule",
+    idxCn6 >= 0 && idxCn > idxCn6, `cn6=${idxCn6} cn=${idxCn}`);
+  check("dual-stack sing-box final + fakeip + HTTPS/SVCB reject kept",
+    sdns.final === "dns-remote" &&
+    rules.some((r) => r.server === "dns-fakeip" &&
+      eq(r.query_type, ["A", "AAAA"])) &&
+    rules.some((r) => r.action === "reject" &&
+      eq(r.query_type, ["HTTPS", "SVCB"])));
+}
+
 console.log(failures === 0
   ? "SMOKE OK — all assertions passed"
   : `SMOKE FAILED — ${failures} assertion(s) failed`);
