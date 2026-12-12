@@ -12,6 +12,13 @@ only from the official sources (MetaCubeX, SagerNet), are mirrored
 into your KV on a daily schedule, and your original subscription
 URLs never leave your account.
 
+Generated Mihomo configurations are aligned with **Mihomo
+v1.19.35**: every emitted field exists in that kernel's config
+schema, `dns.fake-ip-disable-mapping` is pinned to `false`
+(preserving the IP-to-host mapping cache), and the v1.19.35 node
+fields — snell `userkey`, gost-relay `ws`/`ws-opts`, vless xhttp
+`max-receive-buffer-per-stream` — survive conversion.
+
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/dukangalex/subscription-chain-converter-cf)
 

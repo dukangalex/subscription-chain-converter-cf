@@ -7,7 +7,11 @@
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/dukangalex/subscription-chain-converter-cf)
 
 
-一个完全自托管的订阅转换器（Mihomo / Clash 与 sing-box），整体
+一个完全自托管的订阅转换器（Mihomo / Clash 与 sing-box），生成配置对齐
+**Mihomo v1.19.35**（字段均在该内核配置模式内，
+`dns.fake-ip-disable-mapping` 固定为 `false` 保留 IP→域名映射缓存，
+snell `userkey`、gost-relay `ws`/`ws-opts`、vless xhttp
+`max-receive-buffer-per-stream` 等新字段转换不丢失），整体
 运行在**你自己的** Cloudflare 账号上。粘贴节点或订阅链接，即可
 通过不透明的短链接得到链式代理配置（入口一跳 → 出口一跳）。
 规则文件只取官方来源（MetaCubeX、SagerNet），每日镜像进你自己

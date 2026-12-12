@@ -704,6 +704,197 @@ let code = null;
       eq(r.query_type, ["HTTPS", "SVCB"])));
 }
 
+
+// ------------------------------------------ Mihomo v1.19.35 alignment
+// Every emitted top-level / dns / tun / sniffer / profile / ntp /
+// experimental / geox-url / cors field must exist in the v1.19.35
+// RawConfig/RawDNS/... structs (allowlists derived from
+// config/config.go yaml tags); generated dns must equal the
+// skeleton's (the native edition ships a byte-identical skeleton,
+// so this is also the cross-repo differential);
+// fake-ip-disable-mapping is pinned false. Snell userkey,
+// gost-relay ws+ws-opts and vless xhttp
+// max-receive-buffer-per-stream must survive URI/YAML/JSON input
+// into clash output; sing-box (no equivalent) drops those nodes
+// cleanly instead of failing the conversion.
+{
+  const K11935 = {
+    "": ["port", "socks-port", "redir-port", "tproxy-port",
+      "mixed-port", "ss-config", "vmess-config", "inbound-tfo",
+      "inbound-mptcp", "authentication", "skip-auth-prefixes",
+      "lan-allowed-ips", "lan-disallowed-ips", "allow-lan",
+      "bind-address", "mode", "unified-delay", "log-level", "ipv6",
+      "external-controller", "external-controller-routing-mark",
+      "external-controller-pipe", "external-controller-unix",
+      "external-controller-tls", "external-controller-cors",
+      "external-ui", "external-ui-url", "external-ui-name",
+      "external-doh-server", "secret", "interface-name",
+      "routing-mark", "tunnels", "geo-auto-update",
+      "geo-update-interval", "geodata-mode", "geodata-loader",
+      "geosite-matcher", "tcp-concurrent", "find-process-mode",
+      "global-client-fingerprint", "global-ua", "etag-support",
+      "keep-alive-idle", "keep-alive-interval", "disable-keep-alive",
+      "proxy-providers", "rule-providers", "proxies", "proxy-groups",
+      "rules", "sub-rules", "listeners", "hosts", "dns", "ntp",
+      "tun", "tuic-server", "iptables", "experimental", "profile",
+      "geox-url", "sniffer", "tls", "clash-for-android"],
+    dns: ["enable", "prefer-h3", "ipv6", "ipv6-timeout", "use-hosts",
+      "use-system-hosts", "respect-rules", "nameserver", "fallback",
+      "fallback-filter", "fallback-lazy-query", "listen",
+      "listen-routing-mark", "enhanced-mode", "fake-ip-range",
+      "fake-ip-range6", "fake-ip-filter", "fake-ip-filter-mode",
+      "fake-ip-disable-mapping", "fake-ip-ttl", "default-nameserver",
+      "cache-algorithm", "cache-max-size", "nameserver-policy",
+      "proxy-server-nameserver", "proxy-server-nameserver-policy",
+      "direct-nameserver", "direct-nameserver-follow-policy"],
+    tun: ["enable", "device", "stack", "dns-mode", "dns-hijack",
+      "auto-route", "auto-detect-interface", "mtu", "gso",
+      "gso-max-size", "inet6-address", "iproute2-table-index",
+      "iproute2-rule-index", "auto-redirect",
+      "auto-redirect-input-mark", "auto-redirect-output-mark",
+      "auto-redirect-iproute2-fallback-rule-index", "loopback-address",
+      "strict-route", "route-address", "route-address-set",
+      "route-exclude-address", "route-exclude-address-set",
+      "include-interface", "exclude-interface", "include-uid",
+      "include-uid-range", "exclude-uid", "exclude-uid-range",
+      "exclude-src-port", "exclude-src-port-range",
+      "exclude-dst-port", "exclude-dst-port-range",
+      "include-android-user", "include-package", "exclude-package",
+      "include-mac-address", "exclude-mac-address",
+      "endpoint-independent-nat", "udp-timeout", "icmp-timeout",
+      "disable-icmp-forwarding", "congestion-controller",
+      "file-descriptor", "inet4-route-address",
+      "inet6-route-address", "inet4-route-exclude-address",
+      "inet6-route-exclude-address", "recvmsgx", "sendmsgx",
+      "processors-per-channel"],
+    sniffer: ["enable", "override-destination", "sniffing",
+      "force-domain", "skip-src-address", "skip-dst-address",
+      "skip-domain", "port-whitelist", "force-dns-mapping",
+      "parse-pure-ip", "sniff"],
+    profile: ["store-selected", "store-fake-ip"],
+    ntp: ["enable", "server", "port", "interval", "dialer-proxy",
+      "write-to-system"],
+    experimental: ["fingerprints", "quic-go-disable-gso",
+      "quic-go-disable-ecn", "dialer-ip4p-convert"],
+    "geox-url": ["geoip", "mmdb", "asn", "geosite"],
+    "external-controller-cors": ["allow-origins",
+      "allow-private-network"],
+  };
+  const subset = (obj, allowed) =>
+    Object.keys(obj || {}).every((k) => allowed.includes(k));
+  const yamlMod = await import("js-yaml");
+  const yamlLoad = yamlMod.load || (yamlMod.default && yamlMod.default.load);
+  const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const fetchClash = async (items) => {
+    const r = await shorten({ target: "clash", url: items });
+    const c = (await r.text()).split("/").pop();
+    return yamlLoad(await (await call("/m/" + c)).text());
+  };
+
+  check("k11935 skeleton fields subset of v1.19.35 structs",
+    Object.entries(K11935).every(([sec, allowed]) =>
+      subset(sec ? skeletonClash[sec] : skeletonClash, allowed)));
+  check("k11935 skeleton fake-ip-disable-mapping pinned false",
+    skeletonClash.dns["fake-ip-disable-mapping"] === false);
+  check("k11935 skeleton msftncsi spelling corrected",
+    JSON.stringify(skeletonClash).includes("+.msftncsi.com") &&
+    !JSON.stringify(skeletonClash).includes("msftnsci"));
+
+  const yamlIn = [
+    "proxies:",
+    "  - {name: sn-yaml, type: snell, server: sn.example.com, port: 443, psk: p, version: 6, userkey: client-1}",
+    "  - {name: gost-yaml, type: gost-relay, server: relay.example.com, port: 443, udp: true, tls: true, mux: true, ws: true, ws-opts: {path: /ws, headers: {Host: relay.example.com}}}",
+    "  - {name: ss-yaml, type: ss, server: ss.example.com, port: 8388, cipher: aes-256-gcm, password: p}",
+  ].join("\n");
+  const jsonIn = JSON.stringify({ proxies: [
+    { name: "sn-json", type: "snell", server: "sn.example.com",
+      port: 443, psk: "p", version: 6, userkey: "client-1" },
+    { name: "gost-json", type: "gost-relay",
+      server: "relay.example.com", port: 443, ws: true,
+      "ws-opts": { path: "/ws",
+        headers: { Host: "relay.example.com" } } },
+  ] });
+  const uriIn = [
+    "snell://p@sn.example.com:443?version=6&userkey=client-1#sn-uri",
+    "relay+mwss://u:p@relay.example.com:443?path=/ws&host=relay.example.com#gost-uri",
+  ].join("|");
+  for (const [label, items] of [["yaml", yamlIn], ["json", jsonIn],
+                                ["uri", uriIn]]) {
+    const doc = await fetchClash(items);
+    const byType = Object.fromEntries(
+      (doc.proxies || []).map((p) => [p.type, p]));
+    check(`k11935/${label} snell userkey survives`,
+      byType.snell?.userkey === "client-1",
+      JSON.stringify(byType.snell));
+    check(`k11935/${label} gost-relay ws/ws-opts survives`,
+      byType["gost-relay"]?.ws === true &&
+      byType["gost-relay"]?.["ws-opts"]?.path === "/ws" &&
+      byType["gost-relay"]?.["ws-opts"]?.headers?.Host ===
+        "relay.example.com",
+      JSON.stringify(byType["gost-relay"]));
+    if (label === "yaml") {
+      check("k11935/yaml gost-relay mux survives",
+        byType["gost-relay"]?.mux === true);
+      check("k11935 generated fields subset of v1.19.35 structs",
+        Object.entries(K11935).every(([sec, allowed]) =>
+          subset(sec ? doc[sec] : doc, allowed)));
+      check("k11935 generated dns identical to skeleton dns",
+        eq(doc.dns, skeletonClash.dns));
+      check("k11935 generated top-level keys identical to skeleton",
+        eq(Object.keys(doc).sort(),
+           Object.keys(skeletonClash).sort()));
+    }
+  }
+
+  // xhttp window via URI extra and YAML, native-xhttp opt-in path.
+  env.XHTTP_NATIVE = "1";
+  try {
+    const extra = encodeURIComponent(JSON.stringify({
+      maxReceiveBufferPerStream: 8388608,
+      downloadSettings: { maxReceiveBufferPerStream: 0 } }));
+    const xhUri = "vless://00000000-0000-0000-0000-000000000000" +
+      "@x.example.com:443?security=tls&type=xhttp&path=/xh" +
+      "&host=x.example.com&extra=" + extra + "#xh-uri";
+    const xhYaml = [
+      "proxies:",
+      "  - name: xh-yaml",
+      "    type: vless",
+      "    server: x.example.com",
+      "    port: 443",
+      "    uuid: 00000000-0000-0000-0000-000000000000",
+      "    tls: true",
+      "    network: xhttp",
+      "    xhttp-opts: {path: /xh, host: x.example.com, max-receive-buffer-per-stream: 8388608, download-settings: {max-receive-buffer-per-stream: 0}}",
+    ].join("\n");
+    for (const [label, items] of [["uri", xhUri], ["yaml", xhYaml]]) {
+      const doc = await fetchClash(items);
+      const node = (doc.proxies || []).find((p) => p.type === "vless");
+      check(`k11935/xhttp-${label} window survives`,
+        node?.network === "xhttp" &&
+        node?.["xhttp-opts"]?.["max-receive-buffer-per-stream"] ===
+          8388608 &&
+        node?.["xhttp-opts"]?.["download-settings"]
+          ?.["max-receive-buffer-per-stream"] === 0,
+        JSON.stringify(node));
+    }
+  } finally {
+    delete env.XHTTP_NATIVE;
+  }
+
+  // sing-box: no snell/gost-relay equivalent — drop, don't crash.
+  {
+    const r = await shorten({ target: "singbox", url: yamlIn });
+    const c = (await r.text()).split("/").pop();
+    const g = await call("/s/" + c);
+    const doc = JSON.parse(await g.text());
+    const types = new Set((doc.outbounds || []).map((o) => o.type));
+    check("k11935/singbox unsupported nodes dropped cleanly",
+      g.status === 200 && !types.has("snell") &&
+      !types.has("gost-relay") && types.has("shadowsocks"),
+      [...types].join(","));
+  }
+}
+
 console.log(failures === 0
   ? "SMOKE OK — all assertions passed"
   : `SMOKE FAILED — ${failures} assertion(s) failed`);
