@@ -964,6 +964,18 @@ let code = null;
     nodeP?.name === "XH01（已自动改packet-up）" &&
     nodeP?.["xhttp-opts"]?.mode === "packet-up",
     JSON.stringify(nodeP));
+  const xhProxy = xh.replace("path=%2Fxh",
+    "path=" + encodeURIComponent("/proxyip=1.2.3.4?ed=2560"));
+  const rpp = await shorten({ target: "clash", url: xhProxy,
+    xhttp_packet: 1 });
+  const cpp = (await rpp.text()).split("/").pop();
+  const docPP = yamlLoad(await (await call("/m/" + cpp)).text());
+  const nodePP = (docPP.proxies || []).find((p) =>
+    String(p.name || "").startsWith("XH01"));
+  check("xhttp consent normalizes packet-up path",
+    nodePP?.["xhttp-opts"]?.mode === "packet-up" &&
+    nodePP?.["xhttp-opts"]?.path === "/",
+    JSON.stringify(nodePP));
   env.XHTTP_NATIVE = "0";
   try {
     const doc3 = await fetchClash(xh);
