@@ -954,6 +954,16 @@ let code = null;
     link.includes("type=xhttp") && link.includes("mode=stream-up") &&
     decodeURIComponent(link).includes("（stream模式，CF后需packet-up）"),
     link);
+  const rp = await shorten({ target: "clash", url: xh,
+    xhttp_packet: 1 });
+  const cp = (await rp.text()).split("/").pop();
+  const docP = yamlLoad(await (await call("/m/" + cp)).text());
+  const nodeP = (docP.proxies || []).find((p) =>
+    String(p.name || "").startsWith("XH01"));
+  check("xhttp consent rewrites stream to packet-up with mark",
+    nodeP?.name === "XH01（已自动改packet-up）" &&
+    nodeP?.["xhttp-opts"]?.mode === "packet-up",
+    JSON.stringify(nodeP));
   env.XHTTP_NATIVE = "0";
   try {
     const doc3 = await fetchClash(xh);
