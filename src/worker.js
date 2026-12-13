@@ -443,7 +443,7 @@ const PAGE = "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"ut
 // ------------------------------------------------------------ utilities
 // Product version; the page footer shows the same literal — keep the
 // two in step when bumping.
-const VERSION = "1.1.19";
+const VERSION = "1.1.20";
 // Throttle for the first-run rule-mirror auto-fill (per isolate).
 let lastAutoFill = 0;
 const _enc = new TextEncoder();
