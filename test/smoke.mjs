@@ -913,8 +913,10 @@ let code = null;
     "&sni=cdn.example.com&alpn=h2,http/1.1&type=xhttp" +
     "&host=cdn.example.com&path=%2Fxh&mode=stream-up#XH01";
   const doc = await fetchClash(xh);
-  const node = (doc.proxies || []).find((p) => p.name === "XH01");
+  const node = (doc.proxies || []).find((p) =>
+    String(p.name || "").startsWith("XH01"));
   check("xhttp clash native by default, fields preserved",
+    node?.name === "XH01（stream模式，CF后需packet-up）" &&
     node?.network === "xhttp" &&
     node?.["xhttp-opts"]?.mode === "stream-up" &&
     node?.["xhttp-opts"]?.host === "cdn.example.com" &&
@@ -926,7 +928,8 @@ let code = null;
     .replace("mode=stream-up", "mode=packet-up");
   const doc2 = await fetchClash(split);
   const node2 = (doc2.proxies || []).find((p) => p.name === "XH01");
-  check("xhttp splithttp alias parses as xhttp",
+  check("xhttp splithttp alias parses as xhttp, packet-up unmarked",
+    node2?.name === "XH01" &&
     node2?.network === "xhttp" &&
     node2?.["xhttp-opts"]?.mode === "packet-up",
     JSON.stringify(node2));
@@ -947,8 +950,9 @@ let code = null;
   const rawLink = await gv.text();
   const link = rawLink.startsWith("vless://") ? rawLink
     : Buffer.from(rawLink, "base64").toString();
-  check("xhttp v2ray link keeps stated mode",
-    link.includes("type=xhttp") && link.includes("mode=stream-up"),
+  check("xhttp v2ray link keeps stated mode, stream warning marked",
+    link.includes("type=xhttp") && link.includes("mode=stream-up") &&
+    decodeURIComponent(link).includes("（stream模式，CF后需packet-up）"),
     link);
   env.XHTTP_NATIVE = "0";
   try {
