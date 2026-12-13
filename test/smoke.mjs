@@ -895,6 +895,75 @@ let code = null;
   }
 }
 
+// ------------------------------------------ XHTTP companion support
+// vless type=xhttp (and the splithttp alias) must reach clash
+// output natively by default with mode/host/path/sni/alpn intact;
+// sing-box has no xhttp transport, so there the node degrades to
+// ws and says so in its name; v2ray links keep the stated mode.
+{
+  const yamlMod = await import("js-yaml");
+  const yamlLoad = yamlMod.load || (yamlMod.default && yamlMod.default.load);
+  const fetchClash = async (items) => {
+    const r = await shorten({ target: "clash", url: items });
+    const c = (await r.text()).split("/").pop();
+    return yamlLoad(await (await call("/m/" + c)).text());
+  };
+  const xh = "vless://11111111-2222-3333-4444-555555555555" +
+    "@xhttp.example.com:443?encryption=none&security=tls" +
+    "&sni=cdn.example.com&alpn=h2,http/1.1&type=xhttp" +
+    "&host=cdn.example.com&path=%2Fxh&mode=stream-up#XH01";
+  const doc = await fetchClash(xh);
+  const node = (doc.proxies || []).find((p) => p.name === "XH01");
+  check("xhttp clash native by default, fields preserved",
+    node?.network === "xhttp" &&
+    node?.["xhttp-opts"]?.mode === "stream-up" &&
+    node?.["xhttp-opts"]?.host === "cdn.example.com" &&
+    node?.["xhttp-opts"]?.path === "/xh" &&
+    node?.servername === "cdn.example.com" &&
+    JSON.stringify(node?.alpn) === JSON.stringify(["h2", "http/1.1"]),
+    JSON.stringify(node));
+  const split = xh.replace("type=xhttp", "type=splithttp")
+    .replace("mode=stream-up", "mode=packet-up");
+  const doc2 = await fetchClash(split);
+  const node2 = (doc2.proxies || []).find((p) => p.name === "XH01");
+  check("xhttp splithttp alias parses as xhttp",
+    node2?.network === "xhttp" &&
+    node2?.["xhttp-opts"]?.mode === "packet-up",
+    JSON.stringify(node2));
+  const r = await shorten({ target: "singbox", url: xh });
+  const c = (await r.text()).split("/").pop();
+  const g = await call("/s/" + c);
+  const sb = JSON.parse(await g.text());
+  const leaf = (sb.outbounds || []).find((o) =>
+    String(o.tag || "").startsWith("XH01"));
+  check("xhttp singbox downgrade is marked, not silent",
+    leaf?.tag === "XH01（xhttp降级WS）" &&
+    leaf?.transport?.type === "ws" &&
+    leaf?.transport?.path === "/xh",
+    JSON.stringify(leaf));
+  const rv = await shorten({ target: "v2ray", url: xh });
+  const cv = (await rv.text()).split("/").pop();
+  const gv = await call("/v/" + cv);
+  const rawLink = await gv.text();
+  const link = rawLink.startsWith("vless://") ? rawLink
+    : Buffer.from(rawLink, "base64").toString();
+  check("xhttp v2ray link keeps stated mode",
+    link.includes("type=xhttp") && link.includes("mode=stream-up"),
+    link);
+  env.XHTTP_NATIVE = "0";
+  try {
+    const doc3 = await fetchClash(xh);
+    const node3 = (doc3.proxies || []).find((p) =>
+      String(p.name || "").startsWith("XH01"));
+    check("xhttp XHTTP_NATIVE=0 opts out with marker",
+      node3?.network === "ws" &&
+      node3?.name === "XH01（xhttp降级WS）",
+      JSON.stringify(node3));
+  } finally {
+    delete env.XHTTP_NATIVE;
+  }
+}
+
 console.log(failures === 0
   ? "SMOKE OK — all assertions passed"
   : `SMOKE FAILED — ${failures} assertion(s) failed`);
