@@ -460,6 +460,7 @@
    "type": "url-test",
    "tolerance": 50,
    "exclude-type": "DIRECT",
+   "hidden": true,
    "name": "自动选择",
    "proxies": [
     "@POOL@"

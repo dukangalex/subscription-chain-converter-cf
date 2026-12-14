@@ -368,11 +368,12 @@ let code = null;
     !byName["负载均衡"] &&
     groups.every((g) => !(g.proxies || []).some((m) =>
       ["手动选择", "故障转移", "负载均衡"].includes(m))));
-  check("chain clash auto pool is entry-side, skeleton params",
+  check("chain clash auto pool is entry-side, skeleton params, hidden",
     JSON.stringify(byName["自动选择"]?.proxies) === JSON.stringify(
       ["🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2"]) &&
     byName["自动选择"]?.interval === 600 &&
-    byName["自动选择"]?.tolerance === 50);
+    byName["自动选择"]?.tolerance === 50 &&
+    byName["自动选择"]?.hidden === true);
   check("chain clash GLOBAL offers default/chain/region pair",
     byName["GLOBAL"]?.proxies?.includes("默认代理") &&
     byName["GLOBAL"]?.proxies?.includes("链式落地") &&
