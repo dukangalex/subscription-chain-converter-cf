@@ -344,7 +344,7 @@ const chainUrl = (target) =>
     l.includes("入口-") || l.includes("出口-")));
   const exitLines = lines.filter((l) => l.includes("出口-"));
   check("surge chain: exits carry underlying-proxy=entry group",
-    exitLines.every((l) => l.includes("underlying-proxy=⛓ 入口优选")));
+    exitLines.every((l) => l.includes("underlying-proxy=链式入口")));
   const entryLines = lines.filter((l) => l.includes("入口-"));
   check("surge chain: entries have no underlying-proxy",
     entryLines.every((l) => !l.includes("underlying-proxy")));
@@ -366,7 +366,7 @@ const chainUrl = (target) =>
   const chain = sections.get("Proxy Chain") || [];
   check("loon chain: [Proxy Chain] hops entry group then exit group",
     chain.length === 1 &&
-    chain[0].startsWith("⛓ 链式代理 = ⛓ 入口优选,⛓ 出口优选"),
+    chain[0].startsWith("⛓ 链式代理 = 链式入口,链式落地"),
     chain.join(" | "));
   const loonChainNames = (sections.get("Proxy Chain") || [])
     .map((l) => l.split(" = ")[0]);
@@ -383,8 +383,8 @@ const chainUrl = (target) =>
     ? chain[0].split(" = ")[1].split(",").map((s) => s.trim())
       .filter((t) => !t.includes("=")) : [];
   check("loon chain: chain members are the entry/exit groups",
-    members.length === 2 && members[0] === "⛓ 入口优选" &&
-    members[1] === "⛓ 出口优选", members.join(" | "));
+    members.length === 2 && members[0] === "链式入口" &&
+    members[1] === "链式落地", members.join(" | "));
   console.log("\n----- loon chain sample -----\n" + body);
 }
 
@@ -400,7 +400,7 @@ const chainUrl = (target) =>
   const exitsTagged = lines.filter((l) => /, tag=.*出口-/.test(l));
   check("quanx chain: exits carry via-server=entry group",
     exitsTagged.length === 3 &&
-    exitsTagged.every((l) => l.includes("via-server=⛓ 入口优选")),
+    exitsTagged.every((l) => l.includes("via-server=链式入口")),
     lines.join(" | "));
   const entriesTagged = lines.filter((l) => /, tag=.*入口-/.test(l));
   check("quanx chain: entries have no via-server",

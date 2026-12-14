@@ -247,10 +247,10 @@ let code = null;
   const body = await g.text();
   check("/s/<code> returns 200", g.status === 200, `got ${g.status}`);
   check("sing-box chain contains detour", body.includes('"detour"'));
-  check("sing-box chain has entry group", body.includes("⛓ 入口优选"));
-  check("sing-box chain has exit group", body.includes("⛓ 出口优选"));
+  check("sing-box chain has entry group", body.includes("链式入口"));
+  check("sing-box chain has exit group", body.includes("链式落地"));
   check("sing-box chain exit detours via entry group",
-    body.includes('"detour": "⛓ 入口优选"'));
+    body.includes('"detour": "链式入口"'));
   check("rule URLs use the request origin",
     body.includes(BASE + "/rules/"));
 }
@@ -528,8 +528,8 @@ let code = null;
   const pcode = text.split("/").pop();
   const g = await call("/m/" + pcode);
   const body = await g.text();
-  check("plain clash has no chain-marked exit group", !body.includes("⛓ 出口优选"));
-  check("plain clash has no chain entry group", !body.includes("⛓ 入口优选"));
+  check("plain clash has no chain-marked exit group", !body.includes("链式落地"));
+  check("plain clash has no chain entry group", !body.includes("链式入口"));
   const doc = yamlLoad(body);
   const groups = doc["proxy-groups"] || [];
   const byName = Object.fromEntries(groups.map((x) => [x.name, x]));
@@ -557,7 +557,7 @@ let code = null;
   const scode = (await r2.text()).split("/").pop();
   const g2 = await call("/s/" + scode);
   const body2 = await g2.text();
-  check("plain sing-box has no chain-marked exit group", !body2.includes("⛓ 出口优选"));
+  check("plain sing-box has no chain-marked exit group", !body2.includes("链式落地"));
   const doc2 = JSON.parse(body2);
   const tags = Object.fromEntries((doc2.outbounds || []).map((o) => [o.tag, o]));
   check("plain sing-box has no plain exit tier either", !tags["出口优选"]);

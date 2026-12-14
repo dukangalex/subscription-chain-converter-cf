@@ -3505,29 +3505,50 @@ var skeleton_clash_default = {
   ],
   "proxy-groups": [
     {
-      name: "\u26D3 \u51FA\u53E3\u4F18\u9009",
+      name: "\u94FE\u5F0F\u843D\u5730",
+      type: "select",
+      "empty-fallback": "REJECT",
+      proxies: [
+        "\u94FE\u5F0F\u843D\u5730-\u81EA\u52A8\u9009\u62E9",
+        "@EXITS@"
+      ]
+    },
+    {
+      name: "\u94FE\u5F0F\u843D\u5730-\u81EA\u52A8\u9009\u62E9",
       type: "url-test",
       url: "https://www.gstatic.com/generate_204",
-      interval: 15,
-      tolerance: 50,
+      interval: 180,
+      tolerance: 200,
       lazy: false,
       timeout: 5e3,
       "max-failed-times": 3,
       "empty-fallback": "REJECT",
+      hidden: true,
       proxies: [
         "@EXITS@"
       ]
     },
     {
-      name: "\u26D3 \u5165\u53E3\u4F18\u9009",
+      name: "\u94FE\u5F0F\u5165\u53E3",
+      type: "select",
+      "empty-fallback": "REJECT",
+      proxies: [
+        "\u94FE\u5F0F\u5165\u53E3-\u81EA\u52A8\u9009\u62E9",
+        "@ENTRIES@"
+      ],
+      hidden: true
+    },
+    {
+      name: "\u94FE\u5F0F\u5165\u53E3-\u81EA\u52A8\u9009\u62E9",
       type: "url-test",
       url: "https://www.gstatic.com/generate_204",
-      interval: 20,
-      tolerance: 50,
+      interval: 180,
+      tolerance: 200,
       lazy: false,
       timeout: 5e3,
       "max-failed-times": 3,
       "empty-fallback": "REJECT",
+      hidden: true,
       proxies: [
         "@ENTRIES@"
       ]
@@ -3570,7 +3591,7 @@ var skeleton_clash_default = {
         "\u8FDC\u63A7\u5DE5\u5177",
         "AdBlock",
         "\u6F0F\u7F51\u4E4B\u9C7C",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Global.svg"
     },
@@ -3584,7 +3605,7 @@ var skeleton_clash_default = {
       type: "select",
       name: "\u9ED8\u8BA4\u4EE3\u7406",
       proxies: [
-        "\u26D3 \u51FA\u53E3\u4F18\u9009",
+        "\u94FE\u5F0F\u843D\u5730",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
@@ -3616,7 +3637,6 @@ var skeleton_clash_default = {
       type: "url-test",
       tolerance: 50,
       "exclude-type": "DIRECT",
-      hidden: true,
       name: "\u81EA\u52A8\u9009\u62E9",
       proxies: [
         "@EXITS@"
@@ -3670,7 +3690,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Fcm.svg"
     },
@@ -3689,7 +3709,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/YouTube.svg"
     },
@@ -3708,7 +3728,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Google.svg"
     },
@@ -3727,7 +3747,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u7F8E\u56FD",
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Proxy.svg"
@@ -3747,7 +3767,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u7F8E\u56FD",
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/ChatGPT.svg"
@@ -3767,7 +3787,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/GitHub.svg"
     },
@@ -3786,7 +3806,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Microsoft.svg"
     },
@@ -3805,7 +3825,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Apple.svg"
     },
@@ -3824,7 +3844,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Telegram.svg"
     },
@@ -3843,7 +3863,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Steam.svg"
     },
@@ -3862,7 +3882,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u65E5\u672C",
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/TikTok.svg"
@@ -3882,7 +3902,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Twitter.svg"
     },
@@ -3901,7 +3921,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Meta.svg"
     },
@@ -3920,7 +3940,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Line.svg"
     },
@@ -3939,7 +3959,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Netflix.svg"
     },
@@ -3958,7 +3978,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Emby.svg"
     },
@@ -3977,7 +3997,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Pikpak.svg"
     },
@@ -3996,7 +4016,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Spotify.svg"
     },
@@ -4015,7 +4035,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u65E5\u672C",
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Bitcoin.svg"
@@ -4035,7 +4055,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u8D1F\u8F7D\u5747\u8861",
         "\u6545\u969C\u8F6C\u79FB",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u7F8E\u56FD",
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Ehentai.svg"
@@ -4083,7 +4103,7 @@ var skeleton_clash_default = {
       name: "\u6F0F\u7F51\u4E4B\u9C7C",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u9ED8\u8BA4\u4EE3\u7406",
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Stack.svg"
@@ -4796,25 +4816,45 @@ var skeleton_clash_default = {
 var skeleton_singbox_default = {
   outbounds: [
     {
+      type: "selector",
+      tag: "\u94FE\u5F0F\u843D\u5730",
+      outbounds: [
+        "\u94FE\u5F0F\u843D\u5730-\u81EA\u52A8\u9009\u62E9",
+        "@EXITS@"
+      ],
+      interrupt_exist_connections: false,
+      default: "\u94FE\u5F0F\u843D\u5730-\u81EA\u52A8\u9009\u62E9"
+    },
+    {
       type: "urltest",
-      tag: "\u26D3 \u51FA\u53E3\u4F18\u9009",
+      tag: "\u94FE\u5F0F\u843D\u5730-\u81EA\u52A8\u9009\u62E9",
       outbounds: [
         "@EXITS@"
       ],
       url: "https://www.gstatic.com/generate_204",
-      interval: "15s",
-      tolerance: 50,
+      interval: "180s",
+      tolerance: 200,
       interrupt_exist_connections: false
     },
     {
+      type: "selector",
+      tag: "\u94FE\u5F0F\u5165\u53E3",
+      outbounds: [
+        "\u94FE\u5F0F\u5165\u53E3-\u81EA\u52A8\u9009\u62E9",
+        "@ENTRIES@"
+      ],
+      interrupt_exist_connections: false,
+      default: "\u94FE\u5F0F\u5165\u53E3-\u81EA\u52A8\u9009\u62E9"
+    },
+    {
       type: "urltest",
-      tag: "\u26D3 \u5165\u53E3\u4F18\u9009",
+      tag: "\u94FE\u5F0F\u5165\u53E3-\u81EA\u52A8\u9009\u62E9",
       outbounds: [
         "@ENTRIES@"
       ],
       url: "https://www.gstatic.com/generate_204",
-      interval: "20s",
-      tolerance: 50,
+      interval: "180s",
+      tolerance: 200,
       interrupt_exist_connections: false
     },
     {
@@ -4876,12 +4916,12 @@ var skeleton_singbox_default = {
       type: "selector",
       tag: "\u9ED8\u8BA4\u4EE3\u7406",
       outbounds: [
-        "\u26D3 \u51FA\u53E3\u4F18\u9009",
+        "\u94FE\u5F0F\u843D\u5730",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9"
       ],
       interrupt_exist_connections: false,
-      default: "\u26D3 \u51FA\u53E3\u4F18\u9009"
+      default: "\u94FE\u5F0F\u843D\u5730"
     },
     {
       type: "selector",
@@ -4918,7 +4958,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false,
       default: "\u9ED8\u8BA4\u4EE3\u7406"
@@ -4930,7 +4970,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -4941,7 +4981,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -4952,7 +4992,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false,
       default: "\u9ED8\u8BA4\u4EE3\u7406"
@@ -4964,7 +5004,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false,
       default: "\u9ED8\u8BA4\u4EE3\u7406"
@@ -4976,7 +5016,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -4987,7 +5027,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -4998,7 +5038,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -5009,7 +5049,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -5020,7 +5060,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -5031,7 +5071,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -5042,7 +5082,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -5053,7 +5093,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -5064,7 +5104,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -5075,7 +5115,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -5086,7 +5126,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -5097,7 +5137,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -5108,7 +5148,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     },
@@ -5119,7 +5159,7 @@ var skeleton_singbox_default = {
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false,
       default: "\u9ED8\u8BA4\u4EE3\u7406"
@@ -5154,7 +5194,7 @@ var skeleton_singbox_default = {
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
         "\u76F4\u8FDE",
-        "\u26D3 \u51FA\u53E3\u4F18\u9009"
+        "\u94FE\u5F0F\u843D\u5730"
       ],
       interrupt_exist_connections: false
     }
@@ -6334,8 +6374,11 @@ var BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (
 var REFRESH_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
 var GROUP_TYPES = /* @__PURE__ */ new Set(["selector", "urltest"]);
 var BUILTIN_TYPES = /* @__PURE__ */ new Set(["direct", "block", "dns"]);
-var ENTRY_AUTO = "\u26D3 \u5165\u53E3\u4F18\u9009";
-var EXIT_AUTO = "\u26D3 \u51FA\u53E3\u4F18\u9009";
+var ENTRY_AUTO = "\u94FE\u5F0F\u5165\u53E3";
+var EXIT_AUTO = "\u94FE\u5F0F\u843D\u5730";
+var ENTRY_AUTO_SUB = "\u94FE\u5F0F\u5165\u53E3-\u81EA\u52A8\u9009\u62E9";
+var EXIT_AUTO_SUB = "\u94FE\u5F0F\u843D\u5730-\u81EA\u52A8\u9009\u62E9";
+var CHAIN_GROUPS = [ENTRY_AUTO, EXIT_AUTO, ENTRY_AUTO_SUB, EXIT_AUTO_SUB];
 var REGION_DEFS = [
   ["\u9999\u6E2F", "\u{1F1ED}\u{1F1F0}", "\u{1F1ED}\u{1F1F0}|\u9999\u6E2F|\\bHKG?\\b|hong[\\s_-]*kong"],
   ["\u53F0\u6E7E", "\u{1F1F9}\u{1F1FC}", "\u{1F1F9}\u{1F1FC}|\u53F0\u6E7E|\u53F0\u5317|\u9AD8\u96C4|\u65B0\u5317|\u6843\u56ED|\u65B0\u7AF9|\\bTWN?\\b|taiwan|taipei|hinet"],
@@ -6930,7 +6973,7 @@ footer a{color:#5eead4}
 <p class="note">\u751F\u6210\u7684\u94FE\u63A5\u53EF\u76F4\u63A5\u5F53\u8BA2\u9605\u5730\u5740\u586B\u8FDB\u5BA2\u6237\u7AEF\uFF0C\u6BCF\u6B21\u66F4\u65B0\u90FD\u4F1A\u91CD\u65B0\u6309\u5165\u53E3\u5230\u51FA\u53E3\u4E32\u597D\u3002\u77ED\u94FE\u91CC\u7684\u5B57\u6BCD\u4EE3\u8868\u683C\u5F0F\uFF1A/m/ Mihomo\u3001/s/ sing-box\u3001/v/ V2Ray\u3001/g/ Surge\u3001/l/ Loon\u3001/q/ Quantumult X\uFF0C\u540C\u4E00\u4E2A\u7801\u6539\u5B57\u6BCD\u5C31\u80FD\u5207\u6362\u683C\u5F0F\uFF0C\u4E0D\u7528\u91CD\u65B0\u751F\u6210\uFF1B/c/ \u662F\u81EA\u9002\u5E94\u94FE\u63A5\uFF1A\u6309\u6765\u53D6\u8BA2\u9605\u7684\u5BA2\u6237\u7AEF\u81EA\u52A8\u51FA\u5BF9\u5E94\u683C\u5F0F\uFF0C\u8BA4\u4E0D\u51FA\u65F6\u6309\u751F\u6210\u65F6\u9009\u7684\u683C\u5F0F\u51FA\u3002</p>
 </div>
 
-<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.25 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
+<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.26 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -7167,7 +7210,7 @@ function attemptC(force){
 // file with the one built into this page; prompt only when newer.
 // The result is cached for a day; dismissing hides that version.
 (function(){
-  var CURVER="1.1.25";
+  var CURVER="1.1.26";
   var REPO="https://github.com/dukangalex/subscription-chain-converter-cf";
   var KEY="conv_update_check";
   function ver(s){return String(s||"").trim().replace(/^v/,"").split(".").map(function(x){return parseInt(x,10)||0})}
@@ -7238,7 +7281,7 @@ function attemptC(force){
 </body>
 </html>
 `;
-var VERSION = "1.1.25";
+var VERSION = "1.1.26";
 var lastAutoFill = 0;
 var _enc = new TextEncoder();
 var _dec = new TextDecoder();
@@ -8690,11 +8733,13 @@ function assembleSurge(entries, exits) {
   const all = [...en, ...xn];
   lines.push("", "[Proxy Group]");
   if (entries) {
-    lines.push(`${ENTRY_AUTO} = url-test, ${en.join(", ")}, url=${TEST_URL}, interval=20, tolerance=50`);
-    lines.push(`${EXIT_AUTO} = url-test, ${xn.join(", ")}, url=${TEST_URL}, interval=15, tolerance=50`);
+    lines.push(`${ENTRY_AUTO_SUB} = url-test, ${en.join(", ")}, url=${TEST_URL}, interval=180, tolerance=200`);
+    lines.push(`${ENTRY_AUTO} = select, ${ENTRY_AUTO_SUB}, ${en.join(", ")}`);
+    lines.push(`${EXIT_AUTO_SUB} = url-test, ${xn.join(", ")}, url=${TEST_URL}, interval=180, tolerance=200`);
+    lines.push(`${EXIT_AUTO} = select, ${EXIT_AUTO_SUB}, ${xn.join(", ")}`);
   }
   lines.push("Proxy = select, " + (entries ? `${EXIT_AUTO}, ` : "") + `${AUTO_GROUP}, ${all.join(", ")}`);
-  lines.push(`${AUTO_GROUP} = url-test, ${xn.join(", ")}, url=${TEST_URL}, interval=15, tolerance=50`);
+  lines.push(`${AUTO_GROUP} = url-test, ${xn.join(", ")}, url=${TEST_URL}, interval=180, tolerance=200`);
   lines.push("", "[Rule]");
   for (const [cidr] of PRIVATE_RULES) {
     lines.push(`IP-CIDR,${cidr},DIRECT,no-resolve`);
@@ -8725,11 +8770,13 @@ function assembleLoon(entries, exits) {
   }
   lines.push("", "[Proxy Group]");
   if (entries) {
-    lines.push(`${ENTRY_AUTO} = url-test,${en.join(",")},url=${TEST_URL},interval=20,tolerance=50`);
-    lines.push(`${EXIT_AUTO} = url-test,${xn.join(",")},url=${TEST_URL},interval=15,tolerance=50`);
+    lines.push(`${ENTRY_AUTO_SUB} = url-test,${en.join(",")},url=${TEST_URL},interval=180,tolerance=200`);
+    lines.push(`${ENTRY_AUTO} = select,${ENTRY_AUTO_SUB},${en.join(",")}`);
+    lines.push(`${EXIT_AUTO_SUB} = url-test,${xn.join(",")},url=${TEST_URL},interval=180,tolerance=200`);
+    lines.push(`${EXIT_AUTO} = select,${EXIT_AUTO_SUB},${xn.join(",")}`);
   }
   lines.push("Proxy = select," + (entries ? `${CHAIN_GROUP},${EXIT_AUTO},` : "") + `${AUTO_GROUP},${all.join(",")}`);
-  lines.push(`${AUTO_GROUP} = url-test,${xn.join(",")},url=${TEST_URL},interval=15,tolerance=50`);
+  lines.push(`${AUTO_GROUP} = url-test,${xn.join(",")},url=${TEST_URL},interval=180,tolerance=200`);
   lines.push("", "[Rule]");
   for (const [cidr] of PRIVATE_RULES) {
     lines.push(`IP-CIDR,${cidr},DIRECT,no-resolve`);
@@ -8758,11 +8805,13 @@ function assembleQuanx(entries, exits) {
   const all = [...en, ...xn];
   lines.push("", "[policy]");
   if (entries) {
-    lines.push(`url-latency-benchmark=${ENTRY_AUTO}, ${en.join(", ")}, check-interval=20, tolerance=50`);
-    lines.push(`url-latency-benchmark=${EXIT_AUTO}, ${xn.join(", ")}, check-interval=15, tolerance=50`);
+    lines.push(`url-latency-benchmark=${ENTRY_AUTO_SUB}, ${en.join(", ")}, check-interval=180, tolerance=200`);
+    lines.push(`static=${ENTRY_AUTO}, ${ENTRY_AUTO_SUB}, ${en.join(", ")}`);
+    lines.push(`url-latency-benchmark=${EXIT_AUTO_SUB}, ${xn.join(", ")}, check-interval=180, tolerance=200`);
+    lines.push(`static=${EXIT_AUTO}, ${EXIT_AUTO_SUB}, ${xn.join(", ")}`);
   }
   lines.push("static=Proxy, " + (entries ? `${EXIT_AUTO}, ` : "") + `${AUTO_GROUP}, ${all.join(", ")}`);
-  lines.push(`url-latency-benchmark=${AUTO_GROUP}, ${xn.join(", ")}, check-interval=15, tolerance=50`);
+  lines.push(`url-latency-benchmark=${AUTO_GROUP}, ${xn.join(", ")}, check-interval=180, tolerance=200`);
   lines.push("", "[filter_local]");
   for (const [cidr] of PRIVATE_RULES) {
     lines.push(`ip-cidr, ${cidr}, direct`);
@@ -8854,12 +8903,15 @@ function materialize(raw, origin) {
   return JSON.parse(JSON.stringify(raw).replaceAll("__PUBLIC_ORIGIN__", origin));
 }
 function fillMembers(mem, entryNames, exitNames) {
-  if (Array.isArray(mem) && mem.length === 1 && MEMBER_TOKENS.has(mem[0])) {
-    if (mem[0] === "@ENTRIES@") return [...entryNames];
-    if (mem[0] === "@EXITS@") return [...exitNames];
-    return [...entryNames, ...exitNames];
+  if (!Array.isArray(mem)) return mem;
+  const out = [];
+  for (const m of mem) {
+    if (m === "@ENTRIES@") out.push(...entryNames);
+    else if (m === "@EXITS@") out.push(...exitNames);
+    else if (MEMBER_TOKENS.has(m)) out.push(...entryNames, ...exitNames);
+    else out.push(m);
   }
-  return mem;
+  return out;
 }
 function isRegionalIndicator(ch) {
   const cp = ch.codePointAt(0);
@@ -9106,8 +9158,8 @@ function markChainGroupsClash(cfg) {
   }
   const chainParams = {
     url: "https://www.gstatic.com/generate_204",
-    interval: 20,
-    tolerance: 100,
+    interval: 180,
+    tolerance: 200,
     lazy: false,
     timeout: 5e3,
     "max-failed-times": 3
@@ -9119,10 +9171,10 @@ function markChainGroupsClash(cfg) {
     if (["url-test", "fallback", "load-balance"].includes(g.type) && mem.length && (mem.every((m) => exits.has(m)) || mem.every((m) => entriesC.has(m)))) {
       Object.assign(g, chainParams);
       if (mem.every((m) => entriesC.has(m))) {
-        g.tolerance = 50;
+        g.tolerance = 200;
       } else {
-        g.interval = 15;
-        g.tolerance = 50;
+        g.interval = 180;
+        g.tolerance = 200;
       }
     }
     if (g.name === "\u9ED8\u8BA4\u4EE3\u7406" && Array.isArray(g.proxies) && g.proxies.includes(EXIT_AUTO)) {
@@ -9188,11 +9240,11 @@ function markChainGroupsSingbox(cfg) {
     const mem = (o.outbounds || []).filter((m) => typeof m === "string");
     if (o.type === "urltest" && mem.length && (mem.every((m) => exits.has(m)) || mem.every((m) => entriesS.has(m)))) {
       if (mem.every((m) => entriesS.has(m))) {
-        o.interval = "20s";
-        o.tolerance = 50;
+        o.interval = "180s";
+        o.tolerance = 200;
       } else {
-        o.interval = "15s";
-        o.tolerance = 50;
+        o.interval = "180s";
+        o.tolerance = 200;
       }
     }
     if (o.tag === "\u9ED8\u8BA4\u4EE3\u7406" && Array.isArray(o.outbounds) && o.outbounds.includes(EXIT_AUTO)) {
@@ -9295,15 +9347,15 @@ async function buildConfig(target, items, origin, opts, sink) {
       out.push(o);
     }
     const sbOut = out.filter(
-      (o) => o.tag !== ENTRY_AUTO && o.tag !== EXIT_AUTO
+      (o) => !CHAIN_GROUPS.includes(o.tag)
     );
     for (const g of sbOut) {
       if (Array.isArray(g.outbounds)) {
         g.outbounds = g.outbounds.filter(
-          (m) => m !== ENTRY_AUTO && m !== EXIT_AUTO
+          (m) => !CHAIN_GROUPS.includes(m)
         );
       }
-      if ((g.default === ENTRY_AUTO || g.default === EXIT_AUTO) && Array.isArray(g.outbounds) && g.outbounds.length) {
+      if (CHAIN_GROUPS.includes(g.default) && Array.isArray(g.outbounds) && g.outbounds.length) {
         g.default = g.outbounds[0];
       }
     }
@@ -9385,11 +9437,11 @@ async function buildConfig(target, items, origin, opts, sink) {
   sk.proxies = [...proxies, ...specials];
   const groups = [];
   for (const g of sk["proxy-groups"] || []) {
-    if (g.name === ENTRY_AUTO || g.name === EXIT_AUTO) continue;
+    if (CHAIN_GROUPS.includes(g.name)) continue;
     g.proxies = fillMembers(g.proxies, [], names);
     if (Array.isArray(g.proxies)) {
       g.proxies = g.proxies.filter(
-        (m) => m !== ENTRY_AUTO && m !== EXIT_AUTO
+        (m) => !CHAIN_GROUPS.includes(m)
       );
     }
     groups.push(g);
