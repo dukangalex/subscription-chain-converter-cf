@@ -3166,6 +3166,7 @@ var skeleton_clash_default = {
     "enhanced-mode": "fake-ip",
     "fake-ip-range": "198.18.0.1/15",
     "fake-ip-range6": "2001:2::1/48",
+    "fake-ip-disable-mapping": false,
     "fake-ip-filter": [
       "rule-set:private",
       "rule-set:fakeip_filter",
@@ -3173,26 +3174,36 @@ var skeleton_clash_default = {
       "rule-set:googlefcm"
     ],
     "default-nameserver": [
-      "tls://223.5.5.5#DIRECT",
-      "https://1.12.12.12/dns-query#DIRECT"
+      "https://223.5.5.5/dns-query#DIRECT",
+      "https://1.12.12.12/dns-query#DIRECT",
+      "https://[2400:3200::1]/dns-query#DIRECT",
+      "https://[2402:4e00::]/dns-query#DIRECT"
     ],
     "proxy-server-nameserver": [
-      "tls://223.5.5.5#DIRECT",
-      "https://doh.pub/dns-query#DIRECT"
+      "https://223.5.5.5/dns-query#DIRECT",
+      "https://doh.pub/dns-query#DIRECT",
+      "https://[2400:3200::1]/dns-query#DIRECT",
+      "https://[2402:4e00::]/dns-query#DIRECT"
     ],
     nameserver: [
       "https://cloudflare-dns.com/dns-query#\u9ED8\u8BA4\u4EE3\u7406",
-      "https://dns.google/dns-query#\u9ED8\u8BA4\u4EE3\u7406"
+      "https://dns.google/dns-query#\u9ED8\u8BA4\u4EE3\u7406",
+      "https://[2606:4700:4700::1111]/dns-query#\u9ED8\u8BA4\u4EE3\u7406",
+      "https://[2001:4860:4860::8888]/dns-query#\u9ED8\u8BA4\u4EE3\u7406"
     ],
     "nameserver-policy": {
       "rule-set:cn": [
         "https://223.5.5.5/dns-query#DIRECT",
-        "https://1.12.12.12/dns-query#DIRECT"
+        "https://1.12.12.12/dns-query#DIRECT",
+        "https://[2400:3200::1]/dns-query#DIRECT",
+        "https://[2402:4e00::]/dns-query#DIRECT"
       ]
     },
     "direct-nameserver": [
       "https://223.5.5.5/dns-query#DIRECT",
-      "https://1.12.12.12/dns-query#DIRECT"
+      "https://1.12.12.12/dns-query#DIRECT",
+      "https://[2400:3200::1]/dns-query#DIRECT",
+      "https://[2402:4e00::]/dns-query#DIRECT"
     ],
     "fake-ip-filter-mode": "blacklist",
     "respect-rules": false
@@ -3206,15 +3217,21 @@ var skeleton_clash_default = {
     ],
     "doh.pub": [
       "1.12.12.12",
-      "120.53.53.53"
+      "120.53.53.53",
+      "2402:4e00::",
+      "2402:4e00:1::"
     ],
     "dns.google": [
       "8.8.8.8",
-      "8.8.4.4"
+      "8.8.4.4",
+      "2001:4860:4860::8888",
+      "2001:4860:4860::8844"
     ],
     "cloudflare-dns.com": [
       "1.1.1.1",
-      "1.0.0.1"
+      "1.0.0.1",
+      "2606:4700:4700::1111",
+      "2606:4700:4700::1001"
     ],
     "services.googleapis.cn": "services.googleapis.com",
     "+.mcdn.bilivideo.com": [
@@ -3450,7 +3467,8 @@ var skeleton_clash_default = {
     "auto-redirect": true,
     "auto-detect-interface": true,
     "dns-hijack": [
-      "0.0.0.0:53"
+      "0.0.0.0:53",
+      "[::]:53"
     ],
     "udp-timeout": 300,
     "route-exclude-address": [
@@ -3490,11 +3508,12 @@ var skeleton_clash_default = {
       name: "\u26D3 \u51FA\u53E3\u4F18\u9009",
       type: "url-test",
       url: "https://www.gstatic.com/generate_204",
-      interval: 60,
+      interval: 20,
       tolerance: 100,
       lazy: false,
       timeout: 5e3,
       "max-failed-times": 3,
+      "empty-fallback": "REJECT",
       proxies: [
         "@EXITS@"
       ]
@@ -3503,11 +3522,12 @@ var skeleton_clash_default = {
       name: "\u26D3 \u5165\u53E3\u4F18\u9009",
       type: "url-test",
       url: "https://www.gstatic.com/generate_204",
-      interval: 60,
-      tolerance: 100,
+      interval: 20,
+      tolerance: 50,
       lazy: false,
       timeout: 5e3,
       "max-failed-times": 3,
+      "empty-fallback": "REJECT",
       proxies: [
         "@ENTRIES@"
       ]
@@ -4032,6 +4052,7 @@ var skeleton_clash_default = {
       name: "\u8FDC\u63A7\u5DE5\u5177",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
+        "DIRECT",
         "REJECT-DROP"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Remote.svg"
@@ -4115,7 +4136,7 @@ var skeleton_clash_default = {
           "mihomo"
         ]
       },
-      url: "__PUBLIC_ORIGIN__/rules/clash/private.mrs",
+      url: "__PUBLIC_ORIGIN__/rules/clash/private_ip.mrs",
       path: "./ruleset/private_ip.mrs",
       "path-in-bundle": "geo/geoip/private.mrs"
     },
@@ -4250,7 +4271,7 @@ var skeleton_clash_default = {
           "mihomo"
         ]
       },
-      url: "__PUBLIC_ORIGIN__/rules/clash/cn.mrs",
+      url: "__PUBLIC_ORIGIN__/rules/clash/cn-domain.mrs",
       path: "./ruleset/cn.mrs",
       "path-in-bundle": "geo/geosite/cn.mrs"
     },
@@ -4370,7 +4391,7 @@ var skeleton_clash_default = {
           "mihomo"
         ]
       },
-      url: "__PUBLIC_ORIGIN__/rules/clash/google.mrs",
+      url: "__PUBLIC_ORIGIN__/rules/clash/google_ip.mrs",
       path: "./ruleset/google_ip.mrs",
       "path-in-bundle": "geo/geoip/google.mrs"
     },
@@ -4475,7 +4496,7 @@ var skeleton_clash_default = {
           "mihomo"
         ]
       },
-      url: "__PUBLIC_ORIGIN__/rules/clash/telegram.mrs",
+      url: "__PUBLIC_ORIGIN__/rules/clash/telegram_ip.mrs",
       path: "./ruleset/telegram_ip.mrs",
       "path-in-bundle": "geo/geoip/telegram.mrs"
     },
@@ -4535,7 +4556,7 @@ var skeleton_clash_default = {
           "mihomo"
         ]
       },
-      url: "__PUBLIC_ORIGIN__/rules/clash/twitter.mrs",
+      url: "__PUBLIC_ORIGIN__/rules/clash/twitter_ip.mrs",
       path: "./ruleset/twitter_ip.mrs",
       "path-in-bundle": "geo/geoip/twitter.mrs"
     },
@@ -4610,7 +4631,7 @@ var skeleton_clash_default = {
           "mihomo"
         ]
       },
-      url: "__PUBLIC_ORIGIN__/rules/clash/netflix.mrs",
+      url: "__PUBLIC_ORIGIN__/rules/clash/netflix_ip.mrs",
       path: "./ruleset/netflix_ip.mrs",
       "path-in-bundle": "geo/geoip/netflix.mrs"
     },
@@ -4782,7 +4803,7 @@ var skeleton_singbox_default = {
         "@EXITS@"
       ],
       url: "https://www.gstatic.com/generate_204",
-      interval: "1m",
+      interval: "20s",
       tolerance: 100,
       interrupt_exist_connections: false
     },
@@ -4793,8 +4814,8 @@ var skeleton_singbox_default = {
         "@ENTRIES@"
       ],
       url: "https://www.gstatic.com/generate_204",
-      interval: "1m",
-      tolerance: 100,
+      interval: "20s",
+      tolerance: 50,
       interrupt_exist_connections: false
     },
     {
@@ -4935,7 +4956,7 @@ var skeleton_singbox_default = {
         "\u26D3 \u51FA\u53E3\u4F18\u9009"
       ],
       interrupt_exist_connections: false,
-      default: "\u26D3 \u51FA\u53E3\u4F18\u9009"
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -4947,7 +4968,7 @@ var skeleton_singbox_default = {
         "\u26D3 \u51FA\u53E3\u4F18\u9009"
       ],
       interrupt_exist_connections: false,
-      default: "\u26D3 \u51FA\u53E3\u4F18\u9009"
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -5102,7 +5123,7 @@ var skeleton_singbox_default = {
         "\u26D3 \u51FA\u53E3\u4F18\u9009"
       ],
       interrupt_exist_connections: false,
-      default: "\u26D3 \u51FA\u53E3\u4F18\u9009"
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -5110,6 +5131,7 @@ var skeleton_singbox_default = {
       outbounds: [
         "REJECT",
         "\u9ED8\u8BA4\u4EE3\u7406",
+        "direct",
         "\u76F4\u8FDE"
       ],
       interrupt_exist_connections: false
@@ -5884,7 +5906,8 @@ var skeleton_singbox_default = {
       {
         type: "fakeip",
         tag: "dns-fakeip",
-        inet4_range: "198.18.0.0/15"
+        inet4_range: "198.18.0.0/15",
+        inet6_range: "fc00::/18"
       },
       {
         type: "udp",
@@ -5899,6 +5922,20 @@ var skeleton_singbox_default = {
         server: "1.1.1.1",
         server_port: 53,
         detour: "\u9ED8\u8BA4\u4EE3\u7406"
+      },
+      {
+        type: "udp",
+        tag: "dns-cn6",
+        server: "2400:3200::1",
+        server_port: 53,
+        detour: "direct"
+      },
+      {
+        type: "tcp",
+        tag: "dns-remote6",
+        server: "2606:4700:4700::1111",
+        server_port: 53,
+        detour: "\u9ED8\u8BA4\u4EE3\u7406"
       }
     ],
     rules: [
@@ -5907,6 +5944,16 @@ var skeleton_singbox_default = {
           "cloudflare-ech.com"
         ],
         server: "dns-cn"
+      },
+      {
+        rule_set: [
+          "geosite-cn",
+          "geosite-geolocation-cn"
+        ],
+        query_type: [
+          "AAAA"
+        ],
+        server: "dns-cn6"
       },
       {
         rule_set: [
@@ -5931,14 +5978,15 @@ var skeleton_singbox_default = {
       }
     ],
     final: "dns-remote",
-    strategy: "ipv4_only"
+    strategy: "prefer_ipv4"
   },
   inbounds: [
     {
       type: "tun",
       tag: "tun-in",
       address: [
-        "172.19.0.1/30"
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
       ],
       auto_route: true,
       strict_route: true,
@@ -6255,6 +6303,30 @@ var rules_manifest_default = [
   {
     src: "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-geolocation-!cn.srs",
     dst: "singbox/geosite-geolocation-!cn.srs"
+  },
+  {
+    src: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs",
+    dst: "clash/telegram_ip.mrs"
+  },
+  {
+    src: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/twitter.mrs",
+    dst: "clash/twitter_ip.mrs"
+  },
+  {
+    src: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs",
+    dst: "clash/netflix_ip.mrs"
+  },
+  {
+    src: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs",
+    dst: "clash/google_ip.mrs"
+  },
+  {
+    src: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs",
+    dst: "clash/private_ip.mrs"
+  },
+  {
+    src: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs",
+    dst: "clash/cn-domain.mrs"
   }
 ];
 
@@ -6715,7 +6787,8 @@ h1{font-size:31px;font-weight:800;letter-spacing:.05em;text-align:center;margin:
 label{display:block;margin:16px 0 6px;color:#c3d2d0;font-size:14px}
 label:first-of-type{margin-top:4px}
 select,textarea,input{width:100%;padding:10px;border-radius:8px;border:1px solid #31424a;background:#11181b;color:#eef6f5;font-size:15px}
-select:focus,textarea:focus,input:focus{outline:2px solid #14b8a6;border-color:#14b8a6}
+select,textarea,input{transition:box-shadow .3s ease,border-color .3s ease}
+select:focus,textarea:focus,input:focus{outline:none;border-color:#14b8a6;box-shadow:0 0 0 1.5px #14b8a6,0 0 0 6px rgba(20,184,166,.15)}
 textarea{resize:vertical;font-family:inherit;line-height:1.5}
 .ta-wrap{position:relative}
 .clear{position:absolute;top:6px;right:6px;padding:3px 10px;border:1px solid #31424a;border-radius:6px;background:#162024;color:#a3bab5;font-size:12px;cursor:pointer}
@@ -6731,6 +6804,35 @@ textarea{resize:vertical;font-family:inherit;line-height:1.5}
 .link-row .ops button,.link-row .ops a{flex:1;padding:9px;border:0;border-radius:8px;background:#1b272c;color:#eef6f5;font-size:14px;text-align:center;text-decoration:none;cursor:pointer}
 .link-row .ops a.imp{background:linear-gradient(135deg,#14b8a6,#2563eb);color:#fff}
 .note{color:#a3bab5;font-size:13px;margin-top:10px;line-height:1.6}
+/* Lucian UX/UI Prompt #008, #244, #434, #438 \xB7 MIT License */
+@keyframes ux-shake{15%,85%{transform:translateX(-2px)}30%,70%{transform:translateX(5px)}45%,55%{transform:translateX(-7px)}}
+.is-bad{box-shadow:0 0 0 1.5px #ef4444,0 0 0 6px rgba(239,68,68,.14)!important;border-color:#ef4444!important;animation:ux-shake .45s cubic-bezier(.36,.07,.19,.97)}
+#secN.is-busy textarea,#secN.is-busy select,#secN.is-busy input,#secC.is-busy textarea,#secC.is-busy select,#secC.is-busy input{opacity:.55;pointer-events:none}
+.go{position:relative}
+.go .go-l{display:block;transition:opacity .22s ease,filter .22s ease,transform .3s ease}
+.go[data-s="busy"] .go-l,.go[data-s="ok"] .go-l{opacity:0;filter:blur(4px);transform:scale(.92)}
+.go-sp{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2.5px solid rgba(255,255,255,.28);border-top-color:#fff;opacity:0;pointer-events:none;animation:ux-spin .75s linear infinite;transition:opacity .2s ease}
+@keyframes ux-spin{to{transform:rotate(360deg)}}
+.go[data-s="busy"] .go-sp{opacity:1;transition-delay:.15s}
+.go-ck{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .2s ease,transform .4s cubic-bezier(.34,1.6,.5,1)}
+.go-ck path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .38s ease .12s}
+.go[data-s="ok"]{background:#10b981;animation:ux-pop .5s cubic-bezier(.34,1.7,.5,1)}
+@keyframes ux-pop{40%{transform:scale(1.03)}}
+.go[data-s="ok"] .go-ck{opacity:1;transform:none}
+.go[data-s="ok"] .go-ck path{stroke-dashoffset:0}
+.go-ring{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px #10b981;opacity:0;pointer-events:none}
+.go[data-s="ok"] .go-ring{animation:ux-ring .7s ease .1s}
+@keyframes ux-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
+.link-row .ops button.cp{display:flex;align-items:center;justify-content:center;gap:6px}
+.cp-ic{position:relative;width:16px;height:16px;flex:none}
+.cp-ic svg{position:absolute;inset:0;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s ease,transform .5s cubic-bezier(.34,1.45,.64,1)}
+.cp-ic .cp-ok{opacity:0;transform:scale(.4) rotate(-30deg)}
+.cp-ic .cp-ok path{stroke-width:2.6;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .4s ease .1s}
+button.cp.is-copied{background:rgba(16,185,129,.22)!important;color:#4ade80!important}
+button.cp.is-copied .cp-i{opacity:0;transform:scale(.4) rotate(30deg)}
+button.cp.is-copied .cp-ok{opacity:1;transform:none}
+button.cp.is-copied .cp-ok path{stroke-dashoffset:0}
+@media (prefers-reduced-motion: reduce){.is-bad,.go[data-s="ok"],.go[data-s="ok"] .go-ring{animation:none}.go-sp{animation-duration:1.4s}}
 .hide{display:none}
 footer{color:#5d726d;font-size:13px;margin-top:24px;line-height:1.6}
 footer a{color:#5eead4}
@@ -6785,7 +6887,16 @@ footer a{color:#5eead4}
 </select>
 <label>\u81EA\u5B9A\u4E49\u540E\u7F00\uFF08\u53EF\u9009\uFF0C\u4E0D\u586B\u5219\u968F\u673A\uFF09</label>
 <input id="codeN" placeholder="\u5982 home\uFF0C\u53EA\u7528\u5B57\u6BCD\u3001\u6570\u5B57\u3001-\u3001_">
-<button class="go" id="goN" onclick="genN()">\u751F\u6210\u8F6C\u6362\u94FE\u63A5</button>
+<label>\u8BA2\u9605\u540D\uFF08\u53EF\u9009\uFF0C\u5BFC\u5165\u5BA2\u6237\u7AEF\u65F6\u663E\u793A\u7684\u540D\u5B57\uFF09</label>
+<input id="nameN" placeholder="\u5982 UR\u4E39\u4F5B">
+<label>\u6D41\u91CF\uFF08\u53EF\u9009\uFF0C\u586B\u603B\u91CF\uFF0C\u5BA2\u6237\u7AEF\u91CC\u4F1A\u663E\u793A\u989D\u5EA6\uFF09</label>
+<input id="trafficN" placeholder="\u5982 100G\u30011TB\u3001500M\uFF0C\u4E0D\u586B\u5355\u4F4D\u6309 GB">
+<label>\u5DF2\u7528\uFF08\u53EF\u9009\uFF0C\u6E90\u8BA2\u9605\u62A5\u4E0D\u51FA\u7528\u91CF\u65F6\u624B\u586B\uFF0C\u5BA2\u6237\u7AEF\u91CC\u663E\u793A\u5DF2\u7528\u591A\u5C11\uFF09</label>
+<input id="usedN" placeholder="\u5982 20G\uFF0C\u4E0D\u586B\u5355\u4F4D\u6309 GB">
+<label>\u5230\u671F\uFF08\u53EF\u9009\uFF0C\u81EA\u5EFA\u8BA2\u9605\u81EA\u5DF1\u586B\uFF0C\u5BA2\u6237\u7AEF\u91CC\u663E\u793A\u5230\u671F\u65E5\uFF09</label>
+<input type="date" id="expireN">
+<label><input type="checkbox" id="xpacketN" style="width:auto"> xhttp stream \u6A21\u5F0F\u81EA\u52A8\u6539 packet-up\uFF08\u670D\u52A1\u7AEF\u5728 Cloudflare \u8FB9\u7F18\u4E4B\u540E\u65F6 stream \u6A21\u5F0F\u4F1A\u5361\u6B7B\uFF0C\u52FE\u9009\u5373\u540C\u610F\u81EA\u52A8\u6539\uFF09</label>
+<button class="go" id="goN" data-s="idle" onclick="genN()"><span class="go-l">\u751F\u6210\u8F6C\u6362\u94FE\u63A5</span><i class="go-sp" aria-hidden="true"></i><svg class="go-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.5 4.5 8.5-9.5"/></svg><i class="go-ring" aria-hidden="true"></i></button>
 <div class="err" id="errN"></div>
 <div class="out" id="outN"></div>
 </div>
@@ -6805,13 +6916,22 @@ footer a{color:#5eead4}
 </select>
 <label>\u81EA\u5B9A\u4E49\u540E\u7F00\uFF08\u53EF\u9009\uFF0C\u4E0D\u586B\u5219\u968F\u673A\uFF09</label>
 <input id="codeC" placeholder="\u5982 chain\uFF0C\u53EA\u7528\u5B57\u6BCD\u3001\u6570\u5B57\u3001-\u3001_">
-<button class="go" id="goC" onclick="genC()">\u751F\u6210\u94FE\u5F0F\u8BA2\u9605\u94FE\u63A5</button>
+<label>\u8BA2\u9605\u540D\uFF08\u53EF\u9009\uFF0C\u5BFC\u5165\u5BA2\u6237\u7AEF\u65F6\u663E\u793A\u7684\u540D\u5B57\uFF09</label>
+<input id="nameC" placeholder="\u5982 UR\u4E39\u4F5B">
+<label>\u6D41\u91CF\uFF08\u53EF\u9009\uFF0C\u586B\u603B\u91CF\uFF0C\u5BA2\u6237\u7AEF\u91CC\u4F1A\u663E\u793A\u989D\u5EA6\uFF09</label>
+<input id="trafficC" placeholder="\u5982 100G\u30011TB\u3001500M\uFF0C\u4E0D\u586B\u5355\u4F4D\u6309 GB">
+<label>\u5DF2\u7528\uFF08\u53EF\u9009\uFF0C\u6E90\u8BA2\u9605\u62A5\u4E0D\u51FA\u7528\u91CF\u65F6\u624B\u586B\uFF0C\u5BA2\u6237\u7AEF\u91CC\u663E\u793A\u5DF2\u7528\u591A\u5C11\uFF09</label>
+<input id="usedC" placeholder="\u5982 20G\uFF0C\u4E0D\u586B\u5355\u4F4D\u6309 GB">
+<label>\u5230\u671F\uFF08\u53EF\u9009\uFF0C\u81EA\u5EFA\u8BA2\u9605\u81EA\u5DF1\u586B\uFF0C\u5BA2\u6237\u7AEF\u91CC\u663E\u793A\u5230\u671F\u65E5\uFF09</label>
+<input type="date" id="expireC">
+<label><input type="checkbox" id="xpacketC" style="width:auto"> xhttp stream \u6A21\u5F0F\u81EA\u52A8\u6539 packet-up\uFF08\u670D\u52A1\u7AEF\u5728 Cloudflare \u8FB9\u7F18\u4E4B\u540E\u65F6 stream \u6A21\u5F0F\u4F1A\u5361\u6B7B\uFF0C\u52FE\u9009\u5373\u540C\u610F\u81EA\u52A8\u6539\uFF09</label>
+<button class="go" id="goC" data-s="idle" onclick="genC()"><span class="go-l">\u751F\u6210\u94FE\u5F0F\u8BA2\u9605\u94FE\u63A5</span><i class="go-sp" aria-hidden="true"></i><svg class="go-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.5 4.5 8.5-9.5"/></svg><i class="go-ring" aria-hidden="true"></i></button>
 <div class="err" id="errC"></div>
 <div class="out" id="outC"></div>
 <p class="note">\u751F\u6210\u7684\u94FE\u63A5\u53EF\u76F4\u63A5\u5F53\u8BA2\u9605\u5730\u5740\u586B\u8FDB\u5BA2\u6237\u7AEF\uFF0C\u6BCF\u6B21\u66F4\u65B0\u90FD\u4F1A\u91CD\u65B0\u6309\u5165\u53E3\u5230\u51FA\u53E3\u4E32\u597D\u3002\u77ED\u94FE\u91CC\u7684\u5B57\u6BCD\u4EE3\u8868\u683C\u5F0F\uFF1A/m/ Mihomo\u3001/s/ sing-box\u3001/v/ V2Ray\u3001/g/ Surge\u3001/l/ Loon\u3001/q/ Quantumult X\uFF0C\u540C\u4E00\u4E2A\u7801\u6539\u5B57\u6BCD\u5C31\u80FD\u5207\u6362\u683C\u5F0F\uFF0C\u4E0D\u7528\u91CD\u65B0\u751F\u6210\uFF1B/c/ \u662F\u81EA\u9002\u5E94\u94FE\u63A5\uFF1A\u6309\u6765\u53D6\u8BA2\u9605\u7684\u5BA2\u6237\u7AEF\u81EA\u52A8\u51FA\u5BF9\u5E94\u683C\u5F0F\uFF0C\u8BA4\u4E0D\u51FA\u65F6\u6309\u751F\u6210\u65F6\u9009\u7684\u683C\u5F0F\u51FA\u3002</p>
 </div>
 
-<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.0 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
+<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.24 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -6825,6 +6945,11 @@ function clr(id){$(id).value="";$(id).focus()}
 function lines(id){
   return $(id).value.split(/\\n+/).map(function(s){return s.trim()}).filter(function(s){return s.length>0});
 }
+function itemsOf(id){
+  var t=$(id).value.trim();
+  if(t && (t.charAt(0)==="{" || /(^|\\n)\\s*proxies\\s*:/.test(t))) return [t];
+  return lines(id);
+}
 function showErr(id,msg){var e=$(id);e.textContent=msg;e.style.display="block"}
 function hideErr(id){$(id).style.display="none"}
 function extractCode(s){
@@ -6834,10 +6959,12 @@ function extractCode(s){
   var parts=s.split("/").filter(function(p){return p.length>0});
   return parts.length?parts[parts.length-1]:"";
 }
+function fmtExpire(ts){var d=new Date((+ts+8*3600)*1000);function p(n){return (n<10?"0":"")+n}return d.getUTCFullYear()+"-"+p(d.getUTCMonth()+1)+"-"+p(d.getUTCDate())}
+function fmtTraffic(b){var u=["B","KB","MB","GB","TB"],i=0;b=+b||0;while(b>=1000&&i<4){b/=1000;i++}return (Math.round(b*10)/10)+u[i]}
 function restore(){
   var code=extractCode($("rcode").value);
   $("rerr").style.display="none";$("rok").style.display="none";
-  if(!code){$("rerr").style.display="block";return}
+  if(!code){$("rerr").style.display="block";flagField($("rcode"),true);return}
   fetch("/api/link/"+encodeURIComponent(code)).then(function(r){
     if(!r.ok) throw new Error("nf");
     return r.json();
@@ -6848,19 +6975,29 @@ function restore(){
       $("eout").value=(rec.exit||"").split("|").join("\\n");
       if(rec.target) $("tc").value=rec.target;
       $("codeC").value=code;
+      if(rec.name) $("nameC").value=rec.name;
+      if(rec.traffic) $("trafficC").value=fmtTraffic(rec.traffic);
+      if(rec.used) $("usedC").value=fmtTraffic(rec.used);
+      if(rec.expire) $("expireC").value=fmtExpire(rec.expire);
+      if(rec.xpacket) $("xpacketC").checked=true;
     }else{
       mode("n");
       $("u").value=(rec.url||"").split("|").join("\\n");
       if(rec.target) $("t").value=rec.target;
       $("codeN").value=code;
+      if(rec.name) $("nameN").value=rec.name;
+      if(rec.traffic) $("trafficN").value=fmtTraffic(rec.traffic);
+      if(rec.used) $("usedN").value=fmtTraffic(rec.used);
+      if(rec.expire) $("expireN").value=fmtExpire(rec.expire);
+      if(rec.xpacket) $("xpacketN").checked=true;
     }
     $("rok").style.display="block";
   }).catch(function(){
-    $("rerr").style.display="block";
+    $("rerr").style.display="block";flagField($("rcode"),true);
   });
 }
 function copyText(btn,txt){
-  function done(){var o=btn.textContent;btn.textContent="\u5DF2\u590D\u5236";setTimeout(function(){btn.textContent=o},1200)}
+  function done(){btn.classList.add("is-copied");var tx=btn.querySelector(".cp-tx");if(tx)tx.textContent="\u5DF2\u590D\u5236";setTimeout(function(){btn.classList.remove("is-copied");if(tx)tx.textContent="\u590D\u5236\u94FE\u63A5"},1800)}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(txt).then(done).catch(function(){fallback()});
   }else{fallback()}
@@ -6876,7 +7013,7 @@ function linkRow(tag,url,imp){
   var t=document.createElement("div");t.className="tag";t.textContent=tag;row.appendChild(t);
   var u=document.createElement("div");u.className="u";u.textContent=url;row.appendChild(u);
   var ops=document.createElement("div");ops.className="ops";
-  var cp=document.createElement("button");cp.textContent="\u590D\u5236\u94FE\u63A5";
+  var cp=document.createElement("button");cp.className="cp";cp.innerHTML="<span class=\\"cp-ic\\"><svg class=\\"cp-i\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\"><rect x=\\"8.5\\" y=\\"8.5\\" width=\\"11\\" height=\\"11\\" rx=\\"2.5\\"/><path d=\\"M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2\\"/></svg><svg class=\\"cp-ok\\" viewBox=\\"0 0 24 24\\" aria-hidden=\\"true\\"><path d=\\"M5.5 12.5l4.2 4.2L18.5 8\\"/></svg></span><span class=\\"cp-tx\\">\u590D\u5236\u94FE\u63A5</span>";
   cp.onclick=function(){copyText(cp,url)};
   ops.appendChild(cp);
   var op=document.createElement("button");op.textContent="\u6253\u5F00\u94FE\u63A5";
@@ -6933,15 +7070,25 @@ function askOverwrite(sec,code,retry,codeInputId){
   ops.appendChild(b1);ops.appendChild(b2);box.appendChild(ops);out.appendChild(box);out.style.display="block";
   fetch("/api/link/"+encodeURIComponent(code)).then(function(r){return r.ok?r.json():null}).then(function(rec){u.textContent=describeOld(code,rec)}).catch(function(){u.textContent=describeOld(code,null)});
 }
+var RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function goState(btn,s){btn.dataset.s=s;if(s==="busy"){btn.setAttribute("aria-busy","true")}else{btn.removeAttribute("aria-busy")}}
+function flagField(el,jump){
+  if(!el)return;
+  el.classList.remove("is-bad");void el.offsetWidth;el.classList.add("is-bad");
+  if(jump){el.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});
+  setTimeout(function(){try{el.focus({preventScroll:true})}catch(e){el.focus()}},RM?0:280)}
+  el.addEventListener("input",function h(){el.classList.remove("is-bad");el.removeEventListener("input",h)});
+}
+function clearFlags(sec){Array.prototype.forEach.call(sec.querySelectorAll(".is-bad"),function(x){x.classList.remove("is-bad")})}
 function genN(){attemptN(false)}
 function attemptN(force){
-  var it=lines("u");hideErr("errN");
-  if(!it.length){showErr("errN","\u5148\u7C98\u8D34\u8282\u70B9\u6216\u8BA2\u9605\u94FE\u63A5");return}
-  var tg=$("t").value, cd=$("codeN").value.trim();
-  var body={target:tg,url:it.join("|")}; if(cd)body.code=cd; if(force)body.force=true;
-  var btn=$("goN");btn.disabled=true;btn.textContent="\u751F\u6210\u4E2D\u2026";
+  var it=itemsOf("u");hideErr("errN");clearFlags($("secN"));
+  if(!it.length){showErr("errN","\u5148\u7C98\u8D34\u8282\u70B9\u6216\u8BA2\u9605\u94FE\u63A5");flagField($("u"),true);return}
+  var tg=$("t").value, cd=$("codeN").value.trim(), nm=$("nameN").value.trim(), tf=$("trafficN").value.trim(), ud=$("usedN").value.trim(), ex=$("expireN").value, xp=$("xpacketN").checked;
+  var body={target:tg,url:it.join("|")}; if(cd)body.code=cd; if(force)body.force=true; if(nm)body.name=nm; if(tf)body.traffic=tf; if(ud)body.used=ud; if(ex)body.expire=ex; if(xp)body.xhttp_packet=1;
+  var btn=$("goN");btn.disabled=true;goState(btn,"busy");$("secN").classList.add("is-busy");
   shorten(body).then(function(res){
-    if(res.ok){
+    if(res.ok){goState(btn,"ok");
       var url=res.text.trim(), code=extractCode(url);
       if(code){
         var rows=[
@@ -6958,30 +7105,33 @@ function attemptN(force){
         render("outN",[{tag:"\u8BA2\u9605\u94FE\u63A5",url:url}],force?"\u5DF2\u7528\u539F\u540E\u7F00\u66F4\u65B0\uFF1A\u8BA2\u9605\u5730\u5740\u6CA1\u6709\u53D8\uFF0C\u5BA2\u6237\u7AEF\u4E0B\u6B21\u66F4\u65B0\u5C31\u4F1A\u62FF\u5230\u65B0\u5185\u5BB9":"");
       }
     }else if(cd){
-      if(res.status===409&&!force){askOverwrite("N",cd,function(){attemptN(true)},"codeN")}else{showErr("errN",res.text||"\u751F\u6210\u5931\u8D25")}
+      if(res.status===409&&!force){askOverwrite("N",cd,function(){attemptN(true)},"codeN")}else{showErr("errN",res.text||"\u751F\u6210\u5931\u8D25");if(cd&&res.status===400)flagField($("codeN"),true)}
     }else{
       var base=(tg==="clash"||tg==="singbox")?"/conv":"/sub";
-      var u2=location.origin+base+"?target="+tg+"&url="+encodeURIComponent(it.join("|"));
+      var u2=location.origin+base+"?target="+tg+"&url="+encodeURIComponent(it.join("|"))+(nm?"&name="+encodeURIComponent(nm):"")+(tf?"&traffic="+encodeURIComponent(tf):"")+(ud?"&used="+encodeURIComponent(ud):"")+(ex?"&expire="+encodeURIComponent(ex):"")+(xp?"&xhttp_packet=1":"");
       render("outN",[{tag:"\u8BA2\u9605\u94FE\u63A5\uFF08\u957F\u94FE\u63A5\uFF09",url:u2}],"\u77ED\u94FE\u670D\u52A1\u6682\u4E0D\u53EF\u7528\uFF0C\u5DF2\u751F\u6210\u957F\u94FE\u63A5");
     }
   }).catch(function(){
     if(cd){showErr("errN","\u751F\u6210\u5931\u8D25\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5")}
     else{
       var base=(tg==="clash"||tg==="singbox")?"/conv":"/sub";
-      var u2=location.origin+base+"?target="+tg+"&url="+encodeURIComponent(it.join("|"));
+      var u2=location.origin+base+"?target="+tg+"&url="+encodeURIComponent(it.join("|"))+(nm?"&name="+encodeURIComponent(nm):"")+(tf?"&traffic="+encodeURIComponent(tf):"")+(ud?"&used="+encodeURIComponent(ud):"")+(ex?"&expire="+encodeURIComponent(ex):"")+(xp?"&xhttp_packet=1":"");
       render("outN",[{tag:"\u8BA2\u9605\u94FE\u63A5\uFF08\u957F\u94FE\u63A5\uFF09",url:u2}],"\u77ED\u94FE\u670D\u52A1\u6682\u4E0D\u53EF\u7528\uFF0C\u5DF2\u751F\u6210\u957F\u94FE\u63A5");
     }
-  }).finally(function(){btn.disabled=false;btn.textContent="\u751F\u6210\u8F6C\u6362\u94FE\u63A5"});
+  }).finally(function(){
+    if(btn.dataset.s==="ok"){setTimeout(function(){goState(btn,"idle");btn.disabled=false;$("secN").classList.remove("is-busy")},RM?350:1000)}
+    else{goState(btn,"idle");btn.disabled=false;$("secN").classList.remove("is-busy")}
+  });
 }
 function genC(){attemptC(false)}
 function attemptC(force){
-  var a=lines("ein"), b=lines("eout");hideErr("errC");
-  if(!a.length||!b.length){showErr("errC","\u5165\u53E3\u548C\u51FA\u53E3\u90FD\u8981\u586B");return}
-  var tg=$("tc").value, cd=$("codeC").value.trim();
-  var body={target:tg,entry:a.join("|"),exit:b.join("|")}; if(cd)body.code=cd; if(force)body.force=true;
-  var btn=$("goC");btn.disabled=true;btn.textContent="\u751F\u6210\u4E2D\u2026";
+  var a=itemsOf("ein"), b=itemsOf("eout");hideErr("errC");clearFlags($("secC"));
+  if(!a.length||!b.length){showErr("errC","\u5165\u53E3\u548C\u51FA\u53E3\u90FD\u8981\u586B");if(!a.length)flagField($("ein"),true);else if(!b.length)flagField($("eout"),true);if(!a.length&&!b.length)flagField($("eout"),false);return}
+  var tg=$("tc").value, cd=$("codeC").value.trim(), nm=$("nameC").value.trim(), tf=$("trafficC").value.trim(), ud=$("usedC").value.trim(), ex=$("expireC").value, xp=$("xpacketC").checked;
+  var body={target:tg,entry:a.join("|"),exit:b.join("|")}; if(cd)body.code=cd; if(force)body.force=true; if(nm)body.name=nm; if(tf)body.traffic=tf; if(ud)body.used=ud; if(ex)body.expire=ex; if(xp)body.xhttp_packet=1;
+  var btn=$("goC");btn.disabled=true;goState(btn,"busy");$("secC").classList.add("is-busy");
   shorten(body).then(function(res){
-    if(res.ok){
+    if(res.ok){goState(btn,"ok");
       var url=res.text.trim(), code=extractCode(url);
       if(code){
         var rows=[
@@ -6997,25 +7147,28 @@ function attemptC(force){
         render("outC",[{tag:"\u8BA2\u9605\u94FE\u63A5",url:url}],force?"\u5DF2\u7528\u539F\u540E\u7F00\u66F4\u65B0\uFF1A\u8BA2\u9605\u5730\u5740\u6CA1\u6709\u53D8\uFF0C\u5BA2\u6237\u7AEF\u4E0B\u6B21\u66F4\u65B0\u5C31\u4F1A\u62FF\u5230\u65B0\u5185\u5BB9":"");
       }
     }else if(cd){
-      if(res.status===409&&!force){askOverwrite("C",cd,function(){attemptC(true)},"codeC")}else{showErr("errC",res.text||"\u751F\u6210\u5931\u8D25")}
+      if(res.status===409&&!force){askOverwrite("C",cd,function(){attemptC(true)},"codeC")}else{showErr("errC",res.text||"\u751F\u6210\u5931\u8D25");if(cd&&res.status===400)flagField($("codeC"),true)}
     }else{
-      var u2=location.origin+"/chain?target="+tg+"&entry="+encodeURIComponent(a.join("|"))+"&exit="+encodeURIComponent(b.join("|"));
+      var u2=location.origin+"/chain?target="+tg+"&entry="+encodeURIComponent(a.join("|"))+"&exit="+encodeURIComponent(b.join("|"))+(nm?"&name="+encodeURIComponent(nm):"")+(tf?"&traffic="+encodeURIComponent(tf):"")+(ud?"&used="+encodeURIComponent(ud):"")+(ex?"&expire="+encodeURIComponent(ex):"")+(xp?"&xhttp_packet=1":"");
       render("outC",[{tag:"\u8BA2\u9605\u94FE\u63A5\uFF08\u957F\u94FE\u63A5\uFF09",url:u2}],"\u77ED\u94FE\u670D\u52A1\u6682\u4E0D\u53EF\u7528\uFF0C\u5DF2\u751F\u6210\u957F\u94FE\u63A5");
     }
   }).catch(function(){
     if(cd){showErr("errC","\u751F\u6210\u5931\u8D25\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5")}
     else{
-      var u2=location.origin+"/chain?target="+tg+"&entry="+encodeURIComponent(a.join("|"))+"&exit="+encodeURIComponent(b.join("|"));
+      var u2=location.origin+"/chain?target="+tg+"&entry="+encodeURIComponent(a.join("|"))+"&exit="+encodeURIComponent(b.join("|"))+(nm?"&name="+encodeURIComponent(nm):"")+(tf?"&traffic="+encodeURIComponent(tf):"")+(ud?"&used="+encodeURIComponent(ud):"")+(ex?"&expire="+encodeURIComponent(ex):"")+(xp?"&xhttp_packet=1":"");
       render("outC",[{tag:"\u8BA2\u9605\u94FE\u63A5\uFF08\u957F\u94FE\u63A5\uFF09",url:u2}],"\u77ED\u94FE\u670D\u52A1\u6682\u4E0D\u53EF\u7528\uFF0C\u5DF2\u751F\u6210\u957F\u94FE\u63A5");
     }
-  }).finally(function(){btn.disabled=false;btn.textContent="\u751F\u6210\u94FE\u5F0F\u8BA2\u9605\u94FE\u63A5"});
+  }).finally(function(){
+    if(btn.dataset.s==="ok"){setTimeout(function(){goState(btn,"idle");btn.disabled=false;$("secC").classList.remove("is-busy")},RM?350:1000)}
+    else{goState(btn,"idle");btn.disabled=false;$("secC").classList.remove("is-busy")}
+  });
 }
 
 // Update check: compare the version published in the repo's VERSION
 // file with the one built into this page; prompt only when newer.
 // The result is cached for a day; dismissing hides that version.
 (function(){
-  var CURVER="1.1.0";
+  var CURVER="1.1.24";
   var REPO="https://github.com/dukangalex/subscription-chain-converter-cf";
   var KEY="conv_update_check";
   function ver(s){return String(s||"").trim().replace(/^v/,"").split(".").map(function(x){return parseInt(x,10)||0})}
@@ -7086,7 +7239,7 @@ function attemptC(force){
 </body>
 </html>
 `;
-var VERSION = "1.1.0";
+var VERSION = "1.1.24";
 var lastAutoFill = 0;
 var _enc = new TextEncoder();
 var _dec = new TextDecoder();
@@ -7162,8 +7315,14 @@ function detectClientFormat(request) {
 function errMsg(e) {
   return e instanceof Error ? e.message : String(e);
 }
+function xhttpWindow(v) {
+  if (v === void 0 || v === null || v === "") return void 0;
+  const n = Number(v);
+  return Number.isInteger(n) && n >= 0 && n <= 2147483647 ? n : void 0;
+}
 function applyTransport(node, q) {
-  const net = (q1(q, "type") || "tcp").toLowerCase();
+  const rawNet = (q1(q, "type") || "tcp").toLowerCase();
+  const net = rawNet === "splithttp" ? "xhttp" : rawNet;
   node.network = net;
   if (net === "ws") {
     const ws = {};
@@ -7175,7 +7334,158 @@ function applyTransport(node, q) {
   } else if (net === "grpc") {
     const sn = q1(q, "serviceName");
     if (sn) node["grpc-opts"] = { "grpc-service-name": sn };
+  } else if (net === "xhttp") {
+    const xh = {};
+    const path = q1(q, "path");
+    if (path) xh.path = path;
+    const host = q1(q, "host");
+    if (host) xh.host = host;
+    xh.mode = q1(q, "mode") || "auto";
+    xh["no-grpc-header"] = true;
+    const extra = q1(q, "extra");
+    if (extra) {
+      try {
+        const ex = JSON.parse(extra) || {};
+        if (ex.xPaddingObfsMode) xh["x-padding-obfs-mode"] = true;
+        if (ex.xPaddingKey) xh["x-padding-key"] = String(ex.xPaddingKey);
+        if (ex.xPaddingHeader) xh["x-padding-header"] = String(ex.xPaddingHeader);
+        if (ex.xPaddingPlacement) xh["x-padding-placement"] = String(ex.xPaddingPlacement);
+        if (ex.xPaddingMethod) xh["x-padding-method"] = String(ex.xPaddingMethod);
+        const win = xhttpWindow(
+          ex.maxReceiveBufferPerStream ?? ex["max-receive-buffer-per-stream"]
+        );
+        if (win !== void 0) xh["max-receive-buffer-per-stream"] = win;
+        const dl = ex.downloadSettings || ex["download-settings"];
+        if (dl && typeof dl === "object") {
+          const ds = {};
+          const dwin = xhttpWindow(
+            dl.maxReceiveBufferPerStream ?? dl["max-receive-buffer-per-stream"]
+          );
+          if (dwin !== void 0) ds["max-receive-buffer-per-stream"] = dwin;
+          if (dl.path) ds.path = String(dl.path);
+          if (dl.host) ds.host = String(dl.host);
+          if (dl.headers && typeof dl.headers === "object") {
+            ds.headers = dl.headers;
+          }
+          if (Object.keys(ds).length) xh["download-settings"] = ds;
+        }
+        const xm = ex.xmux;
+        if (xm && typeof xm === "object") {
+          const rs = {};
+          const XMUX_MAP = [
+            ["maxConnections", "max-connections"],
+            ["maxConcurrency", "max-concurrency"],
+            ["cMaxReuseTimes", "c-max-reuse-times"],
+            ["hMaxRequestTimes", "h-max-request-times"],
+            ["hMaxReusableSecs", "h-max-reusable-secs"],
+            ["hKeepAlivePeriod", "h-keep-alive-period"]
+          ];
+          for (const [src, dst] of XMUX_MAP) {
+            const v = xm[src];
+            if (v !== void 0 && v !== null && v !== "") rs[dst] = v;
+          }
+          if (Object.keys(rs).length) xh["reuse-settings"] = rs;
+        }
+      } catch (e) {
+      }
+    }
+    const qwin = xhttpWindow(
+      q1(q, "max-receive-buffer-per-stream") ?? q1(q, "maxReceiveBufferPerStream")
+    );
+    if (qwin !== void 0) xh["max-receive-buffer-per-stream"] = qwin;
+    node["xhttp-opts"] = xh;
+    const alpn = q1(q, "alpn");
+    if (alpn) {
+      node.alpn = alpn.split(",").map((s) => s.trim()).filter(Boolean);
+    }
   }
+}
+var XHTTP_DOWNGRADE_MARK = "\uFF08xhttp\u964D\u7EA7WS\uFF09";
+var XHTTP_STREAM_MARK = "\uFF08stream\u6A21\u5F0F\uFF0CCF\u540E\u9700packet-up\uFF09";
+var XHTTP_PACKET_MARK = "\uFF08\u5DF2\u81EA\u52A8\u6539packet-up\uFF09";
+function applyXhttpPolicy(nodes, target, opts) {
+  const native = target === "clash" && !(opts && opts.xhttpNative === false);
+  if (native || target === "v2ray") {
+    for (const n of nodes) {
+      if (String(n.network || "").toLowerCase() !== "xhttp") continue;
+      const xh = n["xhttp-opts"] || (n["xhttp-opts"] = {});
+      const mode = String(xh.mode || "").toLowerCase();
+      if (mode !== "stream-up" && mode !== "stream-one") continue;
+      if (opts && opts.xhttpPacket) {
+        xh.mode = "packet-up";
+        if (xh.path) {
+          let p = String(xh.path).split("?")[0];
+          p = p.replace(/\/proxyip=[^/]*/g, "");
+          xh.path = p || "/";
+        }
+        if (xh.path) {
+          xh.path = String(xh.path).split("?")[0].replace(/\/proxyip=[^/]*/, "") || "/";
+        }
+        if (n.name && !String(n.name).endsWith(XHTTP_PACKET_MARK)) {
+          n.name = String(n.name) + XHTTP_PACKET_MARK;
+        }
+      } else if (n.name && !String(n.name).endsWith(XHTTP_STREAM_MARK)) {
+        n.name = String(n.name) + XHTTP_STREAM_MARK;
+      }
+    }
+    return nodes;
+  }
+  for (const n of nodes) {
+    if (String(n.network || "").toLowerCase() !== "xhttp") continue;
+    const xh = n["xhttp-opts"] || {};
+    const ws = {};
+    if (xh.path) ws.path = xh.path;
+    if (xh.host) ws.headers = { Host: xh.host };
+    n.network = "ws";
+    if (Object.keys(ws).length) n["ws-opts"] = ws;
+    else delete n["ws-opts"];
+    delete n["xhttp-opts"];
+    delete n.alpn;
+    if (n.name && !String(n.name).endsWith(XHTTP_DOWNGRADE_MARK)) {
+      n.name = String(n.name) + XHTTP_DOWNGRADE_MARK;
+    }
+  }
+  return nodes;
+}
+function xmuxExtraOf(node) {
+  const xh = node["xhttp-opts"] || {};
+  const out = {};
+  const rs = xh["reuse-settings"];
+  if (rs) {
+    const XMUX_MAP = [
+      ["max-connections", "maxConnections"],
+      ["max-concurrency", "maxConcurrency"],
+      ["c-max-reuse-times", "cMaxReuseTimes"],
+      ["h-max-request-times", "hMaxRequestTimes"],
+      ["h-max-reusable-secs", "hMaxReusableSecs"],
+      ["h-keep-alive-period", "hKeepAlivePeriod"]
+    ];
+    const xm = {};
+    for (const [src, dst] of XMUX_MAP) {
+      if (rs[src] !== void 0) xm[dst] = rs[src];
+    }
+    if (Object.keys(xm).length) out.xmux = xm;
+  }
+  if (xh["max-receive-buffer-per-stream"] !== void 0) {
+    out.maxReceiveBufferPerStream = xh["max-receive-buffer-per-stream"];
+  }
+  const dl = xh["download-settings"];
+  if (dl && typeof dl === "object") {
+    const ds = {};
+    if (dl["max-receive-buffer-per-stream"] !== void 0) {
+      ds.maxReceiveBufferPerStream = dl["max-receive-buffer-per-stream"];
+    }
+    if (dl.path) ds.path = dl.path;
+    if (dl.host) ds.host = dl.host;
+    if (dl.headers) ds.headers = dl.headers;
+    if (Object.keys(ds).length) out.downloadSettings = ds;
+  }
+  if (xh["x-padding-obfs-mode"]) out.xPaddingObfsMode = true;
+  if (xh["x-padding-key"]) out.xPaddingKey = xh["x-padding-key"];
+  if (xh["x-padding-header"]) out.xPaddingHeader = xh["x-padding-header"];
+  if (xh["x-padding-placement"]) out.xPaddingPlacement = xh["x-padding-placement"];
+  if (xh["x-padding-method"]) out.xPaddingMethod = xh["x-padding-method"];
+  return Object.keys(out).length ? JSON.stringify(out) : "";
 }
 function applyTlsUri(node, q) {
   const sec = (q1(q, "security") || "none").toLowerCase();
@@ -7344,6 +7654,91 @@ function parseUri(line) {
       if (sni) node.servername = sni;
       return node;
     }
+    if (scheme === "snell") {
+      const node = {
+        name,
+        type: "snell",
+        server: host,
+        port: port || 443,
+        psk: q1(q, "psk") || user
+      };
+      const ver = q1(q, "version");
+      if (ver) node.version = intOr(ver, 0) || void 0;
+      if (node.version === void 0) delete node.version;
+      const uk = q1(q, "userkey") ?? q1(q, "userKey") ?? q1(q, "user-key");
+      if (uk) node.userkey = uk;
+      if (["1", "true"].includes(q1(q, "udp") || "")) node.udp = true;
+      if (["1", "true"].includes(q1(q, "reuse") || "")) node.reuse = true;
+      const smode = q1(q, "mode");
+      if (smode) node.mode = smode;
+      const obfs = q1(q, "obfs");
+      if (obfs) {
+        node["obfs-opts"] = { mode: obfs };
+        const oh = q1(q, "obfs-host");
+        if (oh) node["obfs-opts"].host = oh;
+      }
+      return node;
+    }
+    const gostFlags = {
+      "gost-relay": {},
+      "relay": {},
+      "relay+tls": { tls: true },
+      "relay+ws": { ws: true },
+      "relay+wss": { ws: true, tls: true },
+      "relay+mws": { ws: true, mux: true },
+      "relay+mwss": { ws: true, mux: true, tls: true },
+      "relay+mtls": { mux: true, tls: true }
+    }[scheme];
+    if (gostFlags) {
+      const node = {
+        name,
+        type: "gost-relay",
+        server: host,
+        port: port || 443
+      };
+      if (user) node.username = user;
+      if (u.password) node.password = safeDecode(u.password);
+      const flag = (key, dflt) => {
+        const v = q1(q, key);
+        if (v === void 0) return dflt;
+        return ["1", "true"].includes(v.toLowerCase());
+      };
+      if (flag("forward", false)) node.forward = true;
+      if (flag("udp", false)) node.udp = true;
+      if (flag("tls", !!gostFlags.tls)) node.tls = true;
+      if (flag("mux", !!gostFlags.mux)) node.mux = true;
+      const wspath = q1(q, "path");
+      const wshost = q1(q, "host");
+      if (flag("ws", !!gostFlags.ws || !!(wspath || wshost))) {
+        node.ws = true;
+        const ws = {};
+        if (wspath) ws.path = wspath;
+        if (wshost) ws.headers = { Host: wshost };
+        if (Object.keys(ws).length) node["ws-opts"] = ws;
+      }
+      const sni = q1(q, "sni");
+      if (sni) node.sni = sni;
+      const fp = q1(q, "fp") ?? q1(q, "client-fingerprint");
+      if (fp) node["client-fingerprint"] = fp;
+      const ins = q1(q, "insecure") ?? q1(q, "allowInsecure");
+      if (ins === "1" || ins === "true") node["skip-cert-verify"] = true;
+      return node;
+    }
+    if (scheme === "http" || scheme === "https") {
+      if (!host || !port || u.pathname !== "" && u.pathname !== "/" || u.search) {
+        return null;
+      }
+      const node = {
+        name: name !== scheme ? name : `${scheme}-${port}`,
+        type: "http",
+        server: host,
+        port
+      };
+      if (u.username) node.username = safeDecode(u.username);
+      if (u.password) node.password = safeDecode(u.password);
+      if (scheme === "https") node.tls = true;
+      return node;
+    }
   } catch {
     return null;
   }
@@ -7451,45 +7846,96 @@ async function classifyText(text, depth) {
   }
   return out;
 }
+var FETCH_MAX_BYTES = 8 * 1024 * 1024;
+var FETCH_CACHE = /* @__PURE__ */ new Map();
+var FETCH_CACHE_MS = 6e4;
 async function fetchTextWithUa(url, ua) {
+  const key = ua + "\n" + url;
+  const hit = FETCH_CACHE.get(key);
+  if (hit && Date.now() - hit.at < FETCH_CACHE_MS) return hit.value;
   const resp = await fetch(url, {
     headers: { "User-Agent": ua },
     signal: AbortSignal.timeout(2e4)
   });
   if (!resp.ok) throw new Error("HTTP " + resp.status);
-  return resp.text();
+  const reader = resp.body.getReader();
+  const chunks = [];
+  let total = 0;
+  for (; ; ) {
+    const { done, value: value2 } = await reader.read();
+    if (done) break;
+    total += value2.length;
+    if (total > FETCH_MAX_BYTES) {
+      await reader.cancel();
+      throw new Error("response too large");
+    }
+    chunks.push(value2);
+  }
+  const buf = new Uint8Array(total);
+  let off = 0;
+  for (const c of chunks) {
+    buf.set(c, off);
+    off += c.length;
+  }
+  const value = [
+    new TextDecoder().decode(buf),
+    resp.headers.get("subscription-userinfo")
+  ];
+  if (FETCH_CACHE.size > 200) FETCH_CACHE.clear();
+  FETCH_CACHE.set(key, { at: Date.now(), value });
+  return value;
 }
-async function nodesFromUrl(url, depth) {
+async function nodesFromUrl(url, depth, sink) {
   for (const ua of [
-    "clash-verge/2.2.3",
     "clash-verge/2.2.3",
     "sing-box/1.15.0",
     BROWSER_UA
   ]) {
     try {
-      const found = await classifyText(await fetchTextWithUa(url, ua), depth);
-      if (found.length) return found;
+      const [text, ui] = await fetchTextWithUa(url, ua);
+      const found = await classifyText(text, depth);
+      if (found.length) {
+        uiAccumulate(sink, ui);
+        return found;
+      }
     } catch {
       continue;
     }
   }
   return [];
 }
-async function gather(items) {
+async function gather(items, sink) {
   const nodes = [];
   const seen = /* @__PURE__ */ new Map();
-  for (let item of String(items).split("|")) {
+  for (let item of String(items).split("|").slice(0, 50)) {
     item = item.trim();
     if (!item) continue;
     let found;
-    if (item.startsWith("http://") || item.startsWith("https://")) {
-      found = await nodesFromUrl(item, 0);
+    if (item.includes("\n")) {
+      found = await classifyText(item, 0);
+    } else if (item.startsWith("http://") || item.startsWith("https://")) {
+      const pn = parseUri(item);
+      found = pn ? [pn] : await nodesFromUrl(item, 0, sink);
     } else {
       const n = parseUri(item);
-      found = n ? [n] : [];
+      if (n) {
+        found = [n];
+      } else if (!item.includes("://")) {
+        found = await classifyText(item, 0);
+      } else {
+        found = [];
+      }
     }
     for (let n of found) {
       if (!n.server || !n.type) continue;
+      if (["username", "password"].some((k) => typeof n[k] === "string" && ["none", "null"].includes(n[k].trim().toLowerCase()))) {
+        n = { ...n };
+        for (const k of ["username", "password"]) {
+          if (typeof n[k] === "string" && ["none", "null"].includes(n[k].trim().toLowerCase())) {
+            delete n[k];
+          }
+        }
+      }
       let name = String(n.name || n.type);
       if (seen.has(name)) {
         const c = seen.get(name) + 1;
@@ -7601,10 +8047,29 @@ function sbEmit(node) {
   } else if (t === "anytls") {
     ob.password = node.password || "";
     ob.tls = tlsSb(node);
+  } else if (t === "http") {
+    if (node.username) ob.username = node.username;
+    if (node.password) ob.password = node.password;
+    if (node.tls) ob.tls = tlsSb(node);
   } else {
     throw new Error(`unsupported node type for sing-box: ${t}`);
   }
   return ob;
+}
+var SB_SUPPORTED = /* @__PURE__ */ new Set([
+  "ss",
+  "shadowsocks",
+  "vless",
+  "vmess",
+  "trojan",
+  "tuic",
+  "hysteria2",
+  "hy2",
+  "anytls",
+  "http"
+]);
+function sbEmitAll(nodes) {
+  return nodes.filter((n) => SB_SUPPORTED.has(String(n.type || "").toLowerCase())).map(sbEmit);
 }
 function clashEmit(node) {
   const p = {};
@@ -7724,6 +8189,7 @@ function nodeToShareLink(node) {
   }
   if (t === "vless") {
     const ro = realityOf(node);
+    const xh = net === "xhttp" ? node["xhttp-opts"] || {} : {};
     return `vless://${node.uuid || ""}@${host}:${port}` + q([
       ["encryption", "none"],
       ["security", ro ? "reality" : node.tls ? "tls" : "none"],
@@ -7733,18 +8199,25 @@ function nodeToShareLink(node) {
       ["sid", ro ? ro["short-id"] || "" : ""],
       ["flow", node.flow || ""],
       ["type", net],
-      ["host", wsHostOf(node)],
-      ["path", wsPathOf(node)],
+      ["host", net === "xhttp" ? xh.host || "" : wsHostOf(node)],
+      ["path", net === "xhttp" ? xh.path || "" : wsPathOf(node)],
+      ["mode", net === "xhttp" ? xh.mode || "" : ""],
+      ["extra", net === "xhttp" ? xmuxExtraOf(node) : ""],
+      ["alpn", net === "xhttp" && Array.isArray(node.alpn) ? node.alpn.join(",") : ""],
       ["serviceName", net === "grpc" ? grpcNameOf(node) : ""],
       ["allowInsecure", scv ? "1" : ""]
     ]) + frag;
   }
   if (t === "trojan") {
+    const xh = net === "xhttp" ? node["xhttp-opts"] || {} : {};
     return `trojan://${encodeURIComponent(node.password || "")}@${host}:${port}` + q([
       ["sni", sni],
       ["type", net],
-      ["host", wsHostOf(node)],
-      ["path", wsPathOf(node)],
+      ["host", net === "xhttp" ? xh.host || "" : wsHostOf(node)],
+      ["path", net === "xhttp" ? xh.path || "" : wsPathOf(node)],
+      ["mode", net === "xhttp" ? xh.mode || "" : ""],
+      ["extra", net === "xhttp" ? xmuxExtraOf(node) : ""],
+      ["alpn", net === "xhttp" && Array.isArray(node.alpn) ? node.alpn.join(",") : ""],
       ["serviceName", net === "grpc" ? grpcNameOf(node) : ""],
       ["allowInsecure", scv ? "1" : ""]
     ]) + frag;
@@ -7771,6 +8244,10 @@ function nodeToShareLink(node) {
       ["sni", sni],
       ["insecure", scv ? "1" : ""]
     ]) + frag;
+  }
+  if (t === "http") {
+    const auth = node.username ? encodeURIComponent(String(node.username)) + (node.password ? ":" + encodeURIComponent(String(node.password)) : "") + "@" : "";
+    return `${node.tls ? "https" : "http"}://${auth}${host}:${port}` + frag;
   }
   return null;
 }
@@ -8214,11 +8691,11 @@ function assembleSurge(entries, exits) {
   const all = [...en, ...xn];
   lines.push("", "[Proxy Group]");
   if (entries) {
-    lines.push(`${ENTRY_AUTO} = url-test, ${en.join(", ")}, url=${TEST_URL}, interval=30, tolerance=100`);
-    lines.push(`${EXIT_AUTO} = url-test, ${xn.join(", ")}, url=${TEST_URL}, interval=30, tolerance=100`);
+    lines.push(`${ENTRY_AUTO} = url-test, ${en.join(", ")}, url=${TEST_URL}, interval=20, tolerance=50`);
+    lines.push(`${EXIT_AUTO} = url-test, ${xn.join(", ")}, url=${TEST_URL}, interval=20, tolerance=100`);
   }
-  lines.push("Proxy = select, " + (entries ? `${EXIT_AUTO}, ${ENTRY_AUTO}, ` : "") + `${AUTO_GROUP}, ${all.join(", ")}, DIRECT`);
-  lines.push(`${AUTO_GROUP} = url-test, ${xn.join(", ")}, url=${TEST_URL}, interval=30, tolerance=100`);
+  lines.push("Proxy = select, " + (entries ? `${EXIT_AUTO}, ${ENTRY_AUTO}, ` : "") + `${AUTO_GROUP}, ${all.join(", ")}`);
+  lines.push(`${AUTO_GROUP} = url-test, ${xn.join(", ")}, url=${TEST_URL}, interval=20, tolerance=100`);
   lines.push("", "[Rule]");
   for (const [cidr] of PRIVATE_RULES) {
     lines.push(`IP-CIDR,${cidr},DIRECT,no-resolve`);
@@ -8249,11 +8726,11 @@ function assembleLoon(entries, exits) {
   }
   lines.push("", "[Proxy Group]");
   if (entries) {
-    lines.push(`${ENTRY_AUTO} = url-test,${en.join(",")},url=${TEST_URL},interval=30,tolerance=100`);
-    lines.push(`${EXIT_AUTO} = url-test,${xn.join(",")},url=${TEST_URL},interval=30,tolerance=100`);
+    lines.push(`${ENTRY_AUTO} = url-test,${en.join(",")},url=${TEST_URL},interval=20,tolerance=50`);
+    lines.push(`${EXIT_AUTO} = url-test,${xn.join(",")},url=${TEST_URL},interval=20,tolerance=100`);
   }
-  lines.push("Proxy = select," + (entries ? `${CHAIN_GROUP},${EXIT_AUTO},${ENTRY_AUTO},` : "") + `${AUTO_GROUP},${all.join(",")},DIRECT`);
-  lines.push(`${AUTO_GROUP} = url-test,${xn.join(",")},url=${TEST_URL},interval=30,tolerance=100`);
+  lines.push("Proxy = select," + (entries ? `${CHAIN_GROUP},${EXIT_AUTO},${ENTRY_AUTO},` : "") + `${AUTO_GROUP},${all.join(",")}`);
+  lines.push(`${AUTO_GROUP} = url-test,${xn.join(",")},url=${TEST_URL},interval=20,tolerance=100`);
   lines.push("", "[Rule]");
   for (const [cidr] of PRIVATE_RULES) {
     lines.push(`IP-CIDR,${cidr},DIRECT,no-resolve`);
@@ -8282,11 +8759,11 @@ function assembleQuanx(entries, exits) {
   const all = [...en, ...xn];
   lines.push("", "[policy]");
   if (entries) {
-    lines.push(`url-latency-benchmark=${ENTRY_AUTO}, ${en.join(", ")}, check-interval=30, tolerance=100`);
-    lines.push(`url-latency-benchmark=${EXIT_AUTO}, ${xn.join(", ")}, check-interval=30, tolerance=100`);
+    lines.push(`url-latency-benchmark=${ENTRY_AUTO}, ${en.join(", ")}, check-interval=20, tolerance=50`);
+    lines.push(`url-latency-benchmark=${EXIT_AUTO}, ${xn.join(", ")}, check-interval=20, tolerance=100`);
   }
-  lines.push("static=Proxy, " + (entries ? `${EXIT_AUTO}, ${ENTRY_AUTO}, ` : "") + `${AUTO_GROUP}, ${all.join(", ")}, direct`);
-  lines.push(`url-latency-benchmark=${AUTO_GROUP}, ${xn.join(", ")}, check-interval=30, tolerance=100`);
+  lines.push("static=Proxy, " + (entries ? `${EXIT_AUTO}, ${ENTRY_AUTO}, ` : "") + `${AUTO_GROUP}, ${all.join(", ")}`);
+  lines.push(`url-latency-benchmark=${AUTO_GROUP}, ${xn.join(", ")}, check-interval=20, tolerance=100`);
   lines.push("", "[filter_local]");
   for (const [cidr] of PRIVATE_RULES) {
     lines.push(`ip-cidr, ${cidr}, direct`);
@@ -8332,19 +8809,23 @@ function buildTextPlain(target, nodes) {
     "text/plain; charset=utf-8"
   ];
 }
-async function mergeTextChain(target, entryItems, exitItems) {
+async function mergeTextChain(target, entryItems, exitItems, opts, sink) {
   if (target === "v2ray") {
     STAGE.cur = "exit-convert";
-    const xnodes2 = chainPool(await gather(exitItems));
+    const xnodes2 = applyXhttpPolicy(
+      chainPool(await gather(exitItems, sink)),
+      "v2ray",
+      opts
+    );
     if (!xnodes2.length) throw new Error("\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
     STAGE.cur = "merge";
     return buildTextPlain("v2ray", xnodes2);
   }
   STAGE.cur = "entry-convert";
-  const enodes = chainPool(await gather(entryItems));
+  const enodes = applyXhttpPolicy(chainPool(await gather(entryItems, sink)), target, opts);
   if (!enodes.length) throw new Error("\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
   STAGE.cur = "exit-convert";
-  const xnodes = chainPool(await gather(exitItems));
+  const xnodes = applyXhttpPolicy(chainPool(await gather(exitItems, sink)), target, opts);
   if (!xnodes.length) throw new Error("\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
   STAGE.cur = "merge";
   const entries = renderPairs(
@@ -8365,10 +8846,10 @@ async function mergeTextChain(target, entryItems, exitItems) {
     "text/plain; charset=utf-8"
   ];
 }
-function buildChainFor(target, entry, exit_, origin) {
-  if (target === "singbox") return mergeSingbox(entry, exit_, origin);
-  if (target === "clash") return mergeClash(entry, exit_, origin);
-  return mergeTextChain(target, entry, exit_);
+function buildChainFor(target, entry, exit_, origin, opts, sink) {
+  if (target === "singbox") return mergeSingbox(entry, exit_, origin, opts, sink);
+  if (target === "clash") return mergeClash(entry, exit_, origin, opts, sink);
+  return mergeTextChain(target, entry, exit_, opts, sink);
 }
 function materialize(raw, origin) {
   return JSON.parse(JSON.stringify(raw).replaceAll("__PUBLIC_ORIGIN__", origin));
@@ -8626,7 +9107,7 @@ function markChainGroupsClash(cfg) {
   }
   const chainParams = {
     url: "https://www.gstatic.com/generate_204",
-    interval: 30,
+    interval: 20,
     tolerance: 100,
     lazy: false,
     timeout: 5e3,
@@ -8638,6 +9119,12 @@ function markChainGroupsClash(cfg) {
     const mem = (g.proxies || []).filter((m) => typeof m === "string");
     if (["url-test", "fallback", "load-balance"].includes(g.type) && mem.length && (mem.every((m) => exits.has(m)) || mem.every((m) => entriesC.has(m)))) {
       Object.assign(g, chainParams);
+      if (mem.every((m) => entriesC.has(m))) {
+        g.tolerance = 50;
+      } else {
+        g.interval = 15;
+        g.tolerance = 50;
+      }
     }
     if (g.name === "\u9ED8\u8BA4\u4EE3\u7406" && Array.isArray(g.proxies) && g.proxies.includes(EXIT_AUTO)) {
       g.proxies = [
@@ -8701,8 +9188,13 @@ function markChainGroupsSingbox(cfg) {
     if (!isObj(o)) continue;
     const mem = (o.outbounds || []).filter((m) => typeof m === "string");
     if (o.type === "urltest" && mem.length && (mem.every((m) => exits.has(m)) || mem.every((m) => entriesS.has(m)))) {
-      o.interval = "30s";
-      o.tolerance = 100;
+      if (mem.every((m) => entriesS.has(m))) {
+        o.interval = "20s";
+        o.tolerance = 50;
+      } else {
+        o.interval = "15s";
+        o.tolerance = 50;
+      }
     }
     if (o.tag === "\u9ED8\u8BA4\u4EE3\u7406" && Array.isArray(o.outbounds) && o.outbounds.includes(EXIT_AUTO)) {
       o.outbounds = [
@@ -8743,15 +9235,15 @@ function chainPool(nodes) {
     return t !== "direct" && t !== "reject";
   });
 }
-async function mergeSingbox(entryItems, exitItems, origin) {
+async function mergeSingbox(entryItems, exitItems, origin, opts, sink) {
   STAGE.cur = "entry-convert";
-  const enodesRaw = chainPool(await gather(entryItems));
+  const enodesRaw = applyXhttpPolicy(chainPool(await gather(entryItems, sink)), "singbox", opts);
   if (!enodesRaw.length) throw new Error("\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
-  const enodes = enodesRaw.map(sbEmit);
+  const enodes = sbEmitAll(enodesRaw);
   STAGE.cur = "exit-convert";
-  const xnodesRaw = chainPool(await gather(exitItems));
+  const xnodesRaw = applyXhttpPolicy(chainPool(await gather(exitItems, sink)), "singbox", opts);
   if (!xnodesRaw.length) throw new Error("\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
-  const xnodes = xnodesRaw.map(sbEmit);
+  const xnodes = sbEmitAll(xnodesRaw);
   STAGE.cur = "merge";
   if (!enodes.length || !xnodes.length) {
     throw new Error("\u5165\u53E3\u6216\u51FA\u53E3\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
@@ -8759,13 +9251,13 @@ async function mergeSingbox(entryItems, exitItems, origin) {
   const built = ownSingboxChain(enodes, xnodes, origin);
   return [await echFixBody(finishChainSingbox(built[0])), built[1]];
 }
-async function mergeClash(entryItems, exitItems, origin) {
+async function mergeClash(entryItems, exitItems, origin, opts, sink) {
   STAGE.cur = "entry-convert";
-  const eproxRaw = chainPool(await gather(entryItems));
+  const eproxRaw = applyXhttpPolicy(chainPool(await gather(entryItems, sink)), "clash", opts);
   if (!eproxRaw.length) throw new Error("\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
   const eprox = eproxRaw.map(clashEmit);
   STAGE.cur = "exit-convert";
-  const xproxRaw = chainPool(await gather(exitItems));
+  const xproxRaw = applyXhttpPolicy(chainPool(await gather(exitItems, sink)), "clash", opts);
   if (!xproxRaw.length) throw new Error("\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
   const xprox = xproxRaw.map(clashEmit);
   STAGE.cur = "merge";
@@ -8775,18 +9267,23 @@ async function mergeClash(entryItems, exitItems, origin) {
   const built = ownClashChain(eprox, xprox, origin);
   return [finishChainClash(built[0]), built[1]];
 }
-async function buildConfig(target, items, origin) {
-  const nodes = await gather(items);
+async function buildConfig(target, items, origin, opts, sink) {
+  const nodes = await gather(items, sink);
   if (!nodes.length) throw new Error("\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
-  if (TEXT_TARGETS.has(target)) return buildTextPlain(target, nodes);
+  if (TEXT_TARGETS.has(target)) {
+    applyXhttpPolicy(nodes, target, opts);
+    return buildTextPlain(target, nodes);
+  }
   const plain = preparePlainNodes(nodes);
+  applyXhttpPolicy(plain.nodes, target, opts);
   if (!plain.nodes.length) throw new Error("\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
   if (target === "singbox") {
-    const emitted = plain.nodes.map((n) => {
-      const o = sbLeafFix(sbEmit(n));
+    const emitted = sbEmitAll(plain.nodes).map((o) => {
+      sbLeafFix(o);
       delete o.detour;
       return o;
     });
+    if (!emitted.length) throw new Error("\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
     const tags = emitted.map((o) => o.tag);
     const sk2 = materialize(skeleton_singbox_default, origin);
     const out = [];
@@ -8862,6 +9359,15 @@ async function buildConfig(target, items, origin) {
         if (g.default && !g.outbounds.includes(g.default)) {
           g.default = g.outbounds[0];
         }
+      }
+    }
+    for (const g of sbOut) {
+      if (g.tag === "\u9ED8\u8BA4\u4EE3\u7406" && Array.isArray(g.outbounds) && g.outbounds.includes("\u81EA\u52A8\u9009\u62E9")) {
+        g.outbounds = [
+          "\u81EA\u52A8\u9009\u62E9",
+          ...g.outbounds.filter((m) => m !== "\u81EA\u52A8\u9009\u62E9")
+        ];
+        g.default = "\u81EA\u52A8\u9009\u62E9";
       }
     }
     sk2.outbounds = sbOut;
@@ -8952,6 +9458,14 @@ async function buildConfig(target, items, origin) {
       }
     }
   }
+  for (const g of groups) {
+    if (g.name === "\u9ED8\u8BA4\u4EE3\u7406" && Array.isArray(g.proxies) && g.proxies.includes("\u81EA\u52A8\u9009\u62E9")) {
+      g.proxies = [
+        "\u81EA\u52A8\u9009\u62E9",
+        ...g.proxies.filter((m) => m !== "\u81EA\u52A8\u9009\u62E9")
+      ];
+    }
+  }
   sk["proxy-groups"] = groups;
   return [
     dump(sk, { noRefs: true, lineWidth: 80 }),
@@ -8993,11 +9507,16 @@ var SQL_LINKS_SCHEMA = [
   "CREATE INDEX IF NOT EXISTS idx_links_hash ON links(hash)",
   "CREATE TABLE IF NOT EXISTS refresh_log (id INTEGER PRIMARY KEY AUTOINCREMENT, time TEXT NOT NULL, ok INTEGER NOT NULL, failed TEXT NOT NULL)"
 ];
-var SQL_LINK_BY_CODE = "SELECT code, kind, target, url, entry, exit, hits, created_at FROM links WHERE code = ?";
+var SQL_LINK_BY_CODE = "SELECT code, kind, target, url, entry, exit, name, traffic, used, expire, xpacket, hits, created_at FROM links WHERE code = ?";
 var SQL_CODE_BY_HASH = "SELECT code FROM links WHERE hash = ?";
-var SQL_LINK_INSERT = "INSERT INTO links (code, kind, target, url, entry, exit, hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+var SQL_LINK_INSERT = "INSERT INTO links (code, kind, target, url, entry, exit, hash, created_at, name, traffic, used, expire, xpacket) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 var SQL_LINK_HIT = "UPDATE links SET hits = hits + 1 WHERE code = ?";
-var SQL_LINK_UPDATE = "UPDATE links SET kind = ?, target = ?, url = ?, entry = ?, exit = ?, hash = ? WHERE code = ?";
+var SQL_LINK_UPDATE = "UPDATE links SET kind = ?, target = ?, url = ?, entry = ?, exit = ?, hash = ?, name = ?, traffic = ?, used = ?, expire = ?, xpacket = ? WHERE code = ?";
+var SQL_LINK_SET_NAME = "UPDATE links SET name = ? WHERE code = ?";
+var SQL_LINK_SET_TRAFFIC = "UPDATE links SET traffic = ? WHERE code = ?";
+var SQL_LINK_SET_USED = "UPDATE links SET used = ? WHERE code = ?";
+var SQL_LINK_SET_EXPIRE = "UPDATE links SET expire = ? WHERE code = ?";
+var SQL_LINK_SET_XPACKET = "UPDATE links SET xpacket = ? WHERE code = ?";
 var SQL_REFRESH_LOG = "INSERT INTO refresh_log (time, ok, failed) VALUES (?, ?, ?)";
 var _dbReady = null;
 async function ensureDb(env) {
@@ -9006,6 +9525,36 @@ async function ensureDb(env) {
     _dbReady = (async () => {
       for (const sql of SQL_LINKS_SCHEMA) {
         await env.DB.prepare(sql).run();
+      }
+      try {
+        await env.DB.prepare(
+          "ALTER TABLE links ADD COLUMN name TEXT"
+        ).run();
+      } catch {
+      }
+      try {
+        await env.DB.prepare(
+          "ALTER TABLE links ADD COLUMN traffic INTEGER"
+        ).run();
+      } catch {
+      }
+      try {
+        await env.DB.prepare(
+          "ALTER TABLE links ADD COLUMN used INTEGER"
+        ).run();
+      } catch {
+      }
+      try {
+        await env.DB.prepare(
+          "ALTER TABLE links ADD COLUMN expire INTEGER"
+        ).run();
+      } catch {
+      }
+      try {
+        await env.DB.prepare(
+          "ALTER TABLE links ADD COLUMN xpacket INTEGER"
+        ).run();
+      } catch {
       }
       return true;
     })().catch((e) => {
@@ -9021,6 +9570,11 @@ function rowToRecord(row) {
   if (row.url != null) rec.url = row.url;
   if (row.entry != null) rec.entry = row.entry;
   if (row.exit != null) rec.exit = row.exit;
+  if (row.name != null) rec.name = row.name;
+  if (row.traffic != null) rec.traffic = row.traffic;
+  if (row.used != null) rec.used = row.used;
+  if (row.expire != null) rec.expire = row.expire;
+  if (row.xpacket != null) rec.xpacket = row.xpacket;
   rec.hits = row.hits ?? 0;
   if (row.created_at != null) rec.created = row.created_at;
   return rec;
@@ -9036,7 +9590,39 @@ async function dbStoreLink(env, record, wantCode, hash, force) {
   if (wantCode) {
     const existing = await dbGetLink(env, wantCode);
     if (existing) {
-      if (samePayload(existing, record)) return wantCode;
+      if (samePayload(existing, record)) {
+        if (record.name && existing.name !== record.name) {
+          await db.prepare(SQL_LINK_SET_NAME).bind(
+            record.name,
+            wantCode
+          ).run();
+        }
+        if (record.traffic && existing.traffic !== record.traffic) {
+          await db.prepare(SQL_LINK_SET_TRAFFIC).bind(
+            record.traffic,
+            wantCode
+          ).run();
+        }
+        if (record.used && existing.used !== record.used) {
+          await db.prepare(SQL_LINK_SET_USED).bind(
+            record.used,
+            wantCode
+          ).run();
+        }
+        if (record.expire && existing.expire !== record.expire) {
+          await db.prepare(SQL_LINK_SET_EXPIRE).bind(
+            record.expire,
+            wantCode
+          ).run();
+        }
+        if (record.xpacket && existing.xpacket !== record.xpacket) {
+          await db.prepare(SQL_LINK_SET_XPACKET).bind(
+            record.xpacket,
+            wantCode
+          ).run();
+        }
+        return wantCode;
+      }
       if (!force) return null;
       await db.prepare(SQL_LINK_UPDATE).bind(
         record.kind,
@@ -9045,6 +9631,11 @@ async function dbStoreLink(env, record, wantCode, hash, force) {
         record.entry ?? null,
         record.exit ?? null,
         hash,
+        record.name ?? null,
+        record.traffic ?? null,
+        record.used ?? null,
+        record.expire ?? null,
+        record.xpacket ?? null,
         wantCode
       ).run();
       return wantCode;
@@ -9057,14 +9648,51 @@ async function dbStoreLink(env, record, wantCode, hash, force) {
       record.entry ?? null,
       record.exit ?? null,
       hash,
-      (/* @__PURE__ */ new Date()).toISOString()
+      (/* @__PURE__ */ new Date()).toISOString(),
+      record.name ?? null,
+      record.traffic ?? null,
+      record.used ?? null,
+      record.expire ?? null,
+      record.xpacket ?? null
     ).run();
     return wantCode;
   }
   const byHash = await db.prepare(SQL_CODE_BY_HASH).bind(hash).first();
   if (byHash && byHash.code) {
     const rec = await dbGetLink(env, byHash.code);
-    if (rec && samePayload(rec, record)) return byHash.code;
+    if (rec && samePayload(rec, record)) {
+      if (record.name && rec.name !== record.name) {
+        await db.prepare(SQL_LINK_SET_NAME).bind(
+          record.name,
+          byHash.code
+        ).run();
+      }
+      if (record.traffic && rec.traffic !== record.traffic) {
+        await db.prepare(SQL_LINK_SET_TRAFFIC).bind(
+          record.traffic,
+          byHash.code
+        ).run();
+      }
+      if (record.used && rec.used !== record.used) {
+        await db.prepare(SQL_LINK_SET_USED).bind(
+          record.used,
+          byHash.code
+        ).run();
+      }
+      if (record.expire && rec.expire !== record.expire) {
+        await db.prepare(SQL_LINK_SET_EXPIRE).bind(
+          record.expire,
+          byHash.code
+        ).run();
+      }
+      if (record.xpacket && rec.xpacket !== record.xpacket) {
+        await db.prepare(SQL_LINK_SET_XPACKET).bind(
+          record.xpacket,
+          byHash.code
+        ).run();
+      }
+      return byHash.code;
+    }
   }
   let code = genCode();
   while (await dbGetLink(env, code)) code = genCode();
@@ -9076,7 +9704,12 @@ async function dbStoreLink(env, record, wantCode, hash, force) {
     record.entry ?? null,
     record.exit ?? null,
     hash,
-    (/* @__PURE__ */ new Date()).toISOString()
+    (/* @__PURE__ */ new Date()).toISOString(),
+    record.name ?? null,
+    record.traffic ?? null,
+    record.used ?? null,
+    record.expire ?? null,
+    record.xpacket ?? null
   ).run();
   return code;
 }
@@ -9091,7 +9724,36 @@ async function storeLink(env, record, wantCode, force) {
   if (wantCode) {
     const existing = await env.KV.get("link:" + wantCode, "json");
     if (existing) {
-      if (samePayload(existing, record)) return wantCode;
+      if (samePayload(existing, record)) {
+        let dirty = false;
+        if (record.name && existing.name !== record.name) {
+          existing.name = record.name;
+          dirty = true;
+        }
+        if (record.traffic && existing.traffic !== record.traffic) {
+          existing.traffic = record.traffic;
+          dirty = true;
+        }
+        if (record.used && existing.used !== record.used) {
+          existing.used = record.used;
+          dirty = true;
+        }
+        if (record.expire && existing.expire !== record.expire) {
+          existing.expire = record.expire;
+          dirty = true;
+        }
+        if (record.xpacket && existing.xpacket !== record.xpacket) {
+          existing.xpacket = record.xpacket;
+          dirty = true;
+        }
+        if (dirty) {
+          await env.KV.put(
+            "link:" + wantCode,
+            JSON.stringify(existing)
+          );
+        }
+        return wantCode;
+      }
       if (!force) return null;
     }
     await env.KV.put("link:" + wantCode, JSON.stringify(record));
@@ -9102,7 +9764,33 @@ async function storeLink(env, record, wantCode, force) {
   const existingCode = await env.KV.get(idxKey);
   if (existingCode) {
     const rec = await env.KV.get("link:" + existingCode, "json");
-    if (rec && samePayload(rec, record)) return existingCode;
+    if (rec && samePayload(rec, record)) {
+      let dirty = false;
+      if (record.name && rec.name !== record.name) {
+        rec.name = record.name;
+        dirty = true;
+      }
+      if (record.traffic && rec.traffic !== record.traffic) {
+        rec.traffic = record.traffic;
+        dirty = true;
+      }
+      if (record.used && rec.used !== record.used) {
+        rec.used = record.used;
+        dirty = true;
+      }
+      if (record.expire && rec.expire !== record.expire) {
+        rec.expire = record.expire;
+        dirty = true;
+      }
+      if (record.xpacket && rec.xpacket !== record.xpacket) {
+        rec.xpacket = record.xpacket;
+        dirty = true;
+      }
+      if (dirty) {
+        await env.KV.put("link:" + existingCode, JSON.stringify(rec));
+      }
+      return existingCode;
+    }
   }
   let code = genCode();
   while (await env.KV.get("link:" + code)) code = genCode();
@@ -9128,7 +9816,22 @@ async function bumpLinkHit(env, code) {
   } catch {
   }
 }
-function validRule(dst, bytes) {
+var MRS_DECLARED = (() => {
+  const map = /* @__PURE__ */ new Map();
+  const rp = skeleton_clash_default && skeleton_clash_default["rule-providers"] || {};
+  for (const p of Object.values(rp)) {
+    if (!p || p.behavior !== "domain" && p.behavior !== "ipcidr") {
+      continue;
+    }
+    const m = String(p.url || "").match(/\/rules\/(clash\/[^/?#]+)$/);
+    if (!m) continue;
+    if (!map.has(m[1])) map.set(m[1], /* @__PURE__ */ new Set());
+    map.get(m[1]).add(p.behavior);
+  }
+  return map;
+})();
+function validRule(entry, bytes) {
+  const dst = entry.dst;
   if (bytes.length < 64) return false;
   if (dst.endsWith(".svg")) {
     const head = _dec.decode(bytes.slice(0, 2048));
@@ -9136,7 +9839,15 @@ function validRule(dst, bytes) {
   }
   let i = 0;
   while (i < bytes.length && [32, 9, 10, 13, 11, 12].includes(bytes[i])) i++;
-  return !(i < bytes.length && bytes[i] === 60);
+  if (i < bytes.length && bytes[i] === 60) return false;
+  if (dst.startsWith("clash/") && dst.endsWith(".mrs")) {
+    const declared = MRS_DECLARED.get(dst);
+    if (declared) {
+      const cls = entry.src.includes("/geosite/") ? "domain" : entry.src.includes("/geoip/") ? "ipcidr" : null;
+      if (!cls || !declared.has(cls)) return false;
+    }
+  }
+  return true;
 }
 async function putRule(env, dst, bytes) {
   if (env.RULES) {
@@ -9183,7 +9894,7 @@ async function refreshSlice(env) {
         });
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         const buf = new Uint8Array(await resp.arrayBuffer());
-        if (!validRule(entry.dst, buf)) throw new Error("validation failed");
+        if (!validRule(entry, buf)) throw new Error("validation failed");
         await putRule(env, entry.dst, buf);
         run.ok++;
       } catch {
@@ -9233,17 +9944,114 @@ async function refreshToCompletion(env, origin) {
     return partial;
   }
 }
-function send(body, { status = 200, ctype = "text/plain; charset=utf-8" } = {}) {
+function cleanSubName(raw) {
+  const s = String(raw || "").replace(/[\u0000-\u001f\u007f"]+/g, " ").replace(/\s+/g, " ").trim();
+  return s ? s.slice(0, 80) : null;
+}
+function nameHeaders(name) {
+  if (!name) return {};
+  return {
+    "Content-Disposition": "attachment; filename*=UTF-8''" + encodeURIComponent(name),
+    "profile-title": "base64:" + btoa(String.fromCharCode(
+      ...new TextEncoder().encode(name)
+    ))
+  };
+}
+function cleanTraffic(raw) {
+  let s = String(raw || "").trim().toUpperCase().replace(/[,\s]+/g, "");
+  if (!s) return 0;
+  let mult = 1e9;
+  const units = [
+    ["TB", 1e12],
+    ["T", 1e12],
+    ["GB", 1e9],
+    ["G", 1e9],
+    ["MB", 1e6],
+    ["M", 1e6],
+    ["KB", 1e3],
+    ["K", 1e3],
+    ["B", 1]
+  ];
+  for (const [suf, m] of units) {
+    if (s.endsWith(suf)) {
+      s = s.slice(0, -suf.length);
+      mult = m;
+      break;
+    }
+  }
+  const v = parseFloat(s);
+  if (!isFinite(v) || v <= 0) return 0;
+  return Math.floor(v * mult);
+}
+function cleanExpire(raw) {
+  const s = String(raw ?? "").trim();
+  if (!s) return 0;
+  if (/^\d{9,10}$/.test(s)) return parseInt(s, 10);
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return 0;
+  const t = Date.UTC(+m[1], +m[2] - 1, +m[3], 15, 59, 59) / 1e3;
+  return t > 0 ? Math.floor(t) : 0;
+}
+function parseUserinfo(h) {
+  if (!h) return null;
+  const out = { upload: 0, download: 0, total: 0, expire: 0 };
+  let any = false;
+  for (const part of String(h).split(";")) {
+    const m = part.match(
+      /^\s*(upload|download|total|expire)\s*=\s*(\d+)\s*$/
+    );
+    if (m) {
+      out[m[1]] = parseInt(m[2], 10) || 0;
+      any = true;
+    }
+  }
+  return any ? out : null;
+}
+function newUiSink() {
+  return { upload: 0, download: 0, total: 0, expire: 0, seen: false };
+}
+function uiAccumulate(sink, h) {
+  if (!sink) return;
+  const ui = parseUserinfo(h);
+  if (!ui) return;
+  sink.upload += ui.upload;
+  sink.download += ui.download;
+  sink.total += ui.total;
+  if (ui.expire && (!sink.expire || ui.expire < sink.expire)) {
+    sink.expire = ui.expire;
+  }
+  sink.seen = true;
+}
+function userinfoFromSink(sink, manualTotal, manualUsed, manualExpire) {
+  const seen = !!(sink && sink.seen);
+  if (seen) {
+    const total2 = manualTotal || sink.total;
+    const expire2 = sink.expire || manualExpire || 0;
+    let h2 = `upload=${sink.upload}; download=${sink.download}; total=${total2}`;
+    if (expire2) h2 += `; expire=${expire2}`;
+    return h2;
+  }
+  const used = manualUsed || 0;
+  const total = manualTotal || used;
+  const expire = manualExpire || 0;
+  if (!total && !used && !expire) return null;
+  let h = `upload=0; download=${used}; total=${total}`;
+  if (expire) h += `; expire=${expire}`;
+  return h;
+}
+function send(body, { status = 200, ctype = "text/plain; charset=utf-8", name = null, userinfo = null } = {}) {
   return new Response(body, {
     status,
     headers: {
       "Content-Type": ctype,
       // Browser-based converter frontends call this backend cross-origin.
-      "Access-Control-Allow-Origin": "*"
+      "Access-Control-Allow-Origin": "*",
+      ...nameHeaders(name),
+      ...userinfo ? { "subscription-userinfo": userinfo } : {}
     }
   });
 }
-async function proxyToConverter(env, pathAndQuery, ua) {
+async function proxyToConverter(env, pathAndQuery, ua, name = null, userinfo = null) {
   const base = (env.EXTERNAL_SUBCONVERTER_URL || "").replace(/\/+$/, "");
   if (!base) {
     return send(
@@ -9258,7 +10066,9 @@ async function proxyToConverter(env, pathAndQuery, ua) {
     const body = await resp.arrayBuffer();
     return send(body, {
       status: resp.status,
-      ctype: resp.headers.get("Content-Type") || "text/plain"
+      ctype: resp.headers.get("Content-Type") || "text/plain",
+      name,
+      userinfo
     });
   } catch (e) {
     return send(`backend proxy failed: ${errMsg(e)}`, { status: 502 });
@@ -9281,6 +10091,7 @@ async function handleShorten(request, env) {
   const exit_ = S(data.exit);
   const items = S(data.url);
   const want = S(data.code).trim();
+  const subName = cleanSubName(data.name);
   if (want && !validCode(want)) {
     return send(
       "\u81EA\u5B9A\u4E49\u540E\u7F00\u53EA\u80FD\u7528\u5B57\u6BCD\u3001\u6570\u5B57\u3001-\u3001_\uFF0C\u957F\u5EA6 3 \u5230 32",
@@ -9297,6 +10108,16 @@ async function handleShorten(request, env) {
     record = { kind: "conv", target, url: items };
   } else {
     return send("bad request", { status: 400 });
+  }
+  if (subName) record.name = subName;
+  const traffic = cleanTraffic(data.traffic);
+  if (traffic) record.traffic = traffic;
+  const usedAmt = cleanTraffic(data.used);
+  if (usedAmt) record.used = usedAmt;
+  const expireTs = cleanExpire(data.expire);
+  if (expireTs) record.expire = expireTs;
+  if (data.xhttp_packet === 1 || data.xhttp_packet === "1" || data.xhttp_packet === true) {
+    record.xpacket = 1;
   }
   const code = await storeLink(
     env,
@@ -9316,6 +10137,7 @@ async function handleFetch(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname;
   const origin = url.origin;
+  const convOpts = { xhttpNative: !(env && env.XHTTP_NATIVE === "0") };
   if (request.method === "OPTIONS") {
     return new Response(null, {
       status: 204,
@@ -9449,13 +10271,16 @@ async function handleFetch(request, env, ctx) {
     if (rec.kind === "chain") {
       STAGE.cur = "start";
       try {
+        const sink = newUiSink();
         const [body, ctype] = await buildChainFor(
           want,
           rec.entry,
           rec.exit,
-          origin
+          origin,
+          { ...convOpts, xhttpPacket: !!rec.xpacket },
+          sink
         );
-        return send(body, { ctype });
+        return send(body, { ctype, name: rec.name, userinfo: userinfoFromSink(sink, rec.traffic, rec.used, rec.expire) });
       } catch (e) {
         return send(
           `chain generate failed at ${STAGE.cur}: ${errMsg(e)}`,
@@ -9467,14 +10292,21 @@ async function handleFetch(request, env, ctx) {
     const items = rec.url || "";
     if (ALL_TARGETS.has(target) && items) {
       try {
-        const [body, ctype] = await buildConfig(target, items, origin);
-        return send(body, { ctype });
+        const sink = newUiSink();
+        const [body, ctype] = await buildConfig(
+          target,
+          items,
+          origin,
+          { ...convOpts, xhttpPacket: !!rec.xpacket },
+          sink
+        );
+        return send(body, { ctype, name: rec.name, userinfo: userinfoFromSink(sink, rec.traffic, rec.used, rec.expire) });
       } catch (e) {
         return send(`convert failed: ${errMsg(e)}`, { status: 502 });
       }
     }
     const q = new URLSearchParams({ target, url: items }).toString();
-    return proxyToConverter(env, "/sub?" + q, BROWSER_UA);
+    return proxyToConverter(env, "/sub?" + q, BROWSER_UA, rec.name, userinfoFromSink(null, rec.traffic, rec.used, rec.expire));
   }
   if (path === "/logo.svg") {
     return send(LOGO_SVG, { ctype: "image/svg+xml" });
@@ -9485,10 +10317,22 @@ async function handleFetch(request, env, ctx) {
   if (path === "/sub") {
     const target = url.searchParams.get("target") || "";
     const items = url.searchParams.get("url") || "";
+    const subName = cleanSubName(url.searchParams.get("name"));
+    const subTraffic = cleanTraffic(url.searchParams.get("traffic"));
+    const subUsed = cleanTraffic(url.searchParams.get("used"));
+    const subExpire = cleanExpire(url.searchParams.get("expire"));
+    const subPacket = url.searchParams.get("xhttp_packet") === "1";
     if (ALL_TARGETS.has(target) && items) {
       try {
-        const [body, ctype] = await buildConfig(target, items, origin);
-        return send(body, { ctype });
+        const sink = newUiSink();
+        const [body, ctype] = await buildConfig(
+          target,
+          items,
+          origin,
+          { ...convOpts, xhttpPacket: subPacket },
+          sink
+        );
+        return send(body, { ctype, name: subName, userinfo: userinfoFromSink(sink, subTraffic, subUsed, subExpire) });
       } catch (e) {
         return send(`convert failed: ${errMsg(e)}`, { status: 502 });
       }
@@ -9496,18 +10340,32 @@ async function handleFetch(request, env, ctx) {
     return proxyToConverter(
       env,
       path + url.search,
-      request.headers.get("User-Agent") || BROWSER_UA
+      request.headers.get("User-Agent") || BROWSER_UA,
+      subName,
+      userinfoFromSink(null, subTraffic, subUsed, subExpire)
     );
   }
   if (path === "/conv") {
     const target = url.searchParams.get("target") || "";
     const items = url.searchParams.get("url") || "";
+    const subName = cleanSubName(url.searchParams.get("name"));
+    const subTraffic = cleanTraffic(url.searchParams.get("traffic"));
+    const subUsed = cleanTraffic(url.searchParams.get("used"));
+    const subExpire = cleanExpire(url.searchParams.get("expire"));
+    const subPacket = url.searchParams.get("xhttp_packet") === "1";
     if (!ALL_TARGETS.has(target) || !items) {
       return send("bad request", { status: 400 });
     }
     try {
-      const [body, ctype] = await buildConfig(target, items, origin);
-      return send(body, { ctype });
+      const sink = newUiSink();
+      const [body, ctype] = await buildConfig(
+        target,
+        items,
+        origin,
+        { ...convOpts, xhttpPacket: subPacket },
+        sink
+      );
+      return send(body, { ctype, name: subName, userinfo: userinfoFromSink(sink, subTraffic, subUsed, subExpire) });
     } catch (e) {
       return send(`convert failed: ${errMsg(e)}`, { status: 502 });
     }
@@ -9516,6 +10374,11 @@ async function handleFetch(request, env, ctx) {
     const target = url.searchParams.get("target") || "";
     const entry = url.searchParams.get("entry") || "";
     const exit_ = url.searchParams.get("exit") || "";
+    const subName = cleanSubName(url.searchParams.get("name"));
+    const subTraffic = cleanTraffic(url.searchParams.get("traffic"));
+    const subUsed = cleanTraffic(url.searchParams.get("used"));
+    const subExpire = cleanExpire(url.searchParams.get("expire"));
+    const subPacket = url.searchParams.get("xhttp_packet") === "1";
     if (!ALL_TARGETS.has(target) || !entry || !exit_) {
       return send(
         "bad request: need target=clash|singbox|v2ray|surge|loon|quanx, entry, exit",
@@ -9524,13 +10387,16 @@ async function handleFetch(request, env, ctx) {
     }
     STAGE.cur = "start";
     try {
+      const sink = newUiSink();
       const [body, ctype] = await buildChainFor(
         target,
         entry,
         exit_,
-        origin
+        origin,
+        { ...convOpts, xhttpPacket: subPacket },
+        sink
       );
-      return send(body, { ctype });
+      return send(body, { ctype, name: subName, userinfo: userinfoFromSink(sink, subTraffic, subUsed, subExpire) });
     } catch (e) {
       return send(
         `chain generate failed at ${STAGE.cur}: ${errMsg(e)}`,
