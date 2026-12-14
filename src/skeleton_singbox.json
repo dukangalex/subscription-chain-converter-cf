@@ -102,25 +102,16 @@
    "tag": "默认代理",
    "outbounds": [
     "链式落地",
-    "手动选择",
     "自动选择"
    ],
    "interrupt_exist_connections": false,
    "default": "链式落地"
   },
   {
-   "type": "selector",
-   "tag": "手动选择",
-   "outbounds": [
-    "@ALL@"
-   ],
-   "interrupt_exist_connections": false
-  },
-  {
    "type": "urltest",
    "tag": "自动选择",
    "outbounds": [
-    "@EXITS@"
+    "@POOL@"
    ],
    "url": "https://www.gstatic.com/generate_204",
    "interval": "10m",
@@ -141,7 +132,6 @@
    "tag": "FCM",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -153,7 +143,6 @@
    "tag": "YouTube",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -164,7 +153,6 @@
    "tag": "Google",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -175,7 +163,6 @@
    "tag": "ClaudeAI",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -187,7 +174,6 @@
    "tag": "AI",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -199,7 +185,6 @@
    "tag": "Microsoft",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -210,7 +195,6 @@
    "tag": "Apple",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -221,7 +205,6 @@
    "tag": "Telegram",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -232,7 +215,6 @@
    "tag": "Steam",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -243,7 +225,6 @@
    "tag": "TikTok",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -254,7 +235,6 @@
    "tag": "Twitter",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -265,7 +245,6 @@
    "tag": "Meta",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -276,7 +255,6 @@
    "tag": "Line",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -287,7 +265,6 @@
    "tag": "Netflix",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -298,7 +275,6 @@
    "tag": "Emby",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -309,7 +285,6 @@
    "tag": "PikPak",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -320,7 +295,6 @@
    "tag": "Spotify",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -331,7 +305,6 @@
    "tag": "Crypto",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -342,7 +315,6 @@
    "tag": "EHentai",
    "outbounds": [
     "默认代理",
-    "手动选择",
     "自动选择",
     "链式落地"
    ],
@@ -358,7 +330,8 @@
     "direct",
     "直连"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "direct"
   },
   {
    "type": "selector",

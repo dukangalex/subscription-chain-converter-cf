@@ -252,6 +252,16 @@ function checkMainGroupNoDirect(label, groupLines, kind, builtin) {
   checkRefs("surge", lines.map((l) => l.split(" = ")[0]),
     sections.get("Proxy Group"), ["DIRECT", "REJECT"]);
   checkMainGroupNoDirect("surge", sections.get("Proxy Group"), "ini", "DIRECT");
+  const surgeGroups = sections.get("Proxy Group") || [];
+  const surgeMain = surgeGroups.find((l) => l.startsWith("Proxy ="));
+  check("surge: main = auto/region/nodes, region defaults to auto",
+    groupMembersOf(surgeMain, "ini").slice(0, 3).join(",") ===
+      "自动测速,南苏丹,其他节点" &&
+    surgeGroups.some((l) => l.startsWith(
+      "其他节点 = select, 其他节点-自动选择, ")) &&
+    !surgeGroups.some((l) => l.startsWith("其他节点 =") &&
+      l.includes("链式落地")),
+    surgeGroups.join(" | "));
   check("surge: rules intent",
     body.includes("GEOIP,CN,DIRECT") && body.includes("FINAL,Proxy") &&
     body.includes("IP-CIDR,192.168.0.0/16,DIRECT,no-resolve"));
@@ -284,6 +294,11 @@ function checkMainGroupNoDirect(label, groupLines, kind, builtin) {
   checkRefs("loon", lines.map((l) => l.split(" = ")[0]),
     sections.get("Proxy Group"), ["DIRECT", "REJECT"]);
   checkMainGroupNoDirect("loon", sections.get("Proxy Group"), "ini", "DIRECT");
+  const loonMain = (sections.get("Proxy Group") || [])
+    .find((l) => l.startsWith("Proxy ="));
+  check("loon: main = auto/region/nodes",
+    groupMembersOf(loonMain, "ini").slice(0, 3).join(",") ===
+      "自动测速,南苏丹,其他节点", loonMain);
   check("loon: rules intent",
     body.includes("GEOIP,CN,DIRECT") && body.includes("FINAL,Proxy"));
 }
@@ -320,6 +335,11 @@ function checkMainGroupNoDirect(label, groupLines, kind, builtin) {
   checkRefs("quanx", tags, sections.get("policy"), ["direct", "reject"],
     "quanx");
   checkMainGroupNoDirect("quanx", sections.get("policy"), "quanx", "direct");
+  const quanxMain = (sections.get("policy") || [])
+    .find((l) => l.startsWith("static=Proxy"));
+  check("quanx: main = auto/region/nodes",
+    groupMembersOf(quanxMain, "quanx").slice(0, 3).join(",") ===
+      "自动测速,南苏丹,其他节点", quanxMain);
   check("quanx: filter intent",
     body.includes("geoip, cn, direct") && body.includes("final, Proxy") &&
     body.includes("ip-cidr, 192.168.0.0/16, direct"));
@@ -340,18 +360,44 @@ const chainUrl = (target) =>
   const lines = surgeProxyLines(body);
   check("surge chain: 2 entries + 2 exits (vless exit skipped)",
     lines.length === 4, `got ${lines.length}`);
-  check("surge chain: entry/exit renames", lines.every((l) =>
-    l.includes("入口-") || l.includes("出口-")));
-  const exitLines = lines.filter((l) => l.includes("出口-"));
+  check("surge chain: node names original, no entry/exit prefix",
+    lines.some((l) => l.startsWith("SS-Node =")) &&
+    lines.some((l) => l.startsWith("Trojan-Exit =")) &&
+    !lines.some((l) => /(^|\s)(入口|出口)-/.test(l)),
+    lines.join(" | "));
+  const exitLines = lines.filter((l) =>
+    l.includes("underlying-proxy=链式入口"));
   check("surge chain: exits carry underlying-proxy=entry group",
-    exitLines.every((l) => l.includes("underlying-proxy=链式入口")));
-  const entryLines = lines.filter((l) => l.includes("入口-"));
+    exitLines.length === 2, lines.join(" | "));
+  const entryLines = lines.filter((l) =>
+    !l.includes("underlying-proxy"));
   check("surge chain: entries have no underlying-proxy",
-    entryLines.every((l) => !l.includes("underlying-proxy")));
+    entryLines.length === 2 &&
+    entryLines.every((l) => /^(SS-Node|Trojan-Node) =/.test(l)),
+    entryLines.join(" | "));
   const sections = parseSections(body);
   checkRefs("surge chain", lines.map((l) => l.split(" = ")[0]),
     sections.get("Proxy Group"), ["DIRECT", "REJECT"]);
   checkMainGroupNoDirect("surge chain", sections.get("Proxy Group"), "ini", "DIRECT");
+  const surgeChainGroups = sections.get("Proxy Group") || [];
+  const surgeChainMain = surgeChainGroups.find((l) =>
+    l.startsWith("Proxy ="));
+  check("surge chain: main = chain/auto/region/entry nodes",
+    JSON.stringify(groupMembersOf(surgeChainMain, "ini")) ===
+      JSON.stringify(["链式落地", "自动测速", "南苏丹",
+        "其他节点", "SS-Node", "Trojan-Node"]),
+    surgeChainMain);
+  check("surge chain: region select defaults auto, ends with chain",
+    surgeChainGroups.some((l) => l ===
+      "南苏丹 = select, 南苏丹-自动选择, SS-Node, 链式落地") &&
+    surgeChainGroups.some((l) => l ===
+      "其他节点 = select, 其他节点-自动选择, Trojan-Node, 链式落地"),
+    surgeChainGroups.join(" | "));
+  const surgeAuto = surgeChainGroups.find((l) =>
+    l.startsWith("自动测速 ="));
+  check("surge chain: auto pool is entry-side only",
+    JSON.stringify(groupMembersOf(surgeAuto, "ini")) ===
+      JSON.stringify(["SS-Node", "Trojan-Node"]), surgeAuto);
   console.log("\n----- surge chain sample -----\n" + body);
 }
 
@@ -385,6 +431,28 @@ const chainUrl = (target) =>
   check("loon chain: chain members are the entry/exit groups",
     members.length === 2 && members[0] === "链式入口" &&
     members[1] === "链式落地", members.join(" | "));
+  check("loon chain: node names original, no entry/exit prefix",
+    lines.some((l) => l.startsWith("SS-Node =")) &&
+    !lines.some((l) => /(^|\s)(入口|出口)-/.test(l)),
+    lines.join(" | "));
+  const loonChainMain = (sections.get("Proxy Group") || [])
+    .find((l) => l.startsWith("Proxy ="));
+  check("loon chain: main = chain-policy/chain/auto/region/entries",
+    JSON.stringify(groupMembersOf(loonChainMain, "ini")) ===
+      JSON.stringify(["⛓ 链式代理", "链式落地", "自动测速",
+        "南苏丹", "其他节点", "SS-Node", "Trojan-Node"]),
+    loonChainMain);
+  check("loon chain: region select defaults auto, ends with chain",
+    (sections.get("Proxy Group") || []).some((l) => l ===
+      "南苏丹 = select,南苏丹-自动选择,SS-Node,链式落地") &&
+    (sections.get("Proxy Group") || []).some((l) => l ===
+      "其他节点 = select,其他节点-自动选择,Trojan-Node,链式落地"),
+    (sections.get("Proxy Group") || []).join(" | "));
+  const loonAuto = (sections.get("Proxy Group") || [])
+    .find((l) => l.startsWith("自动测速 ="));
+  check("loon chain: auto pool is entry-side only",
+    JSON.stringify(groupMembersOf(loonAuto, "ini")) ===
+      JSON.stringify(["SS-Node", "Trojan-Node"]), loonAuto);
   console.log("\n----- loon chain sample -----\n" + body);
 }
 
@@ -395,23 +463,41 @@ const chainUrl = (target) =>
   const lines = quanxServerLines(body);
   check("quanx chain: 2 entries + 3 exits", lines.length === 5,
     `got ${lines.length}`);
-  const exitLines = lines.filter((l) => l.includes("tag=🇺🇸") ||
-    l.includes("出口-"));
-  const exitsTagged = lines.filter((l) => /, tag=.*出口-/.test(l));
+  const exitsTagged = lines.filter((l) =>
+    l.includes("via-server=链式入口"));
   check("quanx chain: exits carry via-server=entry group",
-    exitsTagged.length === 3 &&
-    exitsTagged.every((l) => l.includes("via-server=链式入口")),
-    lines.join(" | "));
-  const entriesTagged = lines.filter((l) => /, tag=.*入口-/.test(l));
-  check("quanx chain: entries have no via-server",
+    exitsTagged.length === 3, lines.join(" | "));
+  const entriesTagged = lines.filter((l) =>
+    !l.includes("via-server"));
+  check("quanx chain: entries have no via-server, names original",
     entriesTagged.length === 2 &&
-    entriesTagged.every((l) => !l.includes("via-server")));
-  void exitLines;
+    entriesTagged.every((l) =>
+      /, tag=(SS-Node|Trojan-Node)$/.test(l)) &&
+    !lines.some((l) => /, tag=.*(入口|出口)-/.test(l)),
+    lines.join(" | "));
   const sections = parseSections(body);
   const tags = lines.map((l) => l.match(/, tag=(.+)$/)[1]);
   checkRefs("quanx chain", tags, sections.get("policy"),
     ["direct", "reject"], "quanx");
   checkMainGroupNoDirect("quanx chain", sections.get("policy"), "quanx", "direct");
+  const quanxChainMain = (sections.get("policy") || [])
+    .find((l) => l.startsWith("static=Proxy"));
+  check("quanx chain: main = chain/auto/region/entry nodes",
+    JSON.stringify(groupMembersOf(quanxChainMain, "quanx")) ===
+      JSON.stringify(["链式落地", "自动测速", "南苏丹",
+        "其他节点", "SS-Node", "Trojan-Node"]),
+    quanxChainMain);
+  check("quanx chain: region static defaults auto, ends with chain",
+    (sections.get("policy") || []).some((l) => l ===
+      "static=南苏丹, 南苏丹-自动选择, SS-Node, 链式落地") &&
+    (sections.get("policy") || []).some((l) => l ===
+      "static=其他节点, 其他节点-自动选择, Trojan-Node, 链式落地"),
+    (sections.get("policy") || []).join(" | "));
+  const quanxAuto = (sections.get("policy") || [])
+    .find((l) => l.startsWith("url-latency-benchmark=自动测速"));
+  check("quanx chain: auto pool is entry-side only",
+    JSON.stringify(groupMembersOf(quanxAuto, "quanx")) ===
+      JSON.stringify(["SS-Node", "Trojan-Node"]), quanxAuto);
   console.log("\n----- quanx chain sample -----\n" + body);
 }
 

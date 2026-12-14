@@ -407,10 +407,7 @@
    "name": "GLOBAL",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "FCM",
     "YouTube",
     "Google",
@@ -449,26 +446,9 @@
    "name": "默认代理",
    "proxies": [
     "链式落地",
-    "手动选择",
-    "自动选择",
-    "负载均衡",
-    "故障转移"
+    "自动选择"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Proxy.svg"
-  },
-  {
-   "interval": 600,
-   "timeout": 3000,
-   "url": "https://www.apple.com/library/test/success.html",
-   "lazy": true,
-   "max-failed-times": 3,
-   "empty-fallback": "REJECT",
-   "type": "select",
-   "name": "手动选择",
-   "proxies": [
-    "@ALL@"
-   ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Static.svg"
   },
   {
    "interval": 600,
@@ -482,39 +462,7 @@
    "exclude-type": "DIRECT",
    "name": "自动选择",
    "proxies": [
-    "@EXITS@"
-   ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Auto.svg"
-  },
-  {
-   "interval": 600,
-   "timeout": 3000,
-   "url": "https://www.apple.com/library/test/success.html",
-   "lazy": true,
-   "max-failed-times": 3,
-   "empty-fallback": "REJECT",
-   "type": "load-balance",
-   "strategy": "sticky-sessions",
-   "exclude-type": "DIRECT",
-   "hidden": true,
-   "name": "负载均衡",
-   "proxies": [
-    "@EXITS@"
-   ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/RoundRobin.svg"
-  },
-  {
-   "interval": 600,
-   "timeout": 3000,
-   "url": "https://www.apple.com/library/test/success.html",
-   "lazy": true,
-   "max-failed-times": 3,
-   "empty-fallback": "REJECT",
-   "type": "fallback",
-   "exclude-type": "DIRECT",
-   "name": "故障转移",
-   "proxies": [
-    "@EXITS@"
+    "@POOL@"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Auto.svg"
   },
@@ -529,10 +477,7 @@
    "name": "FCM",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Fcm.svg"
@@ -548,10 +493,7 @@
    "name": "YouTube",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/YouTube.svg"
@@ -567,10 +509,7 @@
    "name": "Google",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Google.svg"
@@ -586,10 +525,7 @@
    "name": "Claude",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "default-selected": "美国",
@@ -606,10 +542,7 @@
    "name": "AI",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "default-selected": "美国",
@@ -626,10 +559,7 @@
    "name": "GitHub",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/GitHub.svg"
@@ -645,10 +575,7 @@
    "name": "Microsoft",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Microsoft.svg"
@@ -664,10 +591,7 @@
    "name": "Apple",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Apple.svg"
@@ -683,10 +607,7 @@
    "name": "Telegram",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Telegram.svg"
@@ -702,10 +623,7 @@
    "name": "Steam",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Steam.svg"
@@ -721,10 +639,7 @@
    "name": "TikTok",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "default-selected": "日本",
@@ -741,10 +656,7 @@
    "name": "Twitter",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Twitter.svg"
@@ -760,10 +672,7 @@
    "name": "Meta",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Meta.svg"
@@ -779,10 +688,7 @@
    "name": "Line",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Line.svg"
@@ -798,10 +704,7 @@
    "name": "Netflix",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Netflix.svg"
@@ -817,10 +720,7 @@
    "name": "Emby",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Emby.svg"
@@ -836,10 +736,7 @@
    "name": "PikPak",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Pikpak.svg"
@@ -855,10 +752,7 @@
    "name": "Spotify",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Spotify.svg"
@@ -874,10 +768,7 @@
    "name": "Crypto",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "default-selected": "日本",
@@ -894,10 +785,7 @@
    "name": "EHentai",
    "proxies": [
     "默认代理",
-    "手动选择",
     "自动选择",
-    "负载均衡",
-    "故障转移",
     "链式落地"
    ],
    "default-selected": "美国",
@@ -917,6 +805,7 @@
     "DIRECT",
     "REJECT-DROP"
    ],
+   "default-selected": "DIRECT",
    "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Remote.svg"
   },
   {

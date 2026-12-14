@@ -272,7 +272,7 @@ let code = null;
   const cfgWithDirect = (host, name) => [
     "proxies:",
     `  - {name: ${name}, type: vless, server: ${host}, port: 443, uuid: 00000000-0000-0000-0000-000000000000}`,
-    "  - {name: '直连 | 双栈', type: direct, udp: true}",
+    "  - {name: '直连双栈', type: direct, udp: true}",
   ].join("\n");
   const r = await shorten({
     target: "clash",
@@ -282,11 +282,158 @@ let code = null;
   check("chain from configs shortens", r.status === 200, `got ${r.status}`);
   const c2 = (await r.text()).split("/").pop();
   const body = await (await call("/m/" + c2)).text();
-  check("no direct proxy in chain entry pool", !body.includes("入口- 直连"));
-  check("no direct proxy in chain exit pool", !body.includes("出口- 直连"));
+  check("no direct proxy in chain pools (clash)",
+    !body.includes("直连双栈") &&
+    body.includes("cfg-entry") && body.includes("cfg-exit"));
   const sb = await (await call("/s/" + c2)).text();
   check("no direct proxy in sing-box chain pools",
-    !sb.includes("入口- 直连") && !sb.includes("出口- 直连"));
+    !sb.includes("直连双栈") &&
+    sb.includes('"tag": "cfg-entry"') && sb.includes('"tag": "cfg-exit"'));
+}
+
+// (b3) chain alignment with AngelaMihomo: original node names
+// (cross-pool collision suffixed), entry-side region groups
+// defaulting to their auto subgroup, every functional group
+// offering chain / region / default landing points, entry-side
+// pools, no load-balance in policy groups, no chain glyph.
+{
+  const yamlMod = await import("js-yaml");
+  const yamlLoad = yamlMod.load || (yamlMod.default && yamlMod.default.load);
+  const node = (uuid, host, name) =>
+    `vless://${uuid}@${host}:443?security=none#` +
+    encodeURIComponent(name);
+  const entry = [
+    node("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa", "jp1.example.com",
+      "🇯🇵 日本 tokyo-1"),
+    node("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb", "jp2.example.com",
+      "🇯🇵 日本 tokyo-2"),
+  ].join("|");
+  const exit = [
+    node("cccccccc-cccc-cccc-cccc-cccccccccccc", "jp3.example.com",
+      "🇯🇵 日本 tokyo-1"),
+    node("dddddddd-dddd-dddd-dddd-dddddddddd", "us1.example.com",
+      "🇺🇸 美国 us-1"),
+  ].join("|");
+  const r = await shorten({ target: "clash", entry, exit });
+  const c3 = (await r.text()).split("/").pop();
+  const body = await (await call("/m/" + c3)).text();
+  const doc = yamlLoad(body);
+  const groups = doc["proxy-groups"] || [];
+  const byName = Object.fromEntries(groups.map((x) => [x.name, x]));
+  const proxyNames = (doc.proxies || []).map((x) => String(x.name));
+  check("chain clash node names keep originals, collision suffixed",
+    proxyNames.includes("🇯🇵 日本 tokyo-1") &&
+    proxyNames.includes("🇯🇵 日本 tokyo-1 (2)") &&
+    proxyNames.includes("🇺🇸 美国 us-1"), proxyNames.join(" | "));
+  check("chain clash node names have no entry/exit prefix",
+    !proxyNames.some((n) => /(^|\s)(入口|出口)-/.test(n)),
+    proxyNames.join(" | "));
+  check("chain clash has JP region pair at the front",
+    groups[0]?.name === "日本-自动选择" && groups[1]?.name === "日本" &&
+    byName["日本-自动选择"]?.type === "url-test" &&
+    byName["日本-自动选择"]?.hidden === true &&
+    byName["日本-自动选择"]?.interval === 180 &&
+    byName["日本-自动选择"]?.tolerance === 200 &&
+    byName["日本-自动选择"]?.["empty-fallback"] === "REJECT");
+  check("chain clash JP select = auto/nodes/balance, no chain",
+    JSON.stringify(byName["日本"]?.proxies) === JSON.stringify(
+      ["日本-自动选择", "🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2",
+       "日本-负载均衡"]) &&
+    !byName["日本"]?.proxies?.includes("链式落地"),
+    JSON.stringify(byName["日本"]?.proxies));
+  check("chain clash JP balance subgroup hidden, auto params",
+    byName["日本-负载均衡"]?.type === "load-balance" &&
+    byName["日本-负载均衡"]?.hidden === true &&
+    byName["日本-负载均衡"]?.interval === 180 &&
+    byName["日本-负载均衡"]?.tolerance === 200 &&
+    JSON.stringify(byName["日本-负载均衡"]?.proxies) ===
+      JSON.stringify(["🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2"]),
+    JSON.stringify(byName["日本-负载均衡"]));
+  check("chain clash default = chain/auto/region only",
+    JSON.stringify(byName["默认代理"]?.proxies) === JSON.stringify(
+      ["链式落地", "自动选择", "日本"]) &&
+    !["故障转移", "负载均衡", "手动选择"].some((n) =>
+      byName["默认代理"]?.proxies?.includes(n)),
+    JSON.stringify(byName["默认代理"]?.proxies));
+  check("chain clash policy = default/auto/region/chain-last",
+    JSON.stringify(byName["GitHub"]?.proxies) === JSON.stringify(
+      ["默认代理", "自动选择", "日本", "链式落地"]) &&
+    byName["GitHub"]?.proxies?.at(-1) === "链式落地" &&
+    byName["Claude"]?.["default-selected"] === "美国",
+    JSON.stringify(byName["GitHub"]?.proxies));
+  check("chain clash has no manual/fallback/balance top groups",
+    !byName["手动选择"] && !byName["故障转移"] &&
+    !byName["负载均衡"] &&
+    groups.every((g) => !(g.proxies || []).some((m) =>
+      ["手动选择", "故障转移", "负载均衡"].includes(m))));
+  check("chain clash auto pool is entry-side, skeleton params",
+    JSON.stringify(byName["自动选择"]?.proxies) === JSON.stringify(
+      ["🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2"]) &&
+    byName["自动选择"]?.interval === 600 &&
+    byName["自动选择"]?.tolerance === 50);
+  check("chain clash GLOBAL offers default/chain/region pair",
+    byName["GLOBAL"]?.proxies?.includes("默认代理") &&
+    byName["GLOBAL"]?.proxies?.includes("链式落地") &&
+    byName["GLOBAL"]?.proxies?.includes("日本") &&
+    byName["GLOBAL"]?.proxies?.includes("日本-自动选择"));
+  check("chain clash catch-all = default/region/chain-last",
+    JSON.stringify(byName["漏网之鱼"]?.proxies) === JSON.stringify(
+      ["默认代理", "日本", "链式落地"]),
+    JSON.stringify(byName["漏网之鱼"]?.proxies));
+  check("chain clash remote = skeleton, DIRECT default, no inject",
+    JSON.stringify(byName["远控工具"]?.proxies) === JSON.stringify(
+      ["默认代理", "DIRECT", "REJECT-DROP"]) &&
+    byName["远控工具"]?.["default-selected"] === "DIRECT" &&
+    !byName["AdBlock"]?.proxies?.includes("日本") &&
+    !byName["直连"]?.proxies?.includes("日本"),
+    JSON.stringify(byName["远控工具"]));
+  check("chain clash group names carry no chain glyph",
+    !groups.some((g) => String(g.name).startsWith("⛓")) &&
+    !!byName["链式落地-自动选择"] && !!byName["自动选择"]);
+  const sbBody = await (await call("/s/" + c3)).text();
+  const sbDoc = JSON.parse(sbBody);
+  const tags = Object.fromEntries(
+    (sbDoc.outbounds || []).map((o) => [o.tag, o]));
+  check("chain sing-box JP selector = auto/nodes, no chain/balance",
+    tags["日本"]?.default === "日本-自动选择" &&
+    JSON.stringify(tags["日本"]?.outbounds) === JSON.stringify(
+      ["日本-自动选择", "🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2"]) &&
+    !tags["日本-负载均衡"] &&
+    tags["日本-自动选择"]?.interval === "180s" &&
+    tags["日本-自动选择"]?.tolerance === 200,
+    JSON.stringify(tags["日本"]));
+  check("chain sing-box default = chain/auto/region",
+    JSON.stringify(tags["默认代理"]?.outbounds) === JSON.stringify(
+      ["链式落地", "自动选择", "日本"]) &&
+    tags["默认代理"]?.default === "链式落地",
+    JSON.stringify(tags["默认代理"]));
+  check("chain sing-box policy = default/auto/region/chain-last",
+    JSON.stringify(tags["YouTube"]?.outbounds) === JSON.stringify(
+      ["默认代理", "自动选择", "日本", "链式落地"]) &&
+    tags["YouTube"]?.outbounds?.at(-1) === "链式落地",
+    JSON.stringify(tags["YouTube"]?.outbounds));
+  check("chain sing-box has no manual/fallback/balance top groups",
+    !tags["手动选择"] && !tags["故障转移"] && !tags["负载均衡"] &&
+    (sbDoc.outbounds || []).every((o) => !(o.outbounds || []).some(
+      (m) => ["手动选择", "故障转移", "负载均衡"].includes(m))));
+  check("chain sing-box catch-all = default/direct/region/chain",
+    JSON.stringify(tags["漏网之鱼"]?.outbounds) === JSON.stringify(
+      ["默认代理", "直连", "日本", "链式落地"]),
+    JSON.stringify(tags["漏网之鱼"]?.outbounds));
+  check("chain sing-box remote = skeleton, direct default",
+    JSON.stringify(tags["远控工具"]?.outbounds) === JSON.stringify(
+      ["REJECT", "默认代理", "direct", "直连"]) &&
+    tags["远控工具"]?.default === "direct",
+    JSON.stringify(tags["远控工具"]));
+  check("chain sing-box auto pool is entry-side, skeleton params",
+    JSON.stringify(tags["自动选择"]?.outbounds) === JSON.stringify(
+      ["🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2"]) &&
+    tags["自动选择"]?.interval === "10m" &&
+    tags["自动选择"]?.tolerance === 50);
+  check("chain sing-box node tags original, collision suffixed",
+    !!tags["🇯🇵 日本 tokyo-1"] && !!tags["🇯🇵 日本 tokyo-1 (2)"] &&
+    !(sbDoc.outbounds || []).some((o) =>
+      /(^|\s)(入口|出口)-/.test(String(o.tag || ""))));
 }
 
 // (c) identical content dedupes to the same code
@@ -544,15 +691,45 @@ let code = null;
   check("plain clash has JP region select", !!byName["日本"]);
   check("plain clash has JP auto group", !!byName["日本-自动选择"]);
   check("plain clash has SG region pair", !!byName["新加坡"] && !!byName["新加坡-自动选择"]);
-  check("plain clash JP select defaults to its auto group",
-    Array.isArray(byName["日本"]?.proxies) &&
-    byName["日本"].proxies[0] === "日本-自动选择");
+  check("plain clash JP select = auto/nodes/balance subgroup",
+    JSON.stringify(byName["日本"]?.proxies) === JSON.stringify(
+      ["日本-自动选择", "🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2",
+       "日本-负载均衡"]) &&
+    byName["日本-负载均衡"]?.type === "load-balance" &&
+    byName["日本-负载均衡"]?.hidden === true &&
+    byName["日本-负载均衡"]?.interval === 600 &&
+    byName["日本-负载均衡"]?.tolerance === 50 &&
+    JSON.stringify(byName["日本-负载均衡"]?.proxies) ===
+      JSON.stringify(["🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2"]),
+    JSON.stringify(byName["日本"]?.proxies));
   check("plain clash region groups rank first in the list",
     groups[0]?.name === "日本-自动选择" && groups[1]?.name === "日本");
-  check("plain clash auto-pick leads the default group",
-    byName["默认代理"]?.proxies?.[0] === "自动选择" &&
-    byName["默认代理"]?.proxies?.[1] === "日本");
+  check("plain clash default = auto/regions only",
+    JSON.stringify(byName["默认代理"]?.proxies) === JSON.stringify(
+      ["自动选择", "日本", "新加坡"]) &&
+    !["故障转移", "负载均衡", "手动选择"].some((n) =>
+      byName["默认代理"]?.proxies?.includes(n)),
+    JSON.stringify(byName["默认代理"]?.proxies));
   check("plain clash info node proves no region", !byName["英国"]);
+  check("plain clash has no manual/fallback/balance top groups",
+    !byName["手动选择"] && !byName["故障转移"] &&
+    !byName["负载均衡"] &&
+    groups.every((g) => !(g.proxies || []).some((m) =>
+      ["手动选择", "故障转移", "负载均衡"].includes(m))));
+  check("plain clash policy = default/auto/regions",
+    JSON.stringify(byName["GitHub"]?.proxies) === JSON.stringify(
+      ["默认代理", "自动选择", "日本", "新加坡"]) &&
+    byName["Claude"]?.["default-selected"] === "美国",
+    JSON.stringify(byName["GitHub"]?.proxies));
+  check("plain clash catch-all = default/regions",
+    JSON.stringify(byName["漏网之鱼"]?.proxies) === JSON.stringify(
+      ["默认代理", "日本", "新加坡"]),
+    JSON.stringify(byName["漏网之鱼"]?.proxies));
+  check("plain clash remote = skeleton, DIRECT default, no inject",
+    JSON.stringify(byName["远控工具"]?.proxies) === JSON.stringify(
+      ["默认代理", "DIRECT", "REJECT-DROP"]) &&
+    byName["远控工具"]?.["default-selected"] === "DIRECT",
+    JSON.stringify(byName["远控工具"]));
   const r2 = await shorten({ target: "singbox", url: nodes });
   const scode = (await r2.text()).split("/").pop();
   const g2 = await call("/s/" + scode);
@@ -563,15 +740,36 @@ let code = null;
   check("plain sing-box has no plain exit tier either", !tags["出口优选"]);
   check("plain sing-box info node filtered out", !body2.includes("剩余流量"));
   check("plain sing-box has JP region pair", !!tags["日本"] && !!tags["日本-自动选择"]);
-  check("plain sing-box JP select defaults to its auto group",
-    tags["日本"]?.outbounds?.[0] === "日本-自动选择");
+  check("plain sing-box JP select = auto/nodes, no balance subgroup",
+    JSON.stringify(tags["日本"]?.outbounds) === JSON.stringify(
+      ["日本-自动选择", "🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2"]) &&
+    !tags["日本-负载均衡"],
+    JSON.stringify(tags["日本"]?.outbounds));
   check("plain sing-box region groups rank first among groups",
     (doc2.outbounds || []).findIndex((o) => o.tag === "日本-自动选择") <
     (doc2.outbounds || []).findIndex((o) => o.tag === "默认代理"));
-  check("plain sing-box auto-pick leads the default group",
-    tags["默认代理"]?.outbounds?.[0] === "自动选择" &&
-    tags["默认代理"]?.default === "自动选择" &&
-    tags["默认代理"]?.outbounds?.[1] === "日本");
+  check("plain sing-box default = auto/regions, default auto",
+    JSON.stringify(tags["默认代理"]?.outbounds) === JSON.stringify(
+      ["自动选择", "日本", "新加坡"]) &&
+    tags["默认代理"]?.default === "自动选择",
+    JSON.stringify(tags["默认代理"]));
+  check("plain sing-box has no manual/fallback/balance top groups",
+    !tags["手动选择"] && !tags["故障转移"] && !tags["负载均衡"] &&
+    (doc2.outbounds || []).every((o) => !(o.outbounds || []).some(
+      (m) => ["手动选择", "故障转移", "负载均衡"].includes(m))));
+  check("plain sing-box policy = default/auto/regions",
+    JSON.stringify(tags["YouTube"]?.outbounds) === JSON.stringify(
+      ["默认代理", "自动选择", "日本", "新加坡"]),
+    JSON.stringify(tags["YouTube"]?.outbounds));
+  check("plain sing-box catch-all = default/direct/regions",
+    JSON.stringify(tags["漏网之鱼"]?.outbounds) === JSON.stringify(
+      ["默认代理", "直连", "日本", "新加坡"]),
+    JSON.stringify(tags["漏网之鱼"]?.outbounds));
+  check("plain sing-box remote = skeleton, direct default",
+    JSON.stringify(tags["远控工具"]?.outbounds) === JSON.stringify(
+      ["REJECT", "默认代理", "direct", "直连"]) &&
+    tags["远控工具"]?.default === "direct",
+    JSON.stringify(tags["远控工具"]));
 }
 
 // ------------------------------------------ mrs behavior mapping

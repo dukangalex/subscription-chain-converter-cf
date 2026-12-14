@@ -3564,10 +3564,7 @@ var skeleton_clash_default = {
       name: "GLOBAL",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "FCM",
         "YouTube",
         "Google",
@@ -3606,26 +3603,9 @@ var skeleton_clash_default = {
       name: "\u9ED8\u8BA4\u4EE3\u7406",
       proxies: [
         "\u94FE\u5F0F\u843D\u5730",
-        "\u624B\u52A8\u9009\u62E9",
-        "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB"
+        "\u81EA\u52A8\u9009\u62E9"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Proxy.svg"
-    },
-    {
-      interval: 600,
-      timeout: 3e3,
-      url: "https://www.apple.com/library/test/success.html",
-      lazy: true,
-      "max-failed-times": 3,
-      "empty-fallback": "REJECT",
-      type: "select",
-      name: "\u624B\u52A8\u9009\u62E9",
-      proxies: [
-        "@ALL@"
-      ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Static.svg"
     },
     {
       interval: 600,
@@ -3639,39 +3619,7 @@ var skeleton_clash_default = {
       "exclude-type": "DIRECT",
       name: "\u81EA\u52A8\u9009\u62E9",
       proxies: [
-        "@EXITS@"
-      ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Auto.svg"
-    },
-    {
-      interval: 600,
-      timeout: 3e3,
-      url: "https://www.apple.com/library/test/success.html",
-      lazy: true,
-      "max-failed-times": 3,
-      "empty-fallback": "REJECT",
-      type: "load-balance",
-      strategy: "sticky-sessions",
-      "exclude-type": "DIRECT",
-      hidden: true,
-      name: "\u8D1F\u8F7D\u5747\u8861",
-      proxies: [
-        "@EXITS@"
-      ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/RoundRobin.svg"
-    },
-    {
-      interval: 600,
-      timeout: 3e3,
-      url: "https://www.apple.com/library/test/success.html",
-      lazy: true,
-      "max-failed-times": 3,
-      "empty-fallback": "REJECT",
-      type: "fallback",
-      "exclude-type": "DIRECT",
-      name: "\u6545\u969C\u8F6C\u79FB",
-      proxies: [
-        "@EXITS@"
+        "@POOL@"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Auto.svg"
     },
@@ -3686,10 +3634,7 @@ var skeleton_clash_default = {
       name: "FCM",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Fcm.svg"
@@ -3705,10 +3650,7 @@ var skeleton_clash_default = {
       name: "YouTube",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/YouTube.svg"
@@ -3724,10 +3666,7 @@ var skeleton_clash_default = {
       name: "Google",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Google.svg"
@@ -3743,10 +3682,7 @@ var skeleton_clash_default = {
       name: "Claude",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u7F8E\u56FD",
@@ -3763,10 +3699,7 @@ var skeleton_clash_default = {
       name: "AI",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u7F8E\u56FD",
@@ -3783,10 +3716,7 @@ var skeleton_clash_default = {
       name: "GitHub",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/GitHub.svg"
@@ -3802,10 +3732,7 @@ var skeleton_clash_default = {
       name: "Microsoft",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Microsoft.svg"
@@ -3821,10 +3748,7 @@ var skeleton_clash_default = {
       name: "Apple",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Apple.svg"
@@ -3840,10 +3764,7 @@ var skeleton_clash_default = {
       name: "Telegram",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Telegram.svg"
@@ -3859,10 +3780,7 @@ var skeleton_clash_default = {
       name: "Steam",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Steam.svg"
@@ -3878,10 +3796,7 @@ var skeleton_clash_default = {
       name: "TikTok",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u65E5\u672C",
@@ -3898,10 +3813,7 @@ var skeleton_clash_default = {
       name: "Twitter",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Twitter.svg"
@@ -3917,10 +3829,7 @@ var skeleton_clash_default = {
       name: "Meta",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Meta.svg"
@@ -3936,10 +3845,7 @@ var skeleton_clash_default = {
       name: "Line",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Line.svg"
@@ -3955,10 +3861,7 @@ var skeleton_clash_default = {
       name: "Netflix",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Netflix.svg"
@@ -3974,10 +3877,7 @@ var skeleton_clash_default = {
       name: "Emby",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Emby.svg"
@@ -3993,10 +3893,7 @@ var skeleton_clash_default = {
       name: "PikPak",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Pikpak.svg"
@@ -4012,10 +3909,7 @@ var skeleton_clash_default = {
       name: "Spotify",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Spotify.svg"
@@ -4031,10 +3925,7 @@ var skeleton_clash_default = {
       name: "Crypto",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u65E5\u672C",
@@ -4051,10 +3942,7 @@ var skeleton_clash_default = {
       name: "EHentai",
       proxies: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "\u8D1F\u8F7D\u5747\u8861",
-        "\u6545\u969C\u8F6C\u79FB",
         "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u7F8E\u56FD",
@@ -4074,6 +3962,7 @@ var skeleton_clash_default = {
         "DIRECT",
         "REJECT-DROP"
       ],
+      "default-selected": "DIRECT",
       icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Remote.svg"
     },
     {
@@ -4917,25 +4806,16 @@ var skeleton_singbox_default = {
       tag: "\u9ED8\u8BA4\u4EE3\u7406",
       outbounds: [
         "\u94FE\u5F0F\u843D\u5730",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9"
       ],
       interrupt_exist_connections: false,
       default: "\u94FE\u5F0F\u843D\u5730"
     },
     {
-      type: "selector",
-      tag: "\u624B\u52A8\u9009\u62E9",
-      outbounds: [
-        "@ALL@"
-      ],
-      interrupt_exist_connections: false
-    },
-    {
       type: "urltest",
       tag: "\u81EA\u52A8\u9009\u62E9",
       outbounds: [
-        "@EXITS@"
+        "@POOL@"
       ],
       url: "https://www.gstatic.com/generate_204",
       interval: "10m",
@@ -4956,7 +4836,6 @@ var skeleton_singbox_default = {
       tag: "FCM",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -4968,7 +4847,6 @@ var skeleton_singbox_default = {
       tag: "YouTube",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -4979,7 +4857,6 @@ var skeleton_singbox_default = {
       tag: "Google",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -4990,7 +4867,6 @@ var skeleton_singbox_default = {
       tag: "ClaudeAI",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5002,7 +4878,6 @@ var skeleton_singbox_default = {
       tag: "AI",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5014,7 +4889,6 @@ var skeleton_singbox_default = {
       tag: "Microsoft",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5025,7 +4899,6 @@ var skeleton_singbox_default = {
       tag: "Apple",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5036,7 +4909,6 @@ var skeleton_singbox_default = {
       tag: "Telegram",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5047,7 +4919,6 @@ var skeleton_singbox_default = {
       tag: "Steam",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5058,7 +4929,6 @@ var skeleton_singbox_default = {
       tag: "TikTok",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5069,7 +4939,6 @@ var skeleton_singbox_default = {
       tag: "Twitter",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5080,7 +4949,6 @@ var skeleton_singbox_default = {
       tag: "Meta",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5091,7 +4959,6 @@ var skeleton_singbox_default = {
       tag: "Line",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5102,7 +4969,6 @@ var skeleton_singbox_default = {
       tag: "Netflix",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5113,7 +4979,6 @@ var skeleton_singbox_default = {
       tag: "Emby",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5124,7 +4989,6 @@ var skeleton_singbox_default = {
       tag: "PikPak",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5135,7 +4999,6 @@ var skeleton_singbox_default = {
       tag: "Spotify",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5146,7 +5009,6 @@ var skeleton_singbox_default = {
       tag: "Crypto",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5157,7 +5019,6 @@ var skeleton_singbox_default = {
       tag: "EHentai",
       outbounds: [
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
@@ -5173,7 +5034,8 @@ var skeleton_singbox_default = {
         "direct",
         "\u76F4\u8FDE"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "direct"
     },
     {
       type: "selector",
@@ -6793,7 +6655,26 @@ function preparePlainNodes(nodes) {
   }
   return { nodes: kept, renameMap };
 }
-var MEMBER_TOKENS = /* @__PURE__ */ new Set(["@ENTRIES@", "@EXITS@", "@ALL@"]);
+function dedupeChainNames(entryNames, exitNames, extraReserved = []) {
+  const used = /* @__PURE__ */ new Set(
+    [...RESERVED_NAMES, ...CHAIN_GROUPS, ...extraReserved]
+  );
+  const claim = (raw) => {
+    let base = String(raw ?? "");
+    if (!base) base = "\u8282\u70B9";
+    if (!used.has(base)) {
+      used.add(base);
+      return base;
+    }
+    let i = 2;
+    let cand = `${base} (${i})`;
+    while (used.has(cand)) cand = `${base} (${++i})`;
+    used.add(cand);
+    return cand;
+  };
+  return [entryNames.map(claim), exitNames.map(claim)];
+}
+var MEMBER_TOKENS = /* @__PURE__ */ new Set(["@ENTRIES@", "@EXITS@", "@ALL@", "@POOL@"]);
 var LINK_ALPHABET = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 var CODE_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_";
 var MANIFEST = rules_manifest_default;
@@ -6973,7 +6854,7 @@ footer a{color:#5eead4}
 <p class="note">\u751F\u6210\u7684\u94FE\u63A5\u53EF\u76F4\u63A5\u5F53\u8BA2\u9605\u5730\u5740\u586B\u8FDB\u5BA2\u6237\u7AEF\uFF0C\u6BCF\u6B21\u66F4\u65B0\u90FD\u4F1A\u91CD\u65B0\u6309\u5165\u53E3\u5230\u51FA\u53E3\u4E32\u597D\u3002\u77ED\u94FE\u91CC\u7684\u5B57\u6BCD\u4EE3\u8868\u683C\u5F0F\uFF1A/m/ Mihomo\u3001/s/ sing-box\u3001/v/ V2Ray\u3001/g/ Surge\u3001/l/ Loon\u3001/q/ Quantumult X\uFF0C\u540C\u4E00\u4E2A\u7801\u6539\u5B57\u6BCD\u5C31\u80FD\u5207\u6362\u683C\u5F0F\uFF0C\u4E0D\u7528\u91CD\u65B0\u751F\u6210\uFF1B/c/ \u662F\u81EA\u9002\u5E94\u94FE\u63A5\uFF1A\u6309\u6765\u53D6\u8BA2\u9605\u7684\u5BA2\u6237\u7AEF\u81EA\u52A8\u51FA\u5BF9\u5E94\u683C\u5F0F\uFF0C\u8BA4\u4E0D\u51FA\u65F6\u6309\u751F\u6210\u65F6\u9009\u7684\u683C\u5F0F\u51FA\u3002</p>
 </div>
 
-<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.26 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
+<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.27 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -7210,7 +7091,7 @@ function attemptC(force){
 // file with the one built into this page; prompt only when newer.
 // The result is cached for a day; dismissing hides that version.
 (function(){
-  var CURVER="1.1.26";
+  var CURVER="1.1.27";
   var REPO="https://github.com/dukangalex/subscription-chain-converter-cf";
   var KEY="conv_update_check";
   function ver(s){return String(s||"").trim().replace(/^v/,"").split(".").map(function(x){return parseInt(x,10)||0})}
@@ -7281,7 +7162,7 @@ function attemptC(force){
 </body>
 </html>
 `;
-var VERSION = "1.1.26";
+var VERSION = "1.1.27";
 var lastAutoFill = 0;
 var _enc = new TextEncoder();
 var _dec = new TextDecoder();
@@ -8698,15 +8579,36 @@ function quanxEmit(node) {
   return parts.join(", ");
 }
 var TEXT_EMITTERS = { surge: surgeEmit, loon: loonEmit, quanx: quanxEmit };
-function renderPairs(target, nodes, rename) {
+function renderPairs(target, nodes) {
   const emit = TEXT_EMITTERS[target];
   const out = [];
   for (const n of nodes) {
     const body = emit(n);
     if (body === null) continue;
-    out.push({ name: txtName(rename ? rename(n.name) : n.name), body });
+    out.push({ name: txtName(n.name), body });
   }
   return out;
+}
+function dedupeTextPairs(entries, exits) {
+  const [en, xn] = dedupeChainNames(
+    (entries || []).map((p) => p.name),
+    exits.map((p) => p.name),
+    [
+      "Proxy",
+      AUTO_GROUP,
+      CHAIN_GROUP,
+      "DIRECT",
+      "direct",
+      "REJECT",
+      "reject"
+    ]
+  );
+  (entries || []).forEach((p, i) => {
+    p.name = en[i];
+  });
+  exits.forEach((p, i) => {
+    p.name = xn[i];
+  });
 }
 var PRIVATE_RULES = [
   ["10.0.0.0/8"],
@@ -8730,7 +8632,7 @@ function assembleSurge(entries, exits) {
   }
   const en = (entries || []).map((p) => p.name);
   const xn = exits.map((p) => p.name);
-  const all = [...en, ...xn];
+  const plan = regionPlan(entries ? en : xn);
   lines.push("", "[Proxy Group]");
   if (entries) {
     lines.push(`${ENTRY_AUTO_SUB} = url-test, ${en.join(", ")}, url=${TEST_URL}, interval=180, tolerance=200`);
@@ -8738,8 +8640,13 @@ function assembleSurge(entries, exits) {
     lines.push(`${EXIT_AUTO_SUB} = url-test, ${xn.join(", ")}, url=${TEST_URL}, interval=180, tolerance=200`);
     lines.push(`${EXIT_AUTO} = select, ${EXIT_AUTO_SUB}, ${xn.join(", ")}`);
   }
-  lines.push("Proxy = select, " + (entries ? `${EXIT_AUTO}, ` : "") + `${AUTO_GROUP}, ${all.join(", ")}`);
-  lines.push(`${AUTO_GROUP} = url-test, ${xn.join(", ")}, url=${TEST_URL}, interval=180, tolerance=200`);
+  for (const r of plan.pairs) {
+    lines.push(`${r.name}-\u81EA\u52A8\u9009\u62E9 = url-test, ${r.members.join(", ")}, url=${TEST_URL}, interval=180, tolerance=200`);
+    lines.push(`${r.name} = select, ${r.name}-\u81EA\u52A8\u9009\u62E9, ${r.members.join(", ")}` + (entries ? `, ${EXIT_AUTO}` : ""));
+  }
+  const main = entries ? [EXIT_AUTO, AUTO_GROUP, ...plan.selectNames, ...en] : [AUTO_GROUP, ...plan.selectNames, ...xn];
+  lines.push(`Proxy = select, ${main.join(", ")}`);
+  lines.push(`${AUTO_GROUP} = url-test, ${(entries ? en : xn).join(", ")}, url=${TEST_URL}, interval=180, tolerance=200`);
   lines.push("", "[Rule]");
   for (const [cidr] of PRIVATE_RULES) {
     lines.push(`IP-CIDR,${cidr},DIRECT,no-resolve`);
@@ -8760,7 +8667,7 @@ function assembleLoon(entries, exits) {
   for (const p of exits) lines.push(`${p.name} = ${p.body}`);
   const en = (entries || []).map((p) => p.name);
   const xn = exits.map((p) => p.name);
-  const all = [...en, ...xn];
+  const plan = regionPlan(entries ? en : xn);
   if (entries) {
     lines.push(
       "",
@@ -8775,8 +8682,13 @@ function assembleLoon(entries, exits) {
     lines.push(`${EXIT_AUTO_SUB} = url-test,${xn.join(",")},url=${TEST_URL},interval=180,tolerance=200`);
     lines.push(`${EXIT_AUTO} = select,${EXIT_AUTO_SUB},${xn.join(",")}`);
   }
-  lines.push("Proxy = select," + (entries ? `${CHAIN_GROUP},${EXIT_AUTO},` : "") + `${AUTO_GROUP},${all.join(",")}`);
-  lines.push(`${AUTO_GROUP} = url-test,${xn.join(",")},url=${TEST_URL},interval=180,tolerance=200`);
+  for (const r of plan.pairs) {
+    lines.push(`${r.name}-\u81EA\u52A8\u9009\u62E9 = url-test,${r.members.join(",")},url=${TEST_URL},interval=180,tolerance=200`);
+    lines.push(`${r.name} = select,${r.name}-\u81EA\u52A8\u9009\u62E9,${r.members.join(",")}` + (entries ? `,${EXIT_AUTO}` : ""));
+  }
+  const main = entries ? [CHAIN_GROUP, EXIT_AUTO, AUTO_GROUP, ...plan.selectNames, ...en] : [AUTO_GROUP, ...plan.selectNames, ...xn];
+  lines.push(`Proxy = select,${main.join(",")}`);
+  lines.push(`${AUTO_GROUP} = url-test,${(entries ? en : xn).join(",")},url=${TEST_URL},interval=180,tolerance=200`);
   lines.push("", "[Rule]");
   for (const [cidr] of PRIVATE_RULES) {
     lines.push(`IP-CIDR,${cidr},DIRECT,no-resolve`);
@@ -8802,7 +8714,7 @@ function assembleQuanx(entries, exits) {
   }
   const en = (entries || []).map((p) => p.name);
   const xn = exits.map((p) => p.name);
-  const all = [...en, ...xn];
+  const plan = regionPlan(entries ? en : xn);
   lines.push("", "[policy]");
   if (entries) {
     lines.push(`url-latency-benchmark=${ENTRY_AUTO_SUB}, ${en.join(", ")}, check-interval=180, tolerance=200`);
@@ -8810,8 +8722,13 @@ function assembleQuanx(entries, exits) {
     lines.push(`url-latency-benchmark=${EXIT_AUTO_SUB}, ${xn.join(", ")}, check-interval=180, tolerance=200`);
     lines.push(`static=${EXIT_AUTO}, ${EXIT_AUTO_SUB}, ${xn.join(", ")}`);
   }
-  lines.push("static=Proxy, " + (entries ? `${EXIT_AUTO}, ` : "") + `${AUTO_GROUP}, ${all.join(", ")}`);
-  lines.push(`url-latency-benchmark=${AUTO_GROUP}, ${xn.join(", ")}, check-interval=180, tolerance=200`);
+  for (const r of plan.pairs) {
+    lines.push(`url-latency-benchmark=${r.name}-\u81EA\u52A8\u9009\u62E9, ${r.members.join(", ")}, check-interval=180, tolerance=200`);
+    lines.push(`static=${r.name}, ${r.name}-\u81EA\u52A8\u9009\u62E9, ${r.members.join(", ")}` + (entries ? `, ${EXIT_AUTO}` : ""));
+  }
+  const main = entries ? [EXIT_AUTO, AUTO_GROUP, ...plan.selectNames, ...en] : [AUTO_GROUP, ...plan.selectNames, ...xn];
+  lines.push(`static=Proxy, ${main.join(", ")}`);
+  lines.push(`url-latency-benchmark=${AUTO_GROUP}, ${(entries ? en : xn).join(", ")}, check-interval=180, tolerance=200`);
   lines.push("", "[filter_local]");
   for (const [cidr] of PRIVATE_RULES) {
     lines.push(`ip-cidr, ${cidr}, direct`);
@@ -8848,7 +8765,8 @@ function buildTextPlain(target, nodes) {
       "text/plain; charset=utf-8"
     ];
   }
-  const pairs = renderPairs(target, nodes, null);
+  const pairs = renderPairs(target, nodes);
+  dedupeTextPairs(null, pairs);
   if (!pairs.length) {
     throw new Error(`\u6CA1\u6709 ${TEXT_FORMAT_NAMES[target]} \u53EF\u7528\u7684\u8282\u70B9\uFF08\u8BE5\u5BA2\u6237\u7AEF\u4E0D\u652F\u6301\u6240\u7ED9\u534F\u8BAE\uFF09`);
   }
@@ -8876,16 +8794,9 @@ async function mergeTextChain(target, entryItems, exitItems, opts, sink) {
   const xnodes = applyXhttpPolicy(chainPool(await gather(exitItems, sink)), target, opts);
   if (!xnodes.length) throw new Error("\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
   STAGE.cur = "merge";
-  const entries = renderPairs(
-    target,
-    enodes,
-    (name) => clashPrefixedName("\u5165\u53E3-", name)
-  );
-  const exits = renderPairs(
-    target,
-    xnodes,
-    (name) => clashPrefixedName("\u51FA\u53E3-", name)
-  );
+  const entries = renderPairs(target, enodes);
+  const exits = renderPairs(target, xnodes);
+  dedupeTextPairs(entries, exits);
   if (!entries.length || !exits.length) {
     throw new Error(`\u6CA1\u6709 ${TEXT_FORMAT_NAMES[target]} \u53EF\u7528\u7684\u5165\u53E3\u6216\u51FA\u53E3\u8282\u70B9\uFF08\u8BE5\u5BA2\u6237\u7AEF\u4E0D\u652F\u6301\u6240\u7ED9\u534F\u8BAE\uFF09`);
   }
@@ -8908,22 +8819,24 @@ function fillMembers(mem, entryNames, exitNames) {
   for (const m of mem) {
     if (m === "@ENTRIES@") out.push(...entryNames);
     else if (m === "@EXITS@") out.push(...exitNames);
-    else if (MEMBER_TOKENS.has(m)) out.push(...entryNames, ...exitNames);
+    else if (m === "@POOL@") {
+      out.push(...entryNames.length ? entryNames : exitNames);
+    } else if (MEMBER_TOKENS.has(m)) out.push(...entryNames, ...exitNames);
     else out.push(m);
   }
   return out;
 }
-function isRegionalIndicator(ch) {
-  const cp = ch.codePointAt(0);
-  return cp >= 127462 && cp <= 127487;
+function insertRegionsAfterAuto(members, regionNames) {
+  const add = regionNames.filter((n) => !members.includes(n));
+  const at = members.indexOf("\u81EA\u52A8\u9009\u62E9");
+  if (at < 0) return [...members, ...add];
+  return [...members.slice(0, at + 1), ...add, ...members.slice(at + 1)];
 }
-function clashPrefixedName(prefix, name) {
-  name = name || "";
-  const cps = [...name];
-  if (cps.length >= 2 && isRegionalIndicator(cps[0]) && isRegionalIndicator(cps[1])) {
-    return cps[0] + cps[1] + " " + prefix + cps.slice(2).join("");
-  }
-  return prefix + name;
+function insertRegionsBeforeChain(members, regionNames) {
+  const add = regionNames.filter((n) => !members.includes(n));
+  const at = members.indexOf(EXIT_AUTO);
+  if (at < 0) return [...members, ...add];
+  return [...members.slice(0, at), ...add, ...members.slice(at)];
 }
 function sbLeafFix(o) {
   const st = String(o.domain_strategy || "");
@@ -8944,24 +8857,83 @@ function sbLeafFix(o) {
 }
 function ownClashChain(eprox, xprox, origin) {
   const sk = materialize(skeleton_clash_default, origin);
-  const entries = [], exits = [];
-  for (const p of eprox) {
-    const q = { ...p };
-    q.name = clashPrefixedName("\u5165\u53E3-", q.name);
-    entries.push(q);
-  }
-  for (const p of xprox) {
-    const q = { ...p };
-    q.name = clashPrefixedName("\u51FA\u53E3-", q.name);
-    q["dialer-proxy"] = ENTRY_AUTO;
-    exits.push(q);
-  }
-  const en = entries.map((p) => p.name);
-  const xn = exits.map((p) => p.name);
+  const [en, xn] = dedupeChainNames(
+    eprox.map((p) => p.name),
+    xprox.map((p) => p.name)
+  );
+  const entries = eprox.map((p, i) => ({ ...p, name: en[i] }));
+  const exits = xprox.map((p, i) => ({
+    ...p,
+    name: xn[i],
+    "dialer-proxy": ENTRY_AUTO
+  }));
   const specials = (sk.proxies || []).filter((x) => x !== "@NODES@");
   sk.proxies = [...entries, ...exits, ...specials];
   for (const g of sk["proxy-groups"] || []) {
     g.proxies = fillMembers(g.proxies, en, xn);
+  }
+  const plan = regionPlan(en);
+  const regionGroups = [];
+  for (const r of plan.pairs) {
+    const autoName = `${r.name}-\u81EA\u52A8\u9009\u62E9`;
+    const balanceName = `${r.name}-\u8D1F\u8F7D\u5747\u8861`;
+    regionGroups.push({
+      name: autoName,
+      type: "url-test",
+      hidden: true,
+      url: "https://www.gstatic.com/generate_204",
+      interval: 180,
+      tolerance: 200,
+      "empty-fallback": "REJECT",
+      proxies: r.members
+    });
+    const sel = {
+      name: r.name,
+      type: "select",
+      "empty-fallback": "REJECT",
+      proxies: [autoName, ...r.members, balanceName]
+    };
+    if (r.icon) sel.icon = r.icon;
+    regionGroups.push(sel);
+    regionGroups.push({
+      name: balanceName,
+      type: "load-balance",
+      hidden: true,
+      strategy: "sticky-sessions",
+      url: "https://www.gstatic.com/generate_204",
+      interval: 180,
+      tolerance: 200,
+      "empty-fallback": "REJECT",
+      proxies: r.members
+    });
+  }
+  if (regionGroups.length) {
+    const NO_INJECT = /* @__PURE__ */ new Set([
+      "\u81EA\u52A8\u9009\u62E9",
+      "\u8FDC\u63A7\u5DE5\u5177",
+      "AdBlock",
+      "\u76F4\u8FDE",
+      ...CHAIN_GROUPS
+    ]);
+    for (const g of sk["proxy-groups"] || []) {
+      if (!Array.isArray(g.proxies)) continue;
+      const add = (names) => {
+        g.proxies = [
+          ...g.proxies,
+          ...names.filter((n) => !g.proxies.includes(n))
+        ];
+      };
+      if (g.name === "\u9ED8\u8BA4\u4EE3\u7406") {
+        g.proxies = insertRegionsAfterAuto(g.proxies, plan.selectNames);
+      } else if (g.name === "GLOBAL") add(plan.pairNames);
+      else if (!NO_INJECT.has(g.name)) {
+        g.proxies = insertRegionsBeforeChain(
+          g.proxies,
+          plan.selectNames
+        );
+      }
+    }
+    sk["proxy-groups"] = [...regionGroups, ...sk["proxy-groups"] || []];
   }
   return [
     dump(sk, { noRefs: true, lineWidth: 80 }),
@@ -8970,21 +8942,23 @@ function ownClashChain(eprox, xprox, origin) {
 }
 function ownSingboxChain(enodes, xnodes, origin) {
   const sk = materialize(skeleton_singbox_default, origin);
-  const entries = [], exits = [];
-  for (const o0 of enodes) {
+  const [en, xn] = dedupeChainNames(
+    enodes.map((o) => o.tag),
+    xnodes.map((o) => o.tag),
+    ["direct"]
+  );
+  const entries = enodes.map((o0, i) => {
     const o = sbLeafFix({ ...o0 });
     delete o.detour;
-    o.tag = "\u5165\u53E3-" + o.tag;
-    entries.push(o);
-  }
-  for (const o0 of xnodes) {
+    o.tag = en[i];
+    return o;
+  });
+  const exits = xnodes.map((o0, i) => {
     const o = sbLeafFix({ ...o0 });
-    o.tag = "\u51FA\u53E3-" + o.tag;
+    o.tag = xn[i];
     o.detour = ENTRY_AUTO;
-    exits.push(o);
-  }
-  const en = entries.map((o) => o.tag);
-  const xn = exits.map((o) => o.tag);
+    return o;
+  });
   const out = [];
   for (const o of sk.outbounds || []) {
     if (o.type === "@nodes@") {
@@ -8993,6 +8967,52 @@ function ownSingboxChain(enodes, xnodes, origin) {
     }
     if ("outbounds" in o) o.outbounds = fillMembers(o.outbounds, en, xn);
     out.push(o);
+  }
+  const plan = regionPlan(en);
+  const regionPairs = [];
+  for (const r of plan.pairs) {
+    const autoTag = `${r.name}-\u81EA\u52A8\u9009\u62E9`;
+    regionPairs.push({
+      type: "urltest",
+      tag: autoTag,
+      outbounds: r.members,
+      url: "https://www.gstatic.com/generate_204",
+      interval: "180s",
+      tolerance: 200,
+      interrupt_exist_connections: false
+    });
+    regionPairs.push({
+      type: "selector",
+      tag: r.name,
+      outbounds: [autoTag, ...r.members],
+      default: autoTag,
+      interrupt_exist_connections: false
+    });
+  }
+  if (regionPairs.length) {
+    const NO_INJECT = /* @__PURE__ */ new Set([
+      "\u81EA\u52A8\u9009\u62E9",
+      "\u8FDC\u63A7\u5DE5\u5177",
+      "AdBlock",
+      "\u76F4\u8FDE",
+      ...CHAIN_GROUPS
+    ]);
+    for (const g of out) {
+      if (!Array.isArray(g.outbounds)) continue;
+      if (g.tag === "\u9ED8\u8BA4\u4EE3\u7406") {
+        g.outbounds = insertRegionsAfterAuto(
+          g.outbounds,
+          plan.selectNames
+        );
+      } else if (!NO_INJECT.has(g.tag)) {
+        g.outbounds = insertRegionsBeforeChain(
+          g.outbounds,
+          plan.selectNames
+        );
+      }
+    }
+    const at = out.findIndex((o) => Array.isArray(o.outbounds));
+    out.splice(at < 0 ? out.length : at, 0, ...regionPairs);
   }
   sk.outbounds = out;
   return [JSON.stringify(sk, null, 2), "application/json; charset=utf-8"];
@@ -9134,28 +9154,11 @@ async function echFixBody(body) {
   }
   return body;
 }
-function chainGlyphName(name) {
-  const base = name.startsWith("\u267B") ? name.slice(2).trimStart() : name;
-  return "\u26D3 " + base;
-}
 function markChainGroupsClash(cfg) {
   const exits = new Set((cfg.proxies || []).filter((p) => isObj(p) && p["dialer-proxy"]).map((p) => p.name));
+  const entriesC = new Set((cfg.proxies || []).filter((p) => isObj(p) && !p["dialer-proxy"]).map((p) => p.name));
   const groups = cfg["proxy-groups"] || [];
   if (!exits.size || !groups.length) return cfg;
-  const existing = new Set(groups.map((g) => g && g.name));
-  const ren = /* @__PURE__ */ new Map();
-  for (const g of groups) {
-    if (!isObj(g)) continue;
-    const name = g.name || "";
-    const mem = (g.proxies || []).filter((m) => typeof m === "string");
-    if (!mem.length || name.startsWith("\u26D3") || !mem.every((m) => exits.has(m))) continue;
-    const nw = chainGlyphName(name);
-    if (!existing.has(nw)) {
-      ren.set(name, nw);
-      g.name = nw;
-      existing.add(nw);
-    }
-  }
   const chainParams = {
     url: "https://www.gstatic.com/generate_204",
     interval: 180,
@@ -9164,18 +9167,11 @@ function markChainGroupsClash(cfg) {
     timeout: 5e3,
     "max-failed-times": 3
   };
-  const entriesC = new Set((cfg.proxies || []).filter((p) => isObj(p) && !p["dialer-proxy"]).map((p) => p.name));
   for (const g of groups) {
     if (!isObj(g)) continue;
     const mem = (g.proxies || []).filter((m) => typeof m === "string");
-    if (["url-test", "fallback", "load-balance"].includes(g.type) && mem.length && (mem.every((m) => exits.has(m)) || mem.every((m) => entriesC.has(m)))) {
+    if (["url-test", "fallback", "load-balance"].includes(g.type) && (String(g.name || "").endsWith("-\u81EA\u52A8\u9009\u62E9") || String(g.name || "").endsWith("-\u8D1F\u8F7D\u5747\u8861")) && mem.length && (mem.every((m) => exits.has(m)) || mem.every((m) => entriesC.has(m)))) {
       Object.assign(g, chainParams);
-      if (mem.every((m) => entriesC.has(m))) {
-        g.tolerance = 200;
-      } else {
-        g.interval = 180;
-        g.tolerance = 200;
-      }
     }
     if (g.name === "\u9ED8\u8BA4\u4EE3\u7406" && Array.isArray(g.proxies) && g.proxies.includes(EXIT_AUTO)) {
       g.proxies = [
@@ -9183,25 +9179,6 @@ function markChainGroupsClash(cfg) {
         ...g.proxies.filter((m) => m !== EXIT_AUTO)
       ];
     }
-  }
-  if (!ren.size) return cfg;
-  for (const g of groups) {
-    if (isObj(g) && Array.isArray(g.proxies)) {
-      g.proxies = g.proxies.map((m) => ren.get(m) ?? m);
-    }
-  }
-  if (Array.isArray(cfg.rules)) {
-    cfg.rules = cfg.rules.map((r) => {
-      if (typeof r !== "string" || !r.includes(",")) return r;
-      const parts = r.split(",");
-      const idx = parts[parts.length - 1].trim() === "no-resolve" ? parts.length - 2 : parts.length - 1;
-      const tgt = parts[idx].trim();
-      if (ren.has(tgt)) {
-        parts[idx] = ren.get(tgt);
-        return parts.join(",");
-      }
-      return r;
-    });
   }
   return cfg;
 }
@@ -9217,55 +9194,24 @@ function finishChainClash(body) {
   return body;
 }
 function markChainGroupsSingbox(cfg) {
-  const exits = new Set((cfg.outbounds || []).filter((o) => isObj(o) && o.detour).map((o) => o.tag));
   const obs = cfg.outbounds || [];
+  const exits = new Set(obs.filter((o) => isObj(o) && o.detour).map((o) => o.tag));
   if (!exits.size || !obs.length) return cfg;
-  const existing = new Set(obs.map((o) => o && o.tag));
-  const ren = /* @__PURE__ */ new Map();
-  for (const o of obs) {
-    if (!isObj(o)) continue;
-    const tag = o.tag || "";
-    const mem = (o.outbounds || []).filter((m) => typeof m === "string");
-    if (!mem.length || tag.startsWith("\u26D3") || !mem.every((m) => exits.has(m))) continue;
-    const nw = chainGlyphName(tag);
-    if (!existing.has(nw)) {
-      ren.set(tag, nw);
-      o.tag = nw;
-      existing.add(nw);
-    }
-  }
   const entriesS = new Set(obs.filter((o) => isObj(o) && !o.detour && !("outbounds" in o)).map((o) => o.tag));
   for (const o of obs) {
     if (!isObj(o)) continue;
     const mem = (o.outbounds || []).filter((m) => typeof m === "string");
-    if (o.type === "urltest" && mem.length && (mem.every((m) => exits.has(m)) || mem.every((m) => entriesS.has(m)))) {
-      if (mem.every((m) => entriesS.has(m))) {
-        o.interval = "180s";
-        o.tolerance = 200;
-      } else {
-        o.interval = "180s";
-        o.tolerance = 200;
-      }
+    if (o.type === "urltest" && String(o.tag || "").endsWith("-\u81EA\u52A8\u9009\u62E9") && mem.length && (mem.every((m) => exits.has(m)) || mem.every((m) => entriesS.has(m)))) {
+      o.interval = "180s";
+      o.tolerance = 200;
     }
     if (o.tag === "\u9ED8\u8BA4\u4EE3\u7406" && Array.isArray(o.outbounds) && o.outbounds.includes(EXIT_AUTO)) {
       o.outbounds = [
         EXIT_AUTO,
         ...o.outbounds.filter((m) => m !== EXIT_AUTO)
       ];
+      o.default = EXIT_AUTO;
     }
-  }
-  if (!ren.size) return cfg;
-  for (const o of obs) {
-    if (!isObj(o)) continue;
-    if (Array.isArray(o.outbounds)) {
-      o.outbounds = o.outbounds.map((m) => ren.get(m) ?? m);
-    }
-    if (ren.has(o.detour)) o.detour = ren.get(o.detour);
-  }
-  const route = cfg.route || {};
-  if (ren.has(route.final)) route.final = ren.get(route.final);
-  for (const r of route.rules || []) {
-    if (isObj(r) && ren.has(r.outbound)) r.outbound = ren.get(r.outbound);
   }
   return cfg;
 }
@@ -9386,16 +9332,18 @@ async function buildConfig(target, items, origin, opts, sink) {
       const SB_NO_APPEND = /* @__PURE__ */ new Set([
         "GLOBAL",
         "\u9ED8\u8BA4\u4EE3\u7406",
-        "\u624B\u52A8\u9009\u62E9",
         "\u81EA\u52A8\u9009\u62E9",
-        "AdBlock",
         "\u8FDC\u63A7\u5DE5\u5177",
+        "AdBlock",
         "\u76F4\u8FDE"
       ]);
       for (const g of sbOut) {
         if (!Array.isArray(g.outbounds)) continue;
         if (g.tag === "\u9ED8\u8BA4\u4EE3\u7406") {
-          g.outbounds = [...sbPlan.selectNames, ...g.outbounds];
+          g.outbounds = insertRegionsAfterAuto(
+            g.outbounds,
+            sbPlan.selectNames
+          );
         } else if (g.tag === "GLOBAL") {
           g.outbounds = [
             ...g.outbounds,
@@ -9465,6 +9413,7 @@ async function buildConfig(target, items, origin, opts, sink) {
       hidden: true,
       proxies: p.members
     });
+    const balanceName = `${p.name}-\u8D1F\u8F7D\u5747\u8861`;
     const sel = {
       name: p.name,
       type: "select",
@@ -9474,34 +9423,47 @@ async function buildConfig(target, items, origin, opts, sink) {
       lazy: true,
       "max-failed-times": 3,
       "empty-fallback": "REJECT",
-      proxies: [autoName, ...p.members]
+      proxies: [autoName, ...p.members, balanceName]
     };
     if (p.icon) sel.icon = p.icon;
     regionGroups.push(sel);
+    regionGroups.push({
+      name: balanceName,
+      type: "load-balance",
+      interval: 600,
+      timeout: 3e3,
+      url: "https://www.apple.com/library/test/success.html",
+      lazy: true,
+      "max-failed-times": 3,
+      "empty-fallback": "REJECT",
+      tolerance: 50,
+      "exclude-type": "DIRECT",
+      icon: AUTO_ICON,
+      strategy: "sticky-sessions",
+      hidden: true,
+      proxies: p.members
+    });
   }
   if (regionGroups.length) {
     groups.unshift(...regionGroups);
     const NO_APPEND = /* @__PURE__ */ new Set([
       "GLOBAL",
       "\u9ED8\u8BA4\u4EE3\u7406",
-      "\u624B\u52A8\u9009\u62E9",
       "\u81EA\u52A8\u9009\u62E9",
-      "\u8D1F\u8F7D\u5747\u8861",
-      "\u6545\u969C\u8F6C\u79FB",
+      "\u8FDC\u63A7\u5DE5\u5177",
       "\u76F4\u8FDE",
-      "AdBlock",
-      "\u8FDC\u63A7\u5DE5\u5177"
+      "AdBlock"
     ]);
     for (const g of groups) {
       if (!Array.isArray(g.proxies)) continue;
       if (g.name === "\u9ED8\u8BA4\u4EE3\u7406") {
-        g.proxies = [...plan.selectNames, ...g.proxies];
+        g.proxies = insertRegionsAfterAuto(g.proxies, plan.selectNames);
       } else if (g.name === "GLOBAL") {
         g.proxies = [
           ...g.proxies,
           ...plan.pairNames.filter((n) => !g.proxies.includes(n))
         ];
-      } else if (!NO_APPEND.has(g.name) && !plan.pairNames.includes(g.name)) {
+      } else if (!NO_APPEND.has(g.name) && !plan.pairNames.includes(g.name) && !String(g.name).endsWith("-\u8D1F\u8F7D\u5747\u8861")) {
         g.proxies = [
           ...g.proxies,
           ...plan.selectNames.filter((n) => !g.proxies.includes(n))
