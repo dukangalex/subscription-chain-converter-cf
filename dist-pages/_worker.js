@@ -6854,7 +6854,7 @@ footer a{color:#5eead4}
 <p class="note">\u751F\u6210\u7684\u94FE\u63A5\u53EF\u76F4\u63A5\u5F53\u8BA2\u9605\u5730\u5740\u586B\u8FDB\u5BA2\u6237\u7AEF\uFF0C\u6BCF\u6B21\u66F4\u65B0\u90FD\u4F1A\u91CD\u65B0\u6309\u5165\u53E3\u5230\u51FA\u53E3\u4E32\u597D\u3002\u77ED\u94FE\u91CC\u7684\u5B57\u6BCD\u4EE3\u8868\u683C\u5F0F\uFF1A/m/ Mihomo\u3001/s/ sing-box\u3001/v/ V2Ray\u3001/g/ Surge\u3001/l/ Loon\u3001/q/ Quantumult X\uFF0C\u540C\u4E00\u4E2A\u7801\u6539\u5B57\u6BCD\u5C31\u80FD\u5207\u6362\u683C\u5F0F\uFF0C\u4E0D\u7528\u91CD\u65B0\u751F\u6210\uFF1B/c/ \u662F\u81EA\u9002\u5E94\u94FE\u63A5\uFF1A\u6309\u6765\u53D6\u8BA2\u9605\u7684\u5BA2\u6237\u7AEF\u81EA\u52A8\u51FA\u5BF9\u5E94\u683C\u5F0F\uFF0C\u8BA4\u4E0D\u51FA\u65F6\u6309\u751F\u6210\u65F6\u9009\u7684\u683C\u5F0F\u51FA\u3002</p>
 </div>
 
-<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.27 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
+<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.28 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -7091,7 +7091,7 @@ function attemptC(force){
 // file with the one built into this page; prompt only when newer.
 // The result is cached for a day; dismissing hides that version.
 (function(){
-  var CURVER="1.1.27";
+  var CURVER="1.1.28";
   var REPO="https://github.com/dukangalex/subscription-chain-converter-cf";
   var KEY="conv_update_check";
   function ver(s){return String(s||"").trim().replace(/^v/,"").split(".").map(function(x){return parseInt(x,10)||0})}
@@ -7162,7 +7162,7 @@ function attemptC(force){
 </body>
 </html>
 `;
-var VERSION = "1.1.27";
+var VERSION = "1.1.28";
 var lastAutoFill = 0;
 var _enc = new TextEncoder();
 var _dec = new TextDecoder();
@@ -8640,13 +8640,13 @@ function assembleSurge(entries, exits) {
     lines.push(`${EXIT_AUTO_SUB} = url-test, ${xn.join(", ")}, url=${TEST_URL}, interval=180, tolerance=200`);
     lines.push(`${EXIT_AUTO} = select, ${EXIT_AUTO_SUB}, ${xn.join(", ")}`);
   }
+  const main = entries ? [EXIT_AUTO, AUTO_GROUP, ...plan.selectNames, ...en] : [AUTO_GROUP, ...plan.selectNames, ...xn];
+  lines.push(`Proxy = select, ${main.join(", ")}`);
+  lines.push(`${AUTO_GROUP} = url-test, ${(entries ? en : xn).join(", ")}, url=${TEST_URL}, interval=180, tolerance=200`);
   for (const r of plan.pairs) {
     lines.push(`${r.name}-\u81EA\u52A8\u9009\u62E9 = url-test, ${r.members.join(", ")}, url=${TEST_URL}, interval=180, tolerance=200`);
     lines.push(`${r.name} = select, ${r.name}-\u81EA\u52A8\u9009\u62E9, ${r.members.join(", ")}` + (entries ? `, ${EXIT_AUTO}` : ""));
   }
-  const main = entries ? [EXIT_AUTO, AUTO_GROUP, ...plan.selectNames, ...en] : [AUTO_GROUP, ...plan.selectNames, ...xn];
-  lines.push(`Proxy = select, ${main.join(", ")}`);
-  lines.push(`${AUTO_GROUP} = url-test, ${(entries ? en : xn).join(", ")}, url=${TEST_URL}, interval=180, tolerance=200`);
   lines.push("", "[Rule]");
   for (const [cidr] of PRIVATE_RULES) {
     lines.push(`IP-CIDR,${cidr},DIRECT,no-resolve`);
@@ -8682,13 +8682,13 @@ function assembleLoon(entries, exits) {
     lines.push(`${EXIT_AUTO_SUB} = url-test,${xn.join(",")},url=${TEST_URL},interval=180,tolerance=200`);
     lines.push(`${EXIT_AUTO} = select,${EXIT_AUTO_SUB},${xn.join(",")}`);
   }
+  const main = entries ? [CHAIN_GROUP, EXIT_AUTO, AUTO_GROUP, ...plan.selectNames, ...en] : [AUTO_GROUP, ...plan.selectNames, ...xn];
+  lines.push(`Proxy = select,${main.join(",")}`);
+  lines.push(`${AUTO_GROUP} = url-test,${(entries ? en : xn).join(",")},url=${TEST_URL},interval=180,tolerance=200`);
   for (const r of plan.pairs) {
     lines.push(`${r.name}-\u81EA\u52A8\u9009\u62E9 = url-test,${r.members.join(",")},url=${TEST_URL},interval=180,tolerance=200`);
     lines.push(`${r.name} = select,${r.name}-\u81EA\u52A8\u9009\u62E9,${r.members.join(",")}` + (entries ? `,${EXIT_AUTO}` : ""));
   }
-  const main = entries ? [CHAIN_GROUP, EXIT_AUTO, AUTO_GROUP, ...plan.selectNames, ...en] : [AUTO_GROUP, ...plan.selectNames, ...xn];
-  lines.push(`Proxy = select,${main.join(",")}`);
-  lines.push(`${AUTO_GROUP} = url-test,${(entries ? en : xn).join(",")},url=${TEST_URL},interval=180,tolerance=200`);
   lines.push("", "[Rule]");
   for (const [cidr] of PRIVATE_RULES) {
     lines.push(`IP-CIDR,${cidr},DIRECT,no-resolve`);
@@ -8722,13 +8722,13 @@ function assembleQuanx(entries, exits) {
     lines.push(`url-latency-benchmark=${EXIT_AUTO_SUB}, ${xn.join(", ")}, check-interval=180, tolerance=200`);
     lines.push(`static=${EXIT_AUTO}, ${EXIT_AUTO_SUB}, ${xn.join(", ")}`);
   }
+  const main = entries ? [EXIT_AUTO, AUTO_GROUP, ...plan.selectNames, ...en] : [AUTO_GROUP, ...plan.selectNames, ...xn];
+  lines.push(`static=Proxy, ${main.join(", ")}`);
+  lines.push(`url-latency-benchmark=${AUTO_GROUP}, ${(entries ? en : xn).join(", ")}, check-interval=180, tolerance=200`);
   for (const r of plan.pairs) {
     lines.push(`url-latency-benchmark=${r.name}-\u81EA\u52A8\u9009\u62E9, ${r.members.join(", ")}, check-interval=180, tolerance=200`);
     lines.push(`static=${r.name}, ${r.name}-\u81EA\u52A8\u9009\u62E9, ${r.members.join(", ")}` + (entries ? `, ${EXIT_AUTO}` : ""));
   }
-  const main = entries ? [EXIT_AUTO, AUTO_GROUP, ...plan.selectNames, ...en] : [AUTO_GROUP, ...plan.selectNames, ...xn];
-  lines.push(`static=Proxy, ${main.join(", ")}`);
-  lines.push(`url-latency-benchmark=${AUTO_GROUP}, ${(entries ? en : xn).join(", ")}, check-interval=180, tolerance=200`);
   lines.push("", "[filter_local]");
   for (const [cidr] of PRIVATE_RULES) {
     lines.push(`ip-cidr, ${cidr}, direct`);
@@ -8933,7 +8933,7 @@ function ownClashChain(eprox, xprox, origin) {
         );
       }
     }
-    sk["proxy-groups"] = [...regionGroups, ...sk["proxy-groups"] || []];
+    sk["proxy-groups"] = [...sk["proxy-groups"] || [], ...regionGroups];
   }
   return [
     dump(sk, { noRefs: true, lineWidth: 80 }),
@@ -9011,8 +9011,7 @@ function ownSingboxChain(enodes, xnodes, origin) {
         );
       }
     }
-    const at = out.findIndex((o) => Array.isArray(o.outbounds));
-    out.splice(at < 0 ? out.length : at, 0, ...regionPairs);
+    out.push(...regionPairs);
   }
   sk.outbounds = out;
   return [JSON.stringify(sk, null, 2), "application/json; charset=utf-8"];
@@ -9327,8 +9326,7 @@ async function buildConfig(target, items, origin, opts, sink) {
     };
     for (const p of sbPlan.pairs) addSbPair(p.name, p.members);
     if (sbPairs.length) {
-      const sbAt = sbOut.findIndex((o) => Array.isArray(o.outbounds));
-      sbOut.splice(sbAt < 0 ? sbOut.length : sbAt, 0, ...sbPairs);
+      sbOut.push(...sbPairs);
       const SB_NO_APPEND = /* @__PURE__ */ new Set([
         "GLOBAL",
         "\u9ED8\u8BA4\u4EE3\u7406",
@@ -9445,7 +9443,7 @@ async function buildConfig(target, items, origin, opts, sink) {
     });
   }
   if (regionGroups.length) {
-    groups.unshift(...regionGroups);
+    groups.push(...regionGroups);
     const NO_APPEND = /* @__PURE__ */ new Set([
       "GLOBAL",
       "\u9ED8\u8BA4\u4EE3\u7406",

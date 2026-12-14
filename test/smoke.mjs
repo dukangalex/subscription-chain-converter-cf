@@ -328,8 +328,10 @@ let code = null;
   check("chain clash node names have no entry/exit prefix",
     !proxyNames.some((n) => /(^|\s)(入口|出口)-/.test(n)),
     proxyNames.join(" | "));
-  check("chain clash has JP region pair at the front",
-    groups[0]?.name === "日本-自动选择" && groups[1]?.name === "日本" &&
+  check("chain clash has JP region pair at the end",
+    groups[groups.length - 3]?.name === "日本-自动选择" &&
+    groups[groups.length - 2]?.name === "日本" &&
+    groups[groups.length - 1]?.name === "日本-负载均衡" &&
     byName["日本-自动选择"]?.type === "url-test" &&
     byName["日本-自动选择"]?.hidden === true &&
     byName["日本-自动选择"]?.interval === 180 &&
@@ -702,8 +704,10 @@ let code = null;
     JSON.stringify(byName["日本-负载均衡"]?.proxies) ===
       JSON.stringify(["🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2"]),
     JSON.stringify(byName["日本"]?.proxies));
-  check("plain clash region groups rank first in the list",
-    groups[0]?.name === "日本-自动选择" && groups[1]?.name === "日本");
+  check("plain clash region groups rank last in the list",
+    groups[groups.length - 1]?.name === "新加坡-负载均衡" &&
+    groups.findIndex((g) => g.name === "日本-自动选择") >
+    groups.findIndex((g) => g.name === "直连"));
   check("plain clash default = auto/regions only",
     JSON.stringify(byName["默认代理"]?.proxies) === JSON.stringify(
       ["自动选择", "日本", "新加坡"]) &&
@@ -745,9 +749,10 @@ let code = null;
       ["日本-自动选择", "🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2"]) &&
     !tags["日本-负载均衡"],
     JSON.stringify(tags["日本"]?.outbounds));
-  check("plain sing-box region groups rank first among groups",
-    (doc2.outbounds || []).findIndex((o) => o.tag === "日本-自动选择") <
-    (doc2.outbounds || []).findIndex((o) => o.tag === "默认代理"));
+  check("plain sing-box region groups rank last among outbounds",
+    (doc2.outbounds || []).findIndex((o) => o.tag === "日本-自动选择") >
+    (doc2.outbounds || []).findIndex((o) => o.tag === "漏网之鱼") &&
+    (doc2.outbounds || []).at(-1)?.tag === "新加坡");
   check("plain sing-box default = auto/regions, default auto",
     JSON.stringify(tags["默认代理"]?.outbounds) === JSON.stringify(
       ["自动选择", "日本", "新加坡"]) &&
