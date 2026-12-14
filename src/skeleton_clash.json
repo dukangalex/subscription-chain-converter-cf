@@ -78,20 +78,16 @@
     ],
     "services.googleapis.cn": "services.googleapis.com",
     "+.mcdn.bilivideo.com": [
-      "0.0.0.0",
-      "::"
+      "0.0.0.0"
     ],
     "+.mcdn.bilivideo.cn": [
-      "0.0.0.0",
-      "::"
+      "0.0.0.0"
     ],
     "+.edge.mountaintoys.cn": [
-      "0.0.0.0",
-      "::"
+      "0.0.0.0"
     ],
     "+.h2.smtcdns.net": [
-      "0.0.0.0",
-      "::"
+      "0.0.0.0"
     ]
   },
   "mixed-port": 7890,
@@ -314,8 +310,8 @@
     "auto-redirect": true,
     "auto-detect-interface": true,
     "dns-hijack": [
-      "any:53",
-      "tcp://any:53"
+      "0.0.0.0:53",
+      "[::]:53"
     ],
     "udp-timeout": 300,
     "route-exclude-address": [
@@ -355,8 +351,8 @@
       "name": "⛓ 出口优选",
       "type": "url-test",
       "url": "https://www.gstatic.com/generate_204",
-      "interval": 20,
-      "tolerance": 100,
+      "interval": 15,
+      "tolerance": 50,
       "lazy": false,
       "timeout": 5000,
       "max-failed-times": 3,
@@ -432,7 +428,6 @@
       "name": "默认代理",
       "proxies": [
         "⛓ 出口优选",
-        "⛓ 入口优选",
         "手动选择",
         "自动选择",
         "负载均衡",
