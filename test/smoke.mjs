@@ -1208,6 +1208,92 @@ let code = null;
   }
 }
 
+
+// WireGuard / WARP / MASQUE inputs convert to client formats
+{
+  const conf = [
+    "[Interface]",
+    "PrivateKey = YJ3kQ2mF0aGVyLWtleS1mb3ItdGVzdGluZy1vbmx5MDA=",
+    "Address = 172.16.0.2/32",
+    "Address = 2606:4700:110::2/128",
+    "DNS = 1.1.1.1",
+    "MTU = 1280",
+    "[Peer]",
+    "PublicKey = bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+    "AllowedIPs = 0.0.0.0/0, ::/0",
+    "Endpoint = engage.cloudflareclient.com:2408",
+    "Reserved = 209,98,59",
+  ].join("\n");
+  const enc = encodeURIComponent;
+  const clash = await (await call(
+    `/conv?target=clash&url=${enc(conf)}`)).text();
+  check("warp conf to clash wireguard node",
+    clash.includes("name: WARP") && clash.includes("type: wireguard") &&
+    clash.includes("reserved:") && clash.includes("ip: 172.16.0.2"));
+  const sb = JSON.parse(await (await call(
+    `/conv?target=singbox&url=${enc(conf)}`)).text());
+  check("warp conf to sing-box endpoint",
+    sb.endpoints?.[0]?.type === "wireguard" &&
+    sb.endpoints[0].peers[0].reserved.join(",") === "209,98,59" &&
+    sb.endpoints[0].address.includes("172.16.0.2/32"));
+  const surge = await (await call(
+    `/sub?target=surge&url=${enc(conf)}`)).text();
+  check("warp conf to surge section form",
+    surge.includes("WARP = wireguard, section-name=") &&
+    surge.includes("[WireGuard ") &&
+    surge.includes("client-id = 209/98/59"));
+  const loon = await (await call(
+    `/sub?target=loon&url=${enc(conf)}`)).text();
+  check("warp conf to loon single line",
+    loon.includes("WARP = WireGuard,interface-ip=172.16.0.2") &&
+    loon.includes("reserved=[209,98,59]"));
+  const quanxRes = await call(`/sub?target=quanx&url=${enc(conf)}`);
+  check("warp conf quanx explicitly unsupported",
+    quanxRes.status === 502);
+  const v2 = Buffer.from(await (await call(
+    `/sub?target=v2ray&url=${enc(conf)}`)).text(), "base64")
+    .toString();
+  check("warp conf to wireguard share link",
+    v2.startsWith("wireguard://") && v2.includes("reserved=209%2C98%2C59"));
+  const link = "wireguard://" +
+    enc("YJ3kQ2mF0aGVyLWtleS1mb3ItdGVzdGluZy1vbmx5MDA=") +
+    "@engage.cloudflareclient.com:2408?publickey=" +
+    enc("bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=") +
+    "&address=" + enc("172.16.0.2/32") + "&reserved=1,2,3#LinkWARP";
+  const linkClash = await (await call(
+    `/conv?target=clash&url=${enc(link)}`)).text();
+  check("wireguard link to clash node",
+    linkClash.includes("name: LinkWARP") &&
+    linkClash.includes("type: wireguard"));
+  const chainSb = JSON.parse(await (await call(
+    `/chain?target=singbox&entry=${enc(ENTRY)}&exit=${enc(conf)}`))
+    .text());
+  check("warp exit detours via entry group",
+    chainSb.endpoints?.[0]?.detour === "链式入口");
+  const masque = [
+    "proxies:",
+    "  - name: MASQUE-WARP",
+    "    type: masque",
+    "    server: engage.cloudflareclient.com",
+    "    port: 443",
+    "    private-key: MFECAQEwBQYDK2VwBCIEIExamplePrivateKeyForTestOnly000=",
+    "    public-key: MCowBQYDK2VwAyEAExamplePublicKeyForTestOnly000000000=",
+    "    ip: 172.16.0.2/32",
+    "    ipv6: fd00::2/128",
+    "    udp: true",
+  ].join("\n");
+  const masqueClash = await (await call(
+    `/conv?target=clash&url=${enc(masque)}`)).text();
+  check("masque yaml to clash node",
+    masqueClash.includes("type: masque") &&
+    masqueClash.includes("MASQUE-WARP"));
+  const masqueSb = await call(
+    `/conv?target=singbox&url=${enc(masque)}`);
+  check("masque singbox explicitly unsupported",
+    masqueSb.status === 502 &&
+    (await masqueSb.text()).includes("MASQUE"));
+}
+
 console.log(failures === 0
   ? "SMOKE OK — all assertions passed"
   : `SMOKE FAILED — ${failures} assertion(s) failed`);

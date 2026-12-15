@@ -149,6 +149,47 @@ Workers 部署不受影响——它们保留原生的定时触发器。
 - 短链服务不可用时，页面会退回到长的 `/conv`、`/sub` 或
   `/chain` 链接，而不是直接失败。
 
+## 支持的协议
+
+输入形态：分享链接、订阅地址、base64 整块、整块 Clash YAML、整块
+sing-box JSON（含 WireGuard `endpoints`）、整块 WireGuard `.conf`
+（wg-quick / wgcf 的 WARP 配置），可逐行任意混填。
+
+| 协议 | Mihomo | sing-box | Surge | Loon | Quantumult X | V2Ray 链接 |
+|---|---|---|---|---|---|---|
+| Shadowsocks | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| VMess | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| VLESS | ✓ | ✓ | — | ✓ | ✓ | ✓ |
+| Trojan | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Hysteria2 | ✓ | ✓ | ✓ | ✓ | — | ✓ |
+| TUIC | ✓ | ✓ | — | ✓ | — | ✓ |
+| AnyTLS | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Snell | ✓ | — | ✓ | ✓ | — | — |
+| GOST Relay | ✓ | — | — | — | — | — |
+| HTTP(S) 端点 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| WireGuard / WARP | ✓ | ✓（endpoint） | ✓ | ✓ | — | ✓（`wireguard://`） |
+| MASQUE | ✓ | — | — | — | — | — |
+
+说明：
+
+- WireGuard 输入：整块 `.conf`，或 `wireguard://` / `wg://` 链接
+  （私钥在 userinfo，`publickey`/`address`/`reserved`/`mtu`/`dns`/
+  `presharedkey`/`keepalive` 在 query）。WARP 按你提供的配置转换
+  （如 wgcf 生成的 `.conf`），本工具不注册 WARP 账号。wgcf 配置不
+  带 `reserved`（client_id）——端点需要时，在 `[Peer]` 段加一行
+  `Reserved = a,b,c` 或在链接里加 `reserved=a,b,c`；缺失时部分
+  WARP 端点会拒绝握手。
+- MASQUE 输入是 Mihomo YAML 节点（`type: masque`，如 usque 为 WARP
+  CONNECT-IP 生成的配置），只输出 Mihomo：sing-box 正式版尚无
+  MASQUE endpoint（1.15.0 alpha/beta），Surge/Loon/Quantumult X
+  也没有 MASQUE 语法。只给 MASQUE 节点却选 sing-box 时会明确报错，
+  不静默丢弃。
+- WireGuard 节点可放链式任一层：Mihomo 用 `dialer-proxy`、
+  sing-box 用 endpoint `detour`、Surge 用 `underlying-proxy`、
+  Loon 用 Chain 策略。前置一跳须能承载 UDP，WireGuard 握手才通。
+- Quantumult X 没有 WireGuard/MASQUE 语法，这类节点在那边跳过
+  （产物里带注释说明），不输出坏行。
+
 ## 工作原理
 
 一切都在单个 Worker 里运行。KV 是基线存储；R2 与 D1 组成

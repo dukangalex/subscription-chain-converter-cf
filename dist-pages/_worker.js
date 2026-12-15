@@ -6867,6 +6867,7 @@ footer a{color:#5eead4}
 <div class="hero-badge">SUBSCRIPTION CONVERTER</div>
 <h1>\u8BA2\u9605\u8F6C\u6362</h1>
 <p class="sub">\u628A\u8282\u70B9\u3001\u8BA2\u9605\u8F6C\u6210\u5BA2\u6237\u7AEF\u80FD\u76F4\u63A5\u7528\u7684\u8BA2\u9605\u94FE\u63A5\uFF0C\u652F\u6301\u666E\u901A\u8F6C\u6362\u4E0E\u94FE\u5F0F\u4EE3\u7406\u3002</p>
+<p class="note" style="text-align:center">\u652F\u6301\u8F93\u5165\uFF1AShadowsocks\u3001VMess\u3001VLESS\u3001Trojan\u3001Hysteria2\u3001TUIC\u3001AnyTLS\u3001Snell\u3001GOST Relay\u3001HTTP(S) \u7AEF\u70B9\u3001WireGuard / WARP\uFF08.conf \u6216 wireguard:// \u94FE\u63A5\uFF09\u3001MASQUE\uFF08Mihomo YAML \u8282\u70B9\uFF0C\u4EC5\u8F93\u51FA Mihomo\uFF09\uFF1B\u4E5F\u53EF\u6574\u5757\u7C98\u8D34 Clash YAML\u3001sing-box JSON\u3001base64 \u8BA2\u9605\u3002Quantumult X \u4E0D\u652F\u6301 WireGuard / MASQUE\u3002</p>
 </header>
 
 <div class="card">
@@ -6886,7 +6887,7 @@ footer a{color:#5eead4}
 
 <div id="secN">
 <label>\u8282\u70B9 / \u8BA2\u9605\uFF08\u6BCF\u884C\u4E00\u4E2A\uFF0C\u53EF\u4EFB\u610F\u6DF7\u586B\uFF09</label>
-<div class="ta-wrap"><textarea id="u" rows="6" placeholder="ss://...&#10;trojan://...&#10;https://\u8BA2\u9605\u5730\u5740"></textarea><button class="clear" onclick="clr('u')">\u6E05\u7A7A</button></div>
+<div class="ta-wrap"><textarea id="u" rows="6" placeholder="ss://...&#10;trojan://...&#10;wireguard://... \u6216\u6574\u5757\u7C98\u8D34 WireGuard .conf&#10;https://\u8BA2\u9605\u5730\u5740"></textarea><button class="clear" onclick="clr('u')">\u6E05\u7A7A</button></div>
 <label>\u76EE\u6807\u683C\u5F0F</label>
 <select id="t">
 <option value="clash">Clash / Mihomo</option>
@@ -6942,7 +6943,7 @@ footer a{color:#5eead4}
 <p class="note">\u751F\u6210\u7684\u94FE\u63A5\u53EF\u76F4\u63A5\u5F53\u8BA2\u9605\u5730\u5740\u586B\u8FDB\u5BA2\u6237\u7AEF\uFF0C\u6BCF\u6B21\u66F4\u65B0\u90FD\u4F1A\u91CD\u65B0\u6309\u5165\u53E3\u5230\u51FA\u53E3\u4E32\u597D\u3002\u77ED\u94FE\u91CC\u7684\u5B57\u6BCD\u4EE3\u8868\u683C\u5F0F\uFF1A/m/ Mihomo\u3001/s/ sing-box\u3001/v/ V2Ray\u3001/g/ Surge\u3001/l/ Loon\u3001/q/ Quantumult X\uFF0C\u540C\u4E00\u4E2A\u7801\u6539\u5B57\u6BCD\u5C31\u80FD\u5207\u6362\u683C\u5F0F\uFF0C\u4E0D\u7528\u91CD\u65B0\u751F\u6210\uFF1B/c/ \u662F\u81EA\u9002\u5E94\u94FE\u63A5\uFF1A\u6309\u6765\u53D6\u8BA2\u9605\u7684\u5BA2\u6237\u7AEF\u81EA\u52A8\u51FA\u5BF9\u5E94\u683C\u5F0F\uFF0C\u8BA4\u4E0D\u51FA\u65F6\u6309\u751F\u6210\u65F6\u9009\u7684\u683C\u5F0F\u51FA\u3002</p>
 </div>
 
-<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.31 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
+<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.32 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -6958,7 +6959,7 @@ function lines(id){
 }
 function itemsOf(id){
   var t=$(id).value.trim();
-  if(t && (t.charAt(0)==="{" || /(^|\\n)\\s*proxies\\s*:/.test(t))) return [t];
+  if(t && (t.charAt(0)==="{" || /(^|\\n)\\s*proxies\\s*:/.test(t) || /[interface]/i.test(t))) return [t];
   return lines(id);
 }
 function showErr(id,msg){var e=$(id);e.textContent=msg;e.style.display="block"}
@@ -7179,7 +7180,7 @@ function attemptC(force){
 // file with the one built into this page; prompt only when newer.
 // The result is cached for a day; dismissing hides that version.
 (function(){
-  var CURVER="1.1.31";
+  var CURVER="1.1.32";
   var REPO="https://github.com/dukangalex/subscription-chain-converter-cf";
   var KEY="conv_update_check";
   function ver(s){return String(s||"").trim().replace(/^v/,"").split(".").map(function(x){return parseInt(x,10)||0})}
@@ -7250,7 +7251,7 @@ function attemptC(force){
 </body>
 </html>
 `;
-var VERSION = "1.1.31";
+var VERSION = "1.1.32";
 var lastAutoFill = 0;
 var _enc = new TextEncoder();
 var _dec = new TextDecoder();
@@ -7520,6 +7521,189 @@ function applyTlsUri(node, q) {
   const ai = q1(q, "allowInsecure");
   if (ai === "1" || ai === "true") node["skip-cert-verify"] = true;
 }
+function wgReserved(v) {
+  if (Array.isArray(v)) {
+    const a = v.map((x) => intOr(x, -1));
+    return a.length === 3 && a.every((x) => x >= 0 && x <= 255) ? a : void 0;
+  }
+  if (typeof v === "number") return void 0;
+  const t = String(v ?? "").trim();
+  if (!t) return void 0;
+  if (/^\d+\s*[,/]\s*\d+\s*[,/]\s*\d+$/.test(t)) {
+    return wgReserved(t.split(/[,/]/));
+  }
+  try {
+    const b = b64ToBytes(t);
+    if (b.length === 3) return [b[0], b[1], b[2]];
+  } catch {
+  }
+  return void 0;
+}
+function wgPeersOf(node) {
+  const raw = Array.isArray(node.peers) && node.peers.length ? node.peers : [node];
+  return raw.map((pr) => {
+    const peer = {
+      server: pr.server,
+      port: toPort(pr.port, 51820),
+      "public-key": pr["public-key"] || ""
+    };
+    const psk = pr["pre-shared-key"] || pr.presharedkey;
+    if (psk) peer["pre-shared-key"] = psk;
+    const allowed = pr["allowed-ips"] || node["allowed-ips"];
+    peer["allowed-ips"] = Array.isArray(allowed) && allowed.length ? allowed.map(String) : ["0.0.0.0/0", ...node.ipv6 ? ["::/0"] : []];
+    const res = wgReserved(pr.reserved ?? node.reserved);
+    if (res) peer.reserved = res;
+    const ka = intOr(pr["persistent-keepalive"] ?? node["persistent-keepalive"], 0);
+    if (ka > 0) peer["persistent-keepalive"] = ka;
+    return peer;
+  });
+}
+function wgNormalize(node) {
+  const t = String(node.type || "").toLowerCase();
+  if (t === "masque") {
+    if (node.udp === void 0) node.udp = true;
+    if (node.mtu !== void 0) node.mtu = intOr(node.mtu, 1280);
+    return node;
+  }
+  if (t !== "wireguard") return node;
+  if (node.udp === void 0) node.udp = true;
+  const bare = (v) => String(v).split("/")[0];
+  if (!Array.isArray(node._addresses) || !node._addresses.length) {
+    const addrs = [];
+    if (node.ip) addrs.push(String(node.ip).includes("/") ? String(node.ip) : `${node.ip}/32`);
+    if (node.ipv6) addrs.push(String(node.ipv6).includes("/") ? String(node.ipv6) : `${node.ipv6}/128`);
+    if (addrs.length) node._addresses = addrs;
+  }
+  if (node.ip) node.ip = bare(node.ip);
+  if (node.ipv6) node.ipv6 = bare(node.ipv6);
+  for (const a of node._addresses || []) {
+    if (a.includes(":") && !node.ipv6) node.ipv6 = bare(a);
+    if (!a.includes(":") && !node.ip) node.ip = bare(a);
+  }
+  const dns = node._dns || node.dns;
+  if (Array.isArray(dns) && dns.length) {
+    node._dns = dns.map(String);
+    node.dns = node._dns;
+    if (node["remote-dns-resolve"] === void 0) {
+      node["remote-dns-resolve"] = true;
+    }
+  }
+  const peers = wgPeersOf(node);
+  node.peers = peers;
+  const first = peers[0];
+  node.server = first.server;
+  node.port = first.port;
+  node["public-key"] = first["public-key"];
+  if (first["pre-shared-key"]) {
+    node["pre-shared-key"] = first["pre-shared-key"];
+  }
+  node["allowed-ips"] = first["allowed-ips"];
+  if (first.reserved) node.reserved = first.reserved;
+  else delete node.reserved;
+  if (first["persistent-keepalive"]) {
+    node["persistent-keepalive"] = first["persistent-keepalive"];
+  }
+  if (node.mtu !== void 0) node.mtu = intOr(node.mtu, 1280);
+  return node;
+}
+function parseWgConf(text, nameHint) {
+  const iface = { Address: [], DNS: [] };
+  const peers = [];
+  let cur = null;
+  for (const rawLine of String(text).split(/\r\n|\r|\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#") || line.startsWith(";")) continue;
+    const sec = line.match(/^\[([^\]]+)\]$/);
+    if (sec) {
+      const name = sec[1].trim().toLowerCase();
+      cur = name === "peer" ? {} : name === "interface" ? iface : null;
+      if (cur && cur !== iface) peers.push(cur);
+      continue;
+    }
+    const eq = line.indexOf("=");
+    if (!cur || eq < 0) continue;
+    const key = line.slice(0, eq).trim();
+    const val = line.slice(eq + 1).trim();
+    if (cur === iface && (key === "Address" || key === "DNS")) {
+      iface[key].push(...val.split(",").map((x) => x.trim()).filter(Boolean));
+    } else if (cur === iface) {
+      iface[key] = val;
+    } else if (key === "AllowedIPs") {
+      cur.AllowedIPs = [
+        ...cur.AllowedIPs || [],
+        ...val.split(",").map((x) => x.trim()).filter(Boolean)
+      ];
+    } else {
+      cur[key] = val;
+    }
+  }
+  if (!iface.PrivateKey || !peers.length) return [];
+  const out = [];
+  for (const pr of peers) {
+    if (!pr.PublicKey || !pr.Endpoint) continue;
+    let host = pr.Endpoint, port = 51820;
+    const m6 = pr.Endpoint.match(/^\[(.+)\]:(\d+)$/);
+    const m4 = pr.Endpoint.match(/^(.+):(\d+)$/);
+    if (m6) {
+      host = m6[1];
+      port = Number(m6[2]);
+    } else if (m4) {
+      host = m4[1];
+      port = Number(m4[2]);
+    }
+    const warp = /cloudflareclient\.com$/i.test(host);
+    const node = {
+      name: nameHint || (warp ? "WARP" : "WireGuard"),
+      type: "wireguard",
+      server: host,
+      port,
+      "private-key": iface.PrivateKey,
+      "public-key": pr.PublicKey,
+      _addresses: iface.Address
+    };
+    if (pr.PresharedKey) node["pre-shared-key"] = pr.PresharedKey;
+    if (pr.AllowedIPs && pr.AllowedIPs.length) {
+      node["allowed-ips"] = pr.AllowedIPs;
+    }
+    const res = wgReserved(pr.Reserved ?? iface.Reserved);
+    if (res) node.reserved = res;
+    if (iface.MTU) node.mtu = intOr(iface.MTU, 1280);
+    if (iface.DNS.length) node._dns = iface.DNS;
+    const ka = intOr(pr.PersistentKeepalive, 0);
+    if (ka > 0) node["persistent-keepalive"] = ka;
+    out.push(wgNormalize(node));
+  }
+  return out;
+}
+function surgeWgSection(node, secName) {
+  const lines = [
+    `[WireGuard ${secName}]`,
+    `private-key = ${node["private-key"] || ""}`
+  ];
+  if (node.ip) lines.push(`self-ip = ${node.ip}`);
+  if (node.ipv6) lines.push(`self-ip-v6 = ${node.ipv6}`);
+  const dns = node._dns || node.dns;
+  if (Array.isArray(dns) && dns.length) {
+    lines.push(`dns-server = ${dns.join(", ")}`);
+  }
+  if (node.mtu) lines.push(`mtu = ${node.mtu}`);
+  for (const pr of wgPeersOf(node)) {
+    const bits = [
+      `public-key = ${pr["public-key"]}`,
+      `allowed-ips = "${pr["allowed-ips"].join(", ")}"`,
+      `endpoint = ${urlHost(String(pr.server))}:${pr.port}`
+    ];
+    if (pr["pre-shared-key"]) {
+      bits.push(`preshared-key = ${pr["pre-shared-key"]}`);
+    }
+    if (pr.reserved) bits.push(`client-id = ${pr.reserved.join("/")}`);
+    if (pr["persistent-keepalive"]) {
+      bits.push(`keepalive = ${pr["persistent-keepalive"]}`);
+    }
+    lines.push(`peer = (${bits.join(", ")})`);
+  }
+  return lines.join("\n");
+}
 function parseUri(line) {
   line = String(line).trim();
   if (!line.includes("://")) return null;
@@ -7735,6 +7919,60 @@ function parseUri(line) {
       if (ins === "1" || ins === "true") node["skip-cert-verify"] = true;
       return node;
     }
+    if (scheme === "wireguard" || scheme === "wg") {
+      const bareRest = rest.split("#")[0];
+      if (!bareRest.includes("@") && !bareRest.includes("?")) {
+        const confNodes = parseWgConf(
+          b64ToText(bareRest),
+          name !== scheme ? name : null
+        );
+        if (!confNodes.length) return null;
+        const node2 = confNodes[0];
+        if (confNodes.length > 1) {
+          node2.peers = confNodes.flatMap((n) => wgPeersOf(n));
+          wgNormalize(node2);
+        }
+        return node2;
+      }
+      const qn = {};
+      for (const [k, v] of q.entries()) {
+        qn[k.toLowerCase().replace(/[-_]/g, "")] = Array.isArray(v) ? v[0] : v;
+      }
+      const qv = (...keys) => {
+        for (const k of keys) if (qn[k]) return qn[k];
+        return "";
+      };
+      const priv = user || qv("privatekey", "secretkey");
+      const pub = qv("publickey", "peerpublickey");
+      if (!priv || !pub || !host) return null;
+      const addrs = qv("address", "addresses", "localaddress").split(",").map((x) => x.trim()).filter(Boolean);
+      const ipQ = qv("ip"), ip6Q = qv("ipv6");
+      if (ipQ) addrs.push(ipQ.includes("/") ? ipQ : `${ipQ}/32`);
+      if (ip6Q) addrs.push(ip6Q.includes("/") ? ip6Q : `${ip6Q}/128`);
+      const warp = /cloudflareclient\.com$/i.test(host);
+      const node = {
+        name: name !== scheme ? name : warp ? "WARP" : "WireGuard",
+        type: "wireguard",
+        server: host,
+        port: port || 51820,
+        "private-key": priv,
+        "public-key": pub,
+        _addresses: addrs
+      };
+      const psk = qv("presharedkey");
+      if (psk) node["pre-shared-key"] = psk;
+      const allowed = qv("allowedips").split(",").map((x) => x.trim()).filter(Boolean);
+      if (allowed.length) node["allowed-ips"] = allowed;
+      const res = wgReserved(qv("reserved"));
+      if (res) node.reserved = res;
+      const mtu = intOr(qv("mtu"), 0);
+      if (mtu > 0) node.mtu = mtu;
+      const dns = qv("dns").split(",").map((x) => x.trim()).filter(Boolean);
+      if (dns.length) node._dns = dns;
+      const ka = intOr(qv("keepalive", "persistentkeepalive"), 0);
+      if (ka > 0) node["persistent-keepalive"] = ka;
+      return wgNormalize(node);
+    }
     if (scheme === "http" || scheme === "https") {
       if (!host || !port || u.pathname !== "" && u.pathname !== "/" || u.search) {
         return null;
@@ -7757,6 +7995,38 @@ function parseUri(line) {
 }
 function sbToNode(o) {
   const t = o.type;
+  if (t === "wireguard") {
+    const node2 = {
+      name: o.tag || "WireGuard",
+      type: "wireguard",
+      "private-key": o.private_key || "",
+      _addresses: o.address || o.local_address || []
+    };
+    if (o.mtu) node2.mtu = o.mtu;
+    if (Array.isArray(o.peers) && o.peers.length) {
+      node2.peers = o.peers.map((pr) => {
+        const peer = {
+          server: pr.address,
+          port: pr.port || 51820,
+          "public-key": pr.public_key || "",
+          "allowed-ips": pr.allowed_ips || []
+        };
+        if (pr.pre_shared_key) peer["pre-shared-key"] = pr.pre_shared_key;
+        if (pr.reserved) peer.reserved = pr.reserved;
+        if (pr.persistent_keepalive_interval) {
+          peer["persistent-keepalive"] = pr.persistent_keepalive_interval;
+        }
+        return peer;
+      });
+    } else {
+      node2.server = o.server;
+      node2.port = o.server_port || 51820;
+      node2["public-key"] = o.peer_public_key || "";
+      if (o.pre_shared_key) node2["pre-shared-key"] = o.pre_shared_key;
+      if (o.reserved) node2.reserved = o.reserved;
+    }
+    return wgNormalize(node2);
+  }
   const node = { name: o.tag, type: t, server: o.server, port: o.server_port };
   const tls = o.tls || {};
   if (tls.enabled) {
@@ -7816,11 +8086,18 @@ function sbToNode(o) {
 async function classifyText(text, depth) {
   text = String(text).trim();
   if (!text) return [];
+  if (/\[interface\]/i.test(text) && /privatekey\s*=/i.test(text)) {
+    const confNodes = parseWgConf(text);
+    if (confNodes.length) return confNodes;
+  }
   if (text.startsWith("{")) {
     try {
       const doc = JSON.parse(text);
-      if (isObj(doc) && Array.isArray(doc.outbounds)) {
-        return doc.outbounds.filter((o) => isObj(o) && !GROUP_TYPES.has(o.type) && !BUILTIN_TYPES.has(o.type) && o.server).map(sbToNode);
+      if (isObj(doc) && (Array.isArray(doc.outbounds) || Array.isArray(doc.endpoints))) {
+        const leaves = (doc.outbounds || []).filter((o) => isObj(o) && !GROUP_TYPES.has(o.type) && !BUILTIN_TYPES.has(o.type) && o.server);
+        const eps = (doc.endpoints || []).filter((o) => isObj(o) && o.type === "wireguard");
+        const nodes = [...leaves, ...eps].map(sbToNode);
+        if (nodes.length) return nodes;
       }
     } catch {
     }
@@ -7844,7 +8121,7 @@ async function classifyText(text, depth) {
   }
   try {
     const decoded = b64ToText(text);
-    if (decoded.includes("://") || decoded.includes("proxies:")) {
+    if (decoded.includes("://") || decoded.includes("proxies:") || /\[interface\]/i.test(decoded)) {
       const inner = await classifyText(decoded, depth);
       if (inner.length) return inner;
     }
@@ -7939,6 +8216,7 @@ async function gather(items, sink) {
     }
     for (let n of found) {
       if (!n.server || !n.type) continue;
+      n = wgNormalize(n);
       if (["username", "password"].some((k) => typeof n[k] === "string" && ["none", "null"].includes(n[k].trim().toLowerCase()))) {
         n = { ...n };
         for (const k of ["username", "password"]) {
@@ -8002,6 +8280,35 @@ function transportSb(node) {
 }
 function sbEmit(node) {
   const t = String(node.type || "").toLowerCase();
+  if (t === "wireguard") {
+    const ep = {
+      type: "wireguard",
+      tag: String(node.name || t),
+      address: node._addresses && node._addresses.length ? node._addresses : [
+        node.ip ? `${node.ip}/32` : "172.16.0.2/32",
+        ...node.ipv6 ? [`${node.ipv6}/128`] : []
+      ],
+      private_key: node["private-key"] || "",
+      peers: wgPeersOf(node).map((pr) => {
+        const peer = {
+          address: pr.server,
+          port: pr.port,
+          public_key: pr["public-key"],
+          allowed_ips: pr["allowed-ips"]
+        };
+        if (pr["pre-shared-key"]) {
+          peer.pre_shared_key = pr["pre-shared-key"];
+        }
+        if (pr.reserved) peer.reserved = pr.reserved;
+        if (pr["persistent-keepalive"]) {
+          peer.persistent_keepalive_interval = pr["persistent-keepalive"];
+        }
+        return peer;
+      })
+    };
+    if (node.mtu) ep.mtu = node.mtu;
+    return ep;
+  }
   const ob = {
     type: t,
     tag: String(node.name || t),
@@ -8077,7 +8384,8 @@ var SB_SUPPORTED = /* @__PURE__ */ new Set([
   "hysteria2",
   "hy2",
   "anytls",
-  "http"
+  "http",
+  "wireguard"
 ]);
 function sbEmitAll(nodes) {
   return nodes.filter((n) => SB_SUPPORTED.has(String(n.type || "").toLowerCase())).map(sbEmit);
@@ -8085,7 +8393,23 @@ function sbEmitAll(nodes) {
 function clashEmit(node) {
   const p = {};
   for (const [k, v] of Object.entries(node)) {
+    if (k.startsWith("_")) continue;
     if (v !== null && v !== void 0) p[k] = v;
+  }
+  if (String(p.type || "").toLowerCase() === "wireguard") {
+    if (Array.isArray(p.peers) && p.peers.length > 1) {
+      for (const k of [
+        "server",
+        "port",
+        "public-key",
+        "pre-shared-key",
+        "allowed-ips",
+        "reserved",
+        "persistent-keepalive"
+      ]) delete p[k];
+    } else {
+      delete p.peers;
+    }
   }
   if (String(p.type || "").toLowerCase() === "ss" && !("cipher" in p)) {
     p.cipher = "aes-256-gcm";
@@ -8260,6 +8584,23 @@ function nodeToShareLink(node) {
     const auth = node.username ? encodeURIComponent(String(node.username)) + (node.password ? ":" + encodeURIComponent(String(node.password)) : "") + "@" : "";
     return `${node.tls ? "https" : "http"}://${auth}${host}:${port}` + frag;
   }
+  if (t === "wireguard") {
+    const addrs = node._addresses && node._addresses.length ? node._addresses : [
+      node.ip ? `${node.ip}/32` : "",
+      node.ipv6 ? `${node.ipv6}/128` : ""
+    ].filter(Boolean);
+    const dns = node._dns || node.dns;
+    return `wireguard://${encodeURIComponent(node["private-key"] || "")}@${host}:${portOf(node)}` + q([
+      ["publickey", node["public-key"] || ""],
+      ["address", addrs.join(",")],
+      ["presharedkey", node["pre-shared-key"] || ""],
+      ["reserved", Array.isArray(node.reserved) ? node.reserved.join(",") : ""],
+      ["mtu", node.mtu || ""],
+      ["dns", Array.isArray(dns) ? dns.join(",") : ""],
+      ["keepalive", node["persistent-keepalive"] || ""],
+      ["allowedips", Array.isArray(node["allowed-ips"]) && node["allowed-ips"].join(",") !== "0.0.0.0/0,::/0" && node["allowed-ips"].join(",") !== "0.0.0.0/0" ? node["allowed-ips"].join(",") : ""]
+    ]) + frag;
+  }
   return null;
 }
 function portOf(node) {
@@ -8372,6 +8713,8 @@ function surgeEmit(node) {
     if (node.password) parts.push("password=" + node.password);
     parts.push("tls=" + (node.tls ? "true" : "false"));
     if (scv) parts.push("skip-cert-verify=true");
+  } else if (t === "wireguard") {
+    return "wireguard, section-name=__WGSECTION__";
   } else {
     return null;
   }
@@ -8524,6 +8867,33 @@ function loonEmit(node) {
     }
     if (node.tls && sni) parts.push("tls-name=" + sni);
     if (scv) parts.push("skip-cert-verify=true");
+  } else if (t === "wireguard") {
+    parts.push("WireGuard");
+    if (node.ip) parts.push("interface-ip=" + node.ip);
+    if (node.ipv6) parts.push("interface-ipv6=" + node.ipv6);
+    parts.push("private-key=" + quoted(node["private-key"] || ""));
+    if (node.mtu) parts.push("mtu=" + node.mtu);
+    const dns = node._dns || node.dns || [];
+    const dns4 = dns.filter((d) => !String(d).includes(":"));
+    const dns6 = dns.filter((d) => String(d).includes(":"));
+    if (dns4.length) parts.push("dns=" + dns4.join(","));
+    if (dns6.length) parts.push("dnsv6=" + dns6.join(","));
+    const peers = wgPeersOf(node);
+    const ka = peers[0] && peers[0]["persistent-keepalive"];
+    if (ka) parts.push("keepalive=" + ka);
+    const peerStrs = peers.map((pr) => {
+      const bits = ["public-key=" + quoted(pr["public-key"])];
+      if (pr["pre-shared-key"]) {
+        bits.push("preshared-key=" + quoted(pr["pre-shared-key"]));
+      }
+      if (pr.reserved) {
+        bits.push(`reserved=[${pr.reserved.join(",")}]`);
+      }
+      bits.push("allowed-ips=" + quoted(pr["allowed-ips"].join(",")));
+      bits.push(`endpoint=${urlHost(String(pr.server))}:${pr.port}`);
+      return "{" + bits.join(",") + "}";
+    });
+    parts.push(`peers=[${peerStrs.join(",")}]`);
   } else {
     return null;
   }
@@ -8667,13 +9037,20 @@ function quanxEmit(node) {
   return parts.join(", ");
 }
 var TEXT_EMITTERS = { surge: surgeEmit, loon: loonEmit, quanx: quanxEmit };
+var wgSectionSeq = 0;
 function renderPairs(target, nodes) {
   const emit = TEXT_EMITTERS[target];
   const out = [];
   for (const n of nodes) {
-    const body = emit(n);
+    let body = emit(n);
     if (body === null) continue;
-    out.push({ name: txtName(n.name), body });
+    const pair = { name: txtName(n.name), body };
+    if (target === "surge" && body.includes("__WGSECTION__")) {
+      const sec = `wg${++wgSectionSeq}`;
+      pair.body = body.replace("__WGSECTION__", sec);
+      pair.section = surgeWgSection(n, sec);
+    }
+    out.push(pair);
   }
   return out;
 }
@@ -8745,6 +9122,9 @@ function assembleSurge(entries, exits) {
     "GEOIP,CN,DIRECT",
     "FINAL,Proxy"
   );
+  for (const p of [...entries || [], ...exits]) {
+    if (p.section) lines.push("", p.section);
+  }
   return lines.join("\n") + "\n";
 }
 function assembleLoon(entries, exits) {
@@ -8859,10 +9239,15 @@ function buildTextPlain(target, nodes) {
   if (!pairs.length) {
     throw new Error(`\u6CA1\u6709 ${TEXT_FORMAT_NAMES[target]} \u53EF\u7528\u7684\u8282\u70B9\uFF08\u8BE5\u5BA2\u6237\u7AEF\u4E0D\u652F\u6301\u6240\u7ED9\u534F\u8BAE\uFF09`);
   }
-  return [
-    TEXT_ASSEMBLERS[target](null, pairs),
-    "text/plain; charset=utf-8"
-  ];
+  let body = TEXT_ASSEMBLERS[target](null, pairs);
+  if (target === "quanx") {
+    const skipped = nodes.filter((n) => ["wireguard", "masque"].includes(nodeType(n))).length;
+    if (skipped) {
+      body = `# ${skipped} \u4E2A WireGuard/MASQUE \u8282\u70B9 Quantumult X \u4E0D\u652F\u6301\uFF0C\u5DF2\u8DF3\u8FC7
+` + body;
+    }
+  }
+  return [body, "text/plain; charset=utf-8"];
 }
 async function mergeTextChain(target, entryItems, exitItems, opts, sink) {
   if (target === "v2ray") {
@@ -8889,10 +9274,15 @@ async function mergeTextChain(target, entryItems, exitItems, opts, sink) {
   if (!entries.length || !exits.length) {
     throw new Error(`\u6CA1\u6709 ${TEXT_FORMAT_NAMES[target]} \u53EF\u7528\u7684\u5165\u53E3\u6216\u51FA\u53E3\u8282\u70B9\uFF08\u8BE5\u5BA2\u6237\u7AEF\u4E0D\u652F\u6301\u6240\u7ED9\u534F\u8BAE\uFF09`);
   }
-  return [
-    TEXT_ASSEMBLERS[target](entries, exits),
-    "text/plain; charset=utf-8"
-  ];
+  let body = TEXT_ASSEMBLERS[target](entries, exits);
+  if (target === "quanx") {
+    const skipped = [...enodes, ...xnodes].filter((n) => ["wireguard", "masque"].includes(nodeType(n))).length;
+    if (skipped) {
+      body = `# ${skipped} \u4E2A WireGuard/MASQUE \u8282\u70B9 Quantumult X \u4E0D\u652F\u6301\uFF0C\u5DF2\u8DF3\u8FC7
+` + body;
+    }
+  }
+  return [body, "text/plain; charset=utf-8"];
 }
 function buildChainFor(target, entry, exit_, origin, opts, sink) {
   if (target === "singbox") return mergeSingbox(entry, exit_, origin, opts, sink);
@@ -8933,6 +9323,7 @@ function defaultGroupFirst(groups, key) {
   return groups;
 }
 function sbLeafFix(o) {
+  if (o.type === "wireguard") return o;
   const st = String(o.domain_strategy || "");
   const cur = o.domain_resolver;
   if (isObj(cur)) {
@@ -9054,10 +9445,15 @@ function ownSingboxChain(enodes, xnodes, origin) {
     o.detour = ENTRY_AUTO;
     return o;
   });
+  const endpoints = [...entries, ...exits].filter((o) => o.type === "wireguard");
+  if (endpoints.length) sk.endpoints = endpoints;
   const out = [];
   for (const o of sk.outbounds || []) {
     if (o.type === "@nodes@") {
-      out.push(...entries, ...exits);
+      out.push(
+        ...entries.filter((x) => x.type !== "wireguard"),
+        ...exits.filter((x) => x.type !== "wireguard")
+      );
       continue;
     }
     if ("outbounds" in o) o.outbounds = fillMembers(o.outbounds, en, xn);
@@ -9338,6 +9734,10 @@ async function mergeSingbox(entryItems, exitItems, origin, opts, sink) {
   const xnodes = sbEmitAll(xnodesRaw);
   STAGE.cur = "merge";
   if (!enodes.length || !xnodes.length) {
+    const masqueOnly = [...enodesRaw, ...xnodesRaw].some((n) => String(n.type || "").toLowerCase() === "masque");
+    if (masqueOnly) {
+      throw new Error("MASQUE \u8282\u70B9 sing-box \u6B63\u5F0F\u7248\u4E0D\u652F\u6301\uFF0C\u4EC5 Mihomo \u53EF\u7528");
+    }
     throw new Error("\u5165\u53E3\u6216\u51FA\u53E3\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
   }
   const built = ownSingboxChain(enodes, xnodes, origin);
@@ -9375,13 +9775,22 @@ async function buildConfig(target, items, origin, opts, sink) {
       delete o.detour;
       return o;
     });
-    if (!emitted.length) throw new Error("\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
+    if (!emitted.length) {
+      if (plain.nodes.some((n) => String(n.type || "").toLowerCase() === "masque")) {
+        throw new Error(
+          "MASQUE \u8282\u70B9 sing-box \u6B63\u5F0F\u7248\u4E0D\u652F\u6301\uFF0C\u4EC5 Mihomo \u53EF\u7528"
+        );
+      }
+      throw new Error("\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
+    }
     const tags = emitted.map((o) => o.tag);
     const sk2 = materialize(skeleton_singbox_default, origin);
+    const endpoints = emitted.filter((o) => o.type === "wireguard");
+    if (endpoints.length) sk2.endpoints = endpoints;
     const out = [];
     for (const o of sk2.outbounds || []) {
       if (o.type === "@nodes@") {
-        out.push(...emitted);
+        out.push(...emitted.filter((x) => x.type !== "wireguard"));
         continue;
       }
       if ("outbounds" in o) o.outbounds = fillMembers(o.outbounds, [], tags);

@@ -474,12 +474,12 @@ const ECH_CFG_CACHE = new Map();
 
 const LOGO_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96 96\" role=\"img\" aria-label=\"Subscription Converter\">\n  <defs>\n    <linearGradient id=\"g\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#2dd4bf\"/>\n      <stop offset=\"1\" stop-color=\"#3b82f6\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"88\" height=\"88\" rx=\"22\" fill=\"url(#g)\"/>\n  <path d=\"M31 63 C31 33 65 63 65 33\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"31\" cy=\"63\" r=\"7.5\" fill=\"#ffffff\"/>\n  <circle cx=\"65\" cy=\"33\" r=\"7.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\"/>\n  <circle cx=\"65\" cy=\"33\" r=\"2.2\" fill=\"#ffffff\"/>\n</svg>";
 
-const PAGE = "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>订阅转换</title>\n<link rel=\"icon\" type=\"image/svg+xml\" href=\"/logo.svg\">\n<style>\n:root{color-scheme:dark}\n*{box-sizing:border-box}\nbody{font-family:Inter,system-ui,-apple-system,\"Segoe UI\",Roboto,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;background:#060809;color:#eef6f5;margin:0;padding:24px 16px 40px}\n.wrap{max-width:600px;margin:0 auto}\nh1{font-size:31px;font-weight:800;letter-spacing:.05em;text-align:center;margin:0 0 8px;background:linear-gradient(90deg,#2dd4bf,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}\n.sub{color:#a3bab5;font-size:14px;margin:0;text-align:center}\n.hero{text-align:center;margin:10px 0 22px}\n.hero .logo{width:64px;height:64px}\n.hero-badge{display:inline-block;font-size:11px;letter-spacing:.28em;color:#5eead4;border:1px solid rgba(45,212,191,.45);background:rgba(20,184,166,.10);padding:5px 12px 5px 15px;border-radius:999px;margin-bottom:14px}\n.hero::after{content:\"\";display:block;width:64px;height:3px;border-radius:2px;margin:16px auto 0;background:linear-gradient(90deg,#2dd4bf,#3b82f6)}\n.card{background:#0c1113;border:1px solid #1f2a2f;border-radius:12px;padding:16px;margin-bottom:16px}\n.card h2{font-size:15px;margin:0 0 10px;color:#eef6f5}\n.restore{display:flex;gap:8px}\n.restore input{flex:1}\n.tabs{display:flex;gap:8px;margin-bottom:16px}\n.tabs button{flex:1;padding:11px;border:1px solid #31424a;border-radius:10px;background:#11181b;color:#c3d2d0;font-size:15px;cursor:pointer}\n.tabs button.on{background:linear-gradient(135deg,#14b8a6,#2563eb);color:#fff;border-color:#14b8a6}\nlabel{display:block;margin:16px 0 6px;color:#c3d2d0;font-size:14px}\nlabel:first-of-type{margin-top:4px}\nselect,textarea,input{width:100%;padding:10px;border-radius:8px;border:1px solid #31424a;background:#11181b;color:#eef6f5;font-size:15px}\nselect,textarea,input{transition:box-shadow .3s ease,border-color .3s ease}\nselect:focus,textarea:focus,input:focus{outline:none;border-color:#14b8a6;box-shadow:0 0 0 1.5px #14b8a6,0 0 0 6px rgba(20,184,166,.15)}\ntextarea{resize:vertical;font-family:inherit;line-height:1.5}\n.ta-wrap{position:relative}\n.clear{position:absolute;top:6px;right:6px;padding:3px 10px;border:1px solid #31424a;border-radius:6px;background:#162024;color:#a3bab5;font-size:12px;cursor:pointer}\n.go{margin-top:18px;width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(135deg,#14b8a6,#2563eb);color:#fff;font-size:16px;cursor:pointer}\n.go:disabled{opacity:.55;cursor:wait}\n.err{display:none;color:#ef4444;font-size:14px;margin-top:10px}\n.ok{display:none;color:#22c55e;font-size:14px;margin-top:10px}\n.out{margin-top:18px;display:none}\n.link-row{background:#11181b;border:1px solid #1f2a2f;border-radius:10px;padding:12px;margin-top:10px}\n.link-row .tag{font-size:12px;color:#2dd4bf;margin-bottom:6px}\n.link-row .u{word-break:break-all;font-size:13px;color:#eef6f5;font-family:\"JetBrains Mono\",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}\n.link-row .ops{display:flex;gap:8px;margin-top:10px}\n.link-row .ops button,.link-row .ops a{flex:1;padding:9px;border:0;border-radius:8px;background:#1b272c;color:#eef6f5;font-size:14px;text-align:center;text-decoration:none;cursor:pointer}\n.link-row .ops a.imp{background:linear-gradient(135deg,#14b8a6,#2563eb);color:#fff}\n.note{color:#a3bab5;font-size:13px;margin-top:10px;line-height:1.6}\n/* Lucian UX/UI Prompt #008, #244, #434, #438 · MIT License */\n@keyframes ux-shake{15%,85%{transform:translateX(-2px)}30%,70%{transform:translateX(5px)}45%,55%{transform:translateX(-7px)}}\n.is-bad{box-shadow:0 0 0 1.5px #ef4444,0 0 0 6px rgba(239,68,68,.14)!important;border-color:#ef4444!important;animation:ux-shake .45s cubic-bezier(.36,.07,.19,.97)}\n#secN.is-busy textarea,#secN.is-busy select,#secN.is-busy input,#secC.is-busy textarea,#secC.is-busy select,#secC.is-busy input{opacity:.55;pointer-events:none}\n.go{position:relative}\n.go .go-l{display:block;transition:opacity .22s ease,filter .22s ease,transform .3s ease}\n.go[data-s=\"busy\"] .go-l,.go[data-s=\"ok\"] .go-l{opacity:0;filter:blur(4px);transform:scale(.92)}\n.go-sp{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2.5px solid rgba(255,255,255,.28);border-top-color:#fff;opacity:0;pointer-events:none;animation:ux-spin .75s linear infinite;transition:opacity .2s ease}\n@keyframes ux-spin{to{transform:rotate(360deg)}}\n.go[data-s=\"busy\"] .go-sp{opacity:1;transition-delay:.15s}\n.go-ck{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .2s ease,transform .4s cubic-bezier(.34,1.6,.5,1)}\n.go-ck path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .38s ease .12s}\n.go[data-s=\"ok\"]{background:#10b981;animation:ux-pop .5s cubic-bezier(.34,1.7,.5,1)}\n@keyframes ux-pop{40%{transform:scale(1.03)}}\n.go[data-s=\"ok\"] .go-ck{opacity:1;transform:none}\n.go[data-s=\"ok\"] .go-ck path{stroke-dashoffset:0}\n.go-ring{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px #10b981;opacity:0;pointer-events:none}\n.go[data-s=\"ok\"] .go-ring{animation:ux-ring .7s ease .1s}\n@keyframes ux-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}\n.link-row .ops button.cp{display:flex;align-items:center;justify-content:center;gap:6px}\n.cp-ic{position:relative;width:16px;height:16px;flex:none}\n.cp-ic svg{position:absolute;inset:0;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s ease,transform .5s cubic-bezier(.34,1.45,.64,1)}\n.cp-ic .cp-ok{opacity:0;transform:scale(.4) rotate(-30deg)}\n.cp-ic .cp-ok path{stroke-width:2.6;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .4s ease .1s}\nbutton.cp.is-copied{background:rgba(16,185,129,.22)!important;color:#4ade80!important}\nbutton.cp.is-copied .cp-i{opacity:0;transform:scale(.4) rotate(30deg)}\nbutton.cp.is-copied .cp-ok{opacity:1;transform:none}\nbutton.cp.is-copied .cp-ok path{stroke-dashoffset:0}\n@media (prefers-reduced-motion: reduce){.is-bad,.go[data-s=\"ok\"],.go[data-s=\"ok\"] .go-ring{animation:none}.go-sp{animation-duration:1.4s}}\n.hide{display:none}\nfooter{color:#5d726d;font-size:13px;margin-top:24px;line-height:1.6}\nfooter a{color:#5eead4}\n.updatenote{display:flex;gap:10px;align-items:center;background:rgba(20,184,166,.12);border:1px solid rgba(45,212,191,.45);color:#eef6f5;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px}\n.updatenote a{color:#5eead4}\n.updatenote button{margin-left:auto;background:#1b272c;color:#eef6f5;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}\n/* 结构层 (2.2): 双列 — 主表单左, 恢复卡右轨 */\n.wrap{max-width:860px}\n.wrap>.card{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 16px;margin-bottom:16px}\n.wrap>.card h2{margin:0;font-size:14px;white-space:nowrap}\n.wrap>.card .restore{flex:1;min-width:220px}\n.wrap>.card .err,.wrap>.card .ok{flex-basis:100%;margin-top:2px}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<div id=\"updatenote\" class=\"hide\"></div>\n<div id=\"fillnote\" class=\"hide\"></div>\n<header class=\"hero\">\n<img class=\"logo\" src=\"/logo.svg\" alt=\"Subscription Converter\">\n<div class=\"hero-badge\">SUBSCRIPTION CONVERTER</div>\n<h1>订阅转换</h1>\n<p class=\"sub\">把节点、订阅转成客户端能直接用的订阅链接，支持普通转换与链式代理。</p>\n</header>\n\n<div class=\"card\">\n<h2>已有短链？恢复上次的填写</h2>\n<div class=\"restore\">\n<input id=\"rcode\" placeholder=\"粘贴短码或完整链接\">\n<button class=\"go\" style=\"margin-top:0;width:auto;padding:10px 18px\" onclick=\"restore()\">恢复</button>\n</div>\n<div class=\"err\" id=\"rerr\">没找到这个短码</div>\n<div class=\"ok\" id=\"rok\">已恢复到下方表单，可修改后重新生成</div>\n</div>\n\n<div class=\"tabs\">\n<button id=\"tabN\" class=\"on\" onclick=\"mode('n')\">普通转换</button>\n<button id=\"tabC\" onclick=\"mode('c')\">链式代理</button>\n</div>\n\n<div id=\"secN\">\n<label>节点 / 订阅（每行一个，可任意混填）</label>\n<div class=\"ta-wrap\"><textarea id=\"u\" rows=\"6\" placeholder=\"ss://...&#10;trojan://...&#10;https://订阅地址\"></textarea><button class=\"clear\" onclick=\"clr('u')\">清空</button></div>\n<label>目标格式</label>\n<select id=\"t\">\n<option value=\"clash\">Clash / Mihomo</option>\n<option value=\"singbox\">sing-box</option>\n<option value=\"v2ray\">V2Ray</option>\n<option value=\"surge\">Surge</option>\n<option value=\"loon\">Loon</option>\n<option value=\"quanx\">Quantumult X</option>\n</select>\n<label>自定义后缀（可选，不填则随机）</label>\n<input id=\"codeN\" placeholder=\"如 home，只用字母、数字、-、_\">\n<label>订阅名（可选，导入客户端时显示的名字）</label>\n<input id=\"nameN\" placeholder=\"如 UR丹佛\">\n<label>流量（可选，填总量，客户端里会显示额度）</label>\n<input id=\"trafficN\" placeholder=\"如 100G、1TB、500M，不填单位按 GB\">\n<label>已用（可选，源订阅报不出用量时手填，客户端里显示已用多少）</label>\n<input id=\"usedN\" placeholder=\"如 20G，不填单位按 GB\">\n<label>到期（可选，自建订阅自己填，客户端里显示到期日）</label>\n<input type=\"date\" id=\"expireN\">\n<label><input type=\"checkbox\" id=\"xpacketN\" style=\"width:auto\"> xhttp stream 模式自动改 packet-up（服务端在 Cloudflare 边缘之后时 stream 模式会卡死，勾选即同意自动改）</label>\n<button class=\"go\" id=\"goN\" data-s=\"idle\" onclick=\"genN()\"><span class=\"go-l\">生成转换链接</span><i class=\"go-sp\" aria-hidden=\"true\"></i><svg class=\"go-ck\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m5.5 12.5 4.5 4.5 8.5-9.5\"/></svg><i class=\"go-ring\" aria-hidden=\"true\"></i></button>\n<div class=\"err\" id=\"errN\"></div>\n<div class=\"out\" id=\"outN\"></div>\n</div>\n\n<div id=\"secC\" class=\"hide\">\n<label>入口（每行一个，可混填节点与订阅）</label>\n<div class=\"ta-wrap\"><textarea id=\"ein\" rows=\"4\" placeholder=\"链的第一站，如日本入口节点或入口订阅\"></textarea><button class=\"clear\" onclick=\"clr('ein')\">清空</button></div>\n<label>出口（每行一个，可混填节点与订阅）</label>\n<div class=\"ta-wrap\"><textarea id=\"eout\" rows=\"4\" placeholder=\"链的第二站，如美国出口节点或出口订阅\"></textarea><button class=\"clear\" onclick=\"clr('eout')\">清空</button></div>\n<label>目标格式</label>\n<select id=\"tc\">\n<option value=\"singbox\">sing-box</option>\n<option value=\"clash\">Mihomo / Clash</option>\n<option value=\"surge\">Surge</option>\n<option value=\"loon\">Loon</option>\n<option value=\"quanx\">Quantumult X</option>\n</select>\n<label>自定义后缀（可选，不填则随机）</label>\n<input id=\"codeC\" placeholder=\"如 chain，只用字母、数字、-、_\">\n<label>订阅名（可选，导入客户端时显示的名字）</label>\n<input id=\"nameC\" placeholder=\"如 UR丹佛\">\n<label>流量（可选，填总量，客户端里会显示额度）</label>\n<input id=\"trafficC\" placeholder=\"如 100G、1TB、500M，不填单位按 GB\">\n<label>已用（可选，源订阅报不出用量时手填，客户端里显示已用多少）</label>\n<input id=\"usedC\" placeholder=\"如 20G，不填单位按 GB\">\n<label>到期（可选，自建订阅自己填，客户端里显示到期日）</label>\n<input type=\"date\" id=\"expireC\">\n<label><input type=\"checkbox\" id=\"xpacketC\" style=\"width:auto\"> xhttp stream 模式自动改 packet-up（服务端在 Cloudflare 边缘之后时 stream 模式会卡死，勾选即同意自动改）</label>\n<button class=\"go\" id=\"goC\" data-s=\"idle\" onclick=\"genC()\"><span class=\"go-l\">生成链式订阅链接</span><i class=\"go-sp\" aria-hidden=\"true\"></i><svg class=\"go-ck\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m5.5 12.5 4.5 4.5 8.5-9.5\"/></svg><i class=\"go-ring\" aria-hidden=\"true\"></i></button>\n<div class=\"err\" id=\"errC\"></div>\n<div class=\"out\" id=\"outC\"></div>\n<p class=\"note\">生成的链接可直接当订阅地址填进客户端，每次更新都会重新按入口到出口串好。短链里的字母代表格式：/m/ Mihomo、/s/ sing-box、/v/ V2Ray、/g/ Surge、/l/ Loon、/q/ Quantumult X，同一个码改字母就能切换格式，不用重新生成；/c/ 是自适应链接：按来取订阅的客户端自动出对应格式，认不出时按生成时选的格式出。</p>\n</div>\n\n<footer>运行在你自己的 Cloudflare 账号上（Workers + KV），订阅内容只保存在你的 KV 中，不经过任何第三方。<br>v1.1.31 · 仓库 <a href=\"https://github.com/dukangalex/subscription-chain-converter-cf\" target=\"_blank\" rel=\"noopener\">GitHub</a> · 频道 <a href=\"https://t.me/AngelaNexus\" target=\"_blank\" rel=\"noopener\">Telegram @AngelaNexus</a></footer>\n</div>\n<script>\nfunction $(id){return document.getElementById(id)}\nfunction mode(m){\n  $(\"secN\").className = m===\"n\" ? \"\" : \"hide\";\n  $(\"secC\").className = m===\"c\" ? \"\" : \"hide\";\n  $(\"tabN\").className = m===\"n\" ? \"on\" : \"\";\n  $(\"tabC\").className = m===\"c\" ? \"on\" : \"\";\n}\nfunction clr(id){$(id).value=\"\";$(id).focus()}\nfunction lines(id){\n  return $(id).value.split(/\\n+/).map(function(s){return s.trim()}).filter(function(s){return s.length>0});\n}\nfunction itemsOf(id){\n  var t=$(id).value.trim();\n  if(t && (t.charAt(0)===\"{\" || /(^|\\n)\\s*proxies\\s*:/.test(t))) return [t];\n  return lines(id);\n}\nfunction showErr(id,msg){var e=$(id);e.textContent=msg;e.style.display=\"block\"}\nfunction hideErr(id){$(id).style.display=\"none\"}\nfunction extractCode(s){\n  s=(s||\"\").trim();\n  if(!s) return \"\";\n  s=s.split(/[?#]/)[0];\n  var parts=s.split(\"/\").filter(function(p){return p.length>0});\n  return parts.length?parts[parts.length-1]:\"\";\n}\nfunction fmtExpire(ts){var d=new Date((+ts+8*3600)*1000);function p(n){return (n<10?\"0\":\"\")+n}return d.getUTCFullYear()+\"-\"+p(d.getUTCMonth()+1)+\"-\"+p(d.getUTCDate())}\nfunction fmtTraffic(b){var u=[\"B\",\"KB\",\"MB\",\"GB\",\"TB\"],i=0;b=+b||0;while(b>=1000&&i<4){b/=1000;i++}return (Math.round(b*10)/10)+u[i]}\nfunction restore(){\n  var code=extractCode($(\"rcode\").value);\n  $(\"rerr\").style.display=\"none\";$(\"rok\").style.display=\"none\";\n  if(!code){$(\"rerr\").style.display=\"block\";flagField($(\"rcode\"),true);return}\n  fetch(\"/api/link/\"+encodeURIComponent(code)).then(function(r){\n    if(!r.ok) throw new Error(\"nf\");\n    return r.json();\n  }).then(function(rec){\n    if(rec.kind===\"chain\"){\n      mode(\"c\");\n      $(\"ein\").value=(rec.entry||\"\").split(\"|\").join(\"\\n\");\n      $(\"eout\").value=(rec.exit||\"\").split(\"|\").join(\"\\n\");\n      if(rec.target) $(\"tc\").value=rec.target;\n      $(\"codeC\").value=code;\n      if(rec.name) $(\"nameC\").value=rec.name;\n      if(rec.traffic) $(\"trafficC\").value=fmtTraffic(rec.traffic);\n      if(rec.used) $(\"usedC\").value=fmtTraffic(rec.used);\n      if(rec.expire) $(\"expireC\").value=fmtExpire(rec.expire);\n      if(rec.xpacket) $(\"xpacketC\").checked=true;\n    }else{\n      mode(\"n\");\n      $(\"u\").value=(rec.url||\"\").split(\"|\").join(\"\\n\");\n      if(rec.target) $(\"t\").value=rec.target;\n      $(\"codeN\").value=code;\n      if(rec.name) $(\"nameN\").value=rec.name;\n      if(rec.traffic) $(\"trafficN\").value=fmtTraffic(rec.traffic);\n      if(rec.used) $(\"usedN\").value=fmtTraffic(rec.used);\n      if(rec.expire) $(\"expireN\").value=fmtExpire(rec.expire);\n      if(rec.xpacket) $(\"xpacketN\").checked=true;\n    }\n    $(\"rok\").style.display=\"block\";\n  }).catch(function(){\n    $(\"rerr\").style.display=\"block\";flagField($(\"rcode\"),true);\n  });\n}\nfunction copyText(btn,txt){\n  function done(){btn.classList.add(\"is-copied\");var tx=btn.querySelector(\".cp-tx\");if(tx)tx.textContent=\"已复制\";setTimeout(function(){btn.classList.remove(\"is-copied\");if(tx)tx.textContent=\"复制链接\"},1800)}\n  if(navigator.clipboard&&navigator.clipboard.writeText){\n    navigator.clipboard.writeText(txt).then(done).catch(function(){fallback()});\n  }else{fallback()}\n  function fallback(){\n    var ta=document.createElement(\"textarea\");\n    ta.value=txt;document.body.appendChild(ta);ta.select();\n    try{document.execCommand(\"copy\");done()}catch(e){}\n    document.body.removeChild(ta);\n  }\n}\nfunction linkRow(tag,url,imp){\n  var row=document.createElement(\"div\");row.className=\"link-row\";\n  var t=document.createElement(\"div\");t.className=\"tag\";t.textContent=tag;row.appendChild(t);\n  var u=document.createElement(\"div\");u.className=\"u\";u.textContent=url;row.appendChild(u);\n  var ops=document.createElement(\"div\");ops.className=\"ops\";\n  var cp=document.createElement(\"button\");cp.className=\"cp\";cp.innerHTML=\"<span class=\\\"cp-ic\\\"><svg class=\\\"cp-i\\\" viewBox=\\\"0 0 24 24\\\" aria-hidden=\\\"true\\\"><rect x=\\\"8.5\\\" y=\\\"8.5\\\" width=\\\"11\\\" height=\\\"11\\\" rx=\\\"2.5\\\"/><path d=\\\"M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2\\\"/></svg><svg class=\\\"cp-ok\\\" viewBox=\\\"0 0 24 24\\\" aria-hidden=\\\"true\\\"><path d=\\\"M5.5 12.5l4.2 4.2L18.5 8\\\"/></svg></span><span class=\\\"cp-tx\\\">复制链接</span>\";\n  cp.onclick=function(){copyText(cp,url)};\n  ops.appendChild(cp);\n  var op=document.createElement(\"button\");op.textContent=\"打开链接\";\n  op.onclick=function(){location.href=url};\n  ops.appendChild(op);\n  if(imp){\n    var a=document.createElement(\"a\");a.className=\"imp\";a.textContent=imp.label;a.href=imp.href;\n    ops.appendChild(a);\n  }\n  row.appendChild(ops);\n  return row;\n}\nfunction render(outId,rows,note){\n  var out=$(outId);out.innerHTML=\"\";\n  rows.forEach(function(r){out.appendChild(linkRow(r.tag,r.url,r.imp))});\n  if(note){\n    var n=document.createElement(\"div\");n.className=\"note\";n.textContent=note;out.appendChild(n);\n  }\n  out.style.display=\"block\";\n}\nfunction shorten(body){\n  return fetch(\"/shorten\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},body:JSON.stringify(body)})\n    .then(function(r){return r.text().then(function(t){return {ok:r.ok,status:r.status,text:t}})});\n}\nfunction countItems(s){return (s||\"\").split(\"|\").filter(function(x){return x.trim().length>0}).length}\nfunction firstHostOf(s){\n  var f=((s||\"\").split(\"|\")[0]||\"\").split(\"#\")[0];\n  var m=f.match(/^[a-zA-Z][a-zA-Z0-9+.-]*:\\/\\/(?:[^@/?#]*@)?([^/:?#]+)/);\n  return m?m[1]:f.slice(0,40);\n}\nfunction describeOld(code,rec){\n  var head=\"后缀「\"+code+\"」是你之前生成过的一条\";\n  var tail=\"要继续用这个后缀，就点「继续用这个后缀」：会用这次填写的内容更新它，订阅地址保持不变，已经导入的客户端不用改，下次更新就会拿到新内容。不想用就换个后缀，你之前的链接不受影响。\";\n  if(!rec) return head+\"链接。\"+tail;\n  var kind=rec.kind===\"chain\"?\"链式代理\":\"普通转换\";\n  var bits=[];\n  if(rec.kind===\"chain\"){\n    bits.push(\"入口 \"+countItems(rec.entry)+\" 条、出口 \"+countItems(rec.exit)+\" 条\");\n  }else{\n    bits.push(\"共 \"+countItems(rec.url)+\" 条输入\");\n    var h=firstHostOf(rec.url); if(h) bits.push(\"第一条来自 \"+h);\n  }\n  if(rec.created) bits.push(\"生成于 \"+String(rec.created).slice(0,10));\n  return head+kind+\"链接（\"+bits.join(\"，\")+\"）。\"+tail;\n}\nfunction askOverwrite(sec,code,retry,codeInputId){\n  var out=$(sec===\"N\"?\"outN\":\"outC\");out.innerHTML=\"\";\n  var box=document.createElement(\"div\");box.className=\"link-row\";\n  var t=document.createElement(\"div\");t.className=\"tag\";t.textContent=\"这个后缀已经有你的一条链接了\";box.appendChild(t);\n  var u=document.createElement(\"div\");u.className=\"u\";u.style.fontFamily=\"inherit\";u.textContent=\"正在读取这条旧链接的内容…\";box.appendChild(u);\n  var ops=document.createElement(\"div\");ops.className=\"ops\";\n  var b1=document.createElement(\"button\");b1.textContent=\"继续用这个后缀\";b1.onclick=function(){retry()};\n  var b2=document.createElement(\"button\");b2.textContent=\"换个后缀\";b2.onclick=function(){out.style.display=\"none\";var i=$(codeInputId);i.focus();i.select();showErr(sec===\"N\"?\"errN\":\"errC\",\"已取消。换个后缀会生成新地址，你之前的链接不受影响\")};\n  ops.appendChild(b1);ops.appendChild(b2);box.appendChild(ops);out.appendChild(box);out.style.display=\"block\";\n  fetch(\"/api/link/\"+encodeURIComponent(code)).then(function(r){return r.ok?r.json():null}).then(function(rec){u.textContent=describeOld(code,rec)}).catch(function(){u.textContent=describeOld(code,null)});\n}\nvar RM=window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nfunction goState(btn,s){btn.dataset.s=s;if(s===\"busy\"){btn.setAttribute(\"aria-busy\",\"true\")}else{btn.removeAttribute(\"aria-busy\")}}\nfunction flagField(el,jump){\n  if(!el)return;\n  el.classList.remove(\"is-bad\");void el.offsetWidth;el.classList.add(\"is-bad\");\n  if(jump){el.scrollIntoView({behavior:RM?\"auto\":\"smooth\",block:\"center\"});\n  setTimeout(function(){try{el.focus({preventScroll:true})}catch(e){el.focus()}},RM?0:280)}\n  el.addEventListener(\"input\",function h(){el.classList.remove(\"is-bad\");el.removeEventListener(\"input\",h)});\n}\nfunction clearFlags(sec){Array.prototype.forEach.call(sec.querySelectorAll(\".is-bad\"),function(x){x.classList.remove(\"is-bad\")})}\nfunction genN(){attemptN(false)}\nfunction attemptN(force){\n  var it=itemsOf(\"u\");hideErr(\"errN\");clearFlags($(\"secN\"));\n  if(!it.length){showErr(\"errN\",\"先粘贴节点或订阅链接\");flagField($(\"u\"),true);return}\n  var tg=$(\"t\").value, cd=$(\"codeN\").value.trim(), nm=$(\"nameN\").value.trim(), tf=$(\"trafficN\").value.trim(), ud=$(\"usedN\").value.trim(), ex=$(\"expireN\").value, xp=$(\"xpacketN\").checked;\n  var body={target:tg,url:it.join(\"|\")}; if(cd)body.code=cd; if(force)body.force=true; if(nm)body.name=nm; if(tf)body.traffic=tf; if(ud)body.used=ud; if(ex)body.expire=ex; if(xp)body.xhttp_packet=1;\n  var btn=$(\"goN\");btn.disabled=true;goState(btn,\"busy\");$(\"secN\").classList.add(\"is-busy\");\n  shorten(body).then(function(res){\n    if(res.ok){goState(btn,\"ok\");\n      var url=res.text.trim(), code=extractCode(url);\n      if(code){\n        var rows=[\n          {tag:\"自适应（推荐）\",url:location.origin+\"/c/\"+code},\n          {tag:\"Mihomo\",url:location.origin+\"/m/\"+code,imp:{label:\"一键导入 Clash\",href:\"clash://install-config?url=\"+encodeURIComponent(location.origin+\"/m/\"+code)}},\n          {tag:\"sing-box\",url:location.origin+\"/s/\"+code,imp:{label:\"一键导入 sing-box\",href:\"sing-box://import-remote-profile?url=\"+encodeURIComponent(location.origin+\"/s/\"+code)}},\n          {tag:\"V2Ray\",url:location.origin+\"/v/\"+code},\n          {tag:\"Surge\",url:location.origin+\"/g/\"+code},\n          {tag:\"Loon\",url:location.origin+\"/l/\"+code},\n          {tag:\"Quantumult X\",url:location.origin+\"/q/\"+code}\n        ];\n        render(\"outN\",rows,force?\"已用原后缀更新：订阅地址没有变，客户端下次更新就会拿到新内容\":\"短链里的字母代表格式：/m/ Mihomo、/s/ sing-box、/v/ V2Ray、/g/ Surge、/l/ Loon、/q/ Quantumult X，同一个码改字母就能切换格式，不用重新生成；/c/ 是自适应链接：按来取订阅的客户端自动出对应格式，认不出时按生成时选的格式出。\");\n      }else{\n        render(\"outN\",[{tag:\"订阅链接\",url:url}],force?\"已用原后缀更新：订阅地址没有变，客户端下次更新就会拿到新内容\":\"\");\n      }\n    }else if(cd){\n      if(res.status===409&&!force){askOverwrite(\"N\",cd,function(){attemptN(true)},\"codeN\")}else{showErr(\"errN\",res.text||\"生成失败\");if(cd&&res.status===400)flagField($(\"codeN\"),true)}\n    }else{\n      var base=(tg===\"clash\"||tg===\"singbox\")?\"/conv\":\"/sub\";\n      var u2=location.origin+base+\"?target=\"+tg+\"&url=\"+encodeURIComponent(it.join(\"|\"))+(nm?\"&name=\"+encodeURIComponent(nm):\"\")+(tf?\"&traffic=\"+encodeURIComponent(tf):\"\")+(ud?\"&used=\"+encodeURIComponent(ud):\"\")+(ex?\"&expire=\"+encodeURIComponent(ex):\"\")+(xp?\"&xhttp_packet=1\":\"\");\n      render(\"outN\",[{tag:\"订阅链接（长链接）\",url:u2}],\"短链服务暂不可用，已生成长链接\");\n    }\n  }).catch(function(){\n    if(cd){showErr(\"errN\",\"生成失败，请稍后再试\")}\n    else{\n      var base=(tg===\"clash\"||tg===\"singbox\")?\"/conv\":\"/sub\";\n      var u2=location.origin+base+\"?target=\"+tg+\"&url=\"+encodeURIComponent(it.join(\"|\"))+(nm?\"&name=\"+encodeURIComponent(nm):\"\")+(tf?\"&traffic=\"+encodeURIComponent(tf):\"\")+(ud?\"&used=\"+encodeURIComponent(ud):\"\")+(ex?\"&expire=\"+encodeURIComponent(ex):\"\")+(xp?\"&xhttp_packet=1\":\"\");\n      render(\"outN\",[{tag:\"订阅链接（长链接）\",url:u2}],\"短链服务暂不可用，已生成长链接\");\n    }\n  }).finally(function(){\n    if(btn.dataset.s===\"ok\"){setTimeout(function(){goState(btn,\"idle\");btn.disabled=false;$(\"secN\").classList.remove(\"is-busy\")},RM?350:1000)}\n    else{goState(btn,\"idle\");btn.disabled=false;$(\"secN\").classList.remove(\"is-busy\")}\n  });\n}\nfunction genC(){attemptC(false)}\nfunction attemptC(force){\n  var a=itemsOf(\"ein\"), b=itemsOf(\"eout\");hideErr(\"errC\");clearFlags($(\"secC\"));\n  if(!a.length||!b.length){showErr(\"errC\",\"入口和出口都要填\");if(!a.length)flagField($(\"ein\"),true);else if(!b.length)flagField($(\"eout\"),true);if(!a.length&&!b.length)flagField($(\"eout\"),false);return}\n  var tg=$(\"tc\").value, cd=$(\"codeC\").value.trim(), nm=$(\"nameC\").value.trim(), tf=$(\"trafficC\").value.trim(), ud=$(\"usedC\").value.trim(), ex=$(\"expireC\").value, xp=$(\"xpacketC\").checked;\n  var body={target:tg,entry:a.join(\"|\"),exit:b.join(\"|\")}; if(cd)body.code=cd; if(force)body.force=true; if(nm)body.name=nm; if(tf)body.traffic=tf; if(ud)body.used=ud; if(ex)body.expire=ex; if(xp)body.xhttp_packet=1;\n  var btn=$(\"goC\");btn.disabled=true;goState(btn,\"busy\");$(\"secC\").classList.add(\"is-busy\");\n  shorten(body).then(function(res){\n    if(res.ok){goState(btn,\"ok\");\n      var url=res.text.trim(), code=extractCode(url);\n      if(code){\n        var rows=[\n          {tag:\"自适应（推荐）\",url:location.origin+\"/c/\"+code},\n          {tag:\"Mihomo\",url:location.origin+\"/m/\"+code,imp:{label:\"一键导入 Clash\",href:\"clash://install-config?url=\"+encodeURIComponent(location.origin+\"/m/\"+code)}},\n          {tag:\"sing-box\",url:location.origin+\"/s/\"+code,imp:{label:\"一键导入 sing-box\",href:\"sing-box://import-remote-profile?url=\"+encodeURIComponent(location.origin+\"/s/\"+code)}},\n          {tag:\"Surge\",url:location.origin+\"/g/\"+code},\n          {tag:\"Loon\",url:location.origin+\"/l/\"+code},\n          {tag:\"Quantumult X\",url:location.origin+\"/q/\"+code}\n        ];\n        render(\"outC\",rows,force?\"已用原后缀更新：订阅地址没有变，客户端下次更新就会拿到新内容\":\"\");\n      }else{\n        render(\"outC\",[{tag:\"订阅链接\",url:url}],force?\"已用原后缀更新：订阅地址没有变，客户端下次更新就会拿到新内容\":\"\");\n      }\n    }else if(cd){\n      if(res.status===409&&!force){askOverwrite(\"C\",cd,function(){attemptC(true)},\"codeC\")}else{showErr(\"errC\",res.text||\"生成失败\");if(cd&&res.status===400)flagField($(\"codeC\"),true)}\n    }else{\n      var u2=location.origin+\"/chain?target=\"+tg+\"&entry=\"+encodeURIComponent(a.join(\"|\"))+\"&exit=\"+encodeURIComponent(b.join(\"|\"))+(nm?\"&name=\"+encodeURIComponent(nm):\"\")+(tf?\"&traffic=\"+encodeURIComponent(tf):\"\")+(ud?\"&used=\"+encodeURIComponent(ud):\"\")+(ex?\"&expire=\"+encodeURIComponent(ex):\"\")+(xp?\"&xhttp_packet=1\":\"\");\n      render(\"outC\",[{tag:\"订阅链接（长链接）\",url:u2}],\"短链服务暂不可用，已生成长链接\");\n    }\n  }).catch(function(){\n    if(cd){showErr(\"errC\",\"生成失败，请稍后再试\")}\n    else{\n      var u2=location.origin+\"/chain?target=\"+tg+\"&entry=\"+encodeURIComponent(a.join(\"|\"))+\"&exit=\"+encodeURIComponent(b.join(\"|\"))+(nm?\"&name=\"+encodeURIComponent(nm):\"\")+(tf?\"&traffic=\"+encodeURIComponent(tf):\"\")+(ud?\"&used=\"+encodeURIComponent(ud):\"\")+(ex?\"&expire=\"+encodeURIComponent(ex):\"\")+(xp?\"&xhttp_packet=1\":\"\");\n      render(\"outC\",[{tag:\"订阅链接（长链接）\",url:u2}],\"短链服务暂不可用，已生成长链接\");\n    }\n  }).finally(function(){\n    if(btn.dataset.s===\"ok\"){setTimeout(function(){goState(btn,\"idle\");btn.disabled=false;$(\"secC\").classList.remove(\"is-busy\")},RM?350:1000)}\n    else{goState(btn,\"idle\");btn.disabled=false;$(\"secC\").classList.remove(\"is-busy\")}\n  });\n}\n\n// Update check: compare the version published in the repo's VERSION\n// file with the one built into this page; prompt only when newer.\n// The result is cached for a day; dismissing hides that version.\n(function(){\n  var CURVER=\"1.1.31\";\n  var REPO=\"https://github.com/dukangalex/subscription-chain-converter-cf\";\n  var KEY=\"conv_update_check\";\n  function ver(s){return String(s||\"\").trim().replace(/^v/,\"\").split(\".\").map(function(x){return parseInt(x,10)||0})}\n  function newer(a,b){var x=ver(a),y=ver(b);for(var k=0;k<3;k++){if((x[k]||0)!==(y[k]||0))return (x[k]||0)>(y[k]||0)}return false}\n  var store=null; try{store=JSON.parse(localStorage.getItem(KEY)||\"null\")}catch(e){}\n  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}\n  function show(v){\n    if(store&&store.dismissed===v)return;\n    var bar=$(\"updatenote\"); if(!bar)return;\n    bar.innerHTML=\"\";\n    var s=document.createElement(\"span\");s.textContent=\"有新版本 v\"+v+\" 可用（当前 v\"+CURVER+\"）。\";bar.appendChild(s);\n    var a=document.createElement(\"a\");a.href=REPO;a.target=\"_blank\";a.rel=\"noopener\";a.textContent=\"去仓库查看更新\";bar.appendChild(a);\n    var x=document.createElement(\"button\");x.textContent=\"知道了\";\n    x.onclick=function(){bar.className=\"hide\";save({v:v,at:Date.now(),dismissed:v})};\n    bar.appendChild(x);bar.className=\"updatenote\";\n  }\n  if(store&&store.v&&newer(store.v,CURVER)&&(Date.now()-(store.at||0)<86400000))show(store.v);\n  fetch(\"https://raw.githubusercontent.com/dukangalex/subscription-chain-converter-cf/main/VERSION\")\n    .then(function(r){return r.ok?r.text():null})\n    .then(function(t){\n      if(!t)return;\n      var v=t.trim().split(/\\s+/)[0];\n      if(!/^v?\\d+\\.\\d+\\.\\d+$/.test(v))return;\n      save({v:v,at:Date.now(),dismissed:store?store.dismissed:null});\n      if(newer(v,CURVER))show(v);\n    }).catch(function(){});\n})();\n\n// First-run helper: while the rule mirror has never been filled,\n// show a one-tap fill bar. The endpoint is tokenless only in this\n// bootstrap state; the worker also auto-fills in the background.\n(function(){\n  var bar=$(\"fillnote\"); if(!bar)return;\n  function hide(){bar.className=\"hide\"}\n  function check(){\n    fetch(\"/api/rules-status\").then(function(r){return r.json()}).then(function(d){\n      if(!d||d.filled){hide();return}\n      bar.innerHTML=\"\";\n      var s=document.createElement(\"span\");\n      s.textContent=\"规则镜像还没有填充（首次使用需要），不填充生成的配置会缺规则。\";\n      bar.appendChild(s);\n      var b=document.createElement(\"button\");b.textContent=\"立即填充\";\n      function finish(ok){\n        s.textContent=\"规则镜像已填充完成（\"+ok+\" 个文件），可以正常生成了。\";\n        b.textContent=\"完成\";setTimeout(hide,2500);\n      }\n      function poll(n){\n        fetch(\"/api/rules-status\").then(function(r){return r.json()}).then(function(d){\n          if(d&&d.filled&&!d.refreshing){finish(d.status?d.status.ok:0);return}\n          if(n>0){s.textContent=\"正在填充规则镜像，请稍候…\";setTimeout(function(){poll(n-1)},3000)}\n          else check();\n        }).catch(function(){if(n>0)setTimeout(function(){poll(n-1)},3000);else check()});\n      }\n      b.onclick=function(){\n        b.disabled=true;b.textContent=\"填充中…\";\n        fetch(\"/admin/refresh\",{method:\"POST\"}).then(function(r){return r.ok?r.json():null}).then(function(st){\n          if(st&&!st.partial&&typeof st.ok===\"number\")finish(st.ok);\n          else if(st&&st.partial)poll(40);\n          else check();\n        }).catch(function(){b.disabled=false;b.textContent=\"重试填充\"});\n      };\n      bar.appendChild(b);bar.className=\"updatenote\";\n    }).catch(function(){});\n  }\n  check();\n})();\n</script>\n</body>\n</html>\n";
+const PAGE = "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>订阅转换</title>\n<link rel=\"icon\" type=\"image/svg+xml\" href=\"/logo.svg\">\n<style>\n:root{color-scheme:dark}\n*{box-sizing:border-box}\nbody{font-family:Inter,system-ui,-apple-system,\"Segoe UI\",Roboto,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;background:#060809;color:#eef6f5;margin:0;padding:24px 16px 40px}\n.wrap{max-width:600px;margin:0 auto}\nh1{font-size:31px;font-weight:800;letter-spacing:.05em;text-align:center;margin:0 0 8px;background:linear-gradient(90deg,#2dd4bf,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}\n.sub{color:#a3bab5;font-size:14px;margin:0;text-align:center}\n.hero{text-align:center;margin:10px 0 22px}\n.hero .logo{width:64px;height:64px}\n.hero-badge{display:inline-block;font-size:11px;letter-spacing:.28em;color:#5eead4;border:1px solid rgba(45,212,191,.45);background:rgba(20,184,166,.10);padding:5px 12px 5px 15px;border-radius:999px;margin-bottom:14px}\n.hero::after{content:\"\";display:block;width:64px;height:3px;border-radius:2px;margin:16px auto 0;background:linear-gradient(90deg,#2dd4bf,#3b82f6)}\n.card{background:#0c1113;border:1px solid #1f2a2f;border-radius:12px;padding:16px;margin-bottom:16px}\n.card h2{font-size:15px;margin:0 0 10px;color:#eef6f5}\n.restore{display:flex;gap:8px}\n.restore input{flex:1}\n.tabs{display:flex;gap:8px;margin-bottom:16px}\n.tabs button{flex:1;padding:11px;border:1px solid #31424a;border-radius:10px;background:#11181b;color:#c3d2d0;font-size:15px;cursor:pointer}\n.tabs button.on{background:linear-gradient(135deg,#14b8a6,#2563eb);color:#fff;border-color:#14b8a6}\nlabel{display:block;margin:16px 0 6px;color:#c3d2d0;font-size:14px}\nlabel:first-of-type{margin-top:4px}\nselect,textarea,input{width:100%;padding:10px;border-radius:8px;border:1px solid #31424a;background:#11181b;color:#eef6f5;font-size:15px}\nselect,textarea,input{transition:box-shadow .3s ease,border-color .3s ease}\nselect:focus,textarea:focus,input:focus{outline:none;border-color:#14b8a6;box-shadow:0 0 0 1.5px #14b8a6,0 0 0 6px rgba(20,184,166,.15)}\ntextarea{resize:vertical;font-family:inherit;line-height:1.5}\n.ta-wrap{position:relative}\n.clear{position:absolute;top:6px;right:6px;padding:3px 10px;border:1px solid #31424a;border-radius:6px;background:#162024;color:#a3bab5;font-size:12px;cursor:pointer}\n.go{margin-top:18px;width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(135deg,#14b8a6,#2563eb);color:#fff;font-size:16px;cursor:pointer}\n.go:disabled{opacity:.55;cursor:wait}\n.err{display:none;color:#ef4444;font-size:14px;margin-top:10px}\n.ok{display:none;color:#22c55e;font-size:14px;margin-top:10px}\n.out{margin-top:18px;display:none}\n.link-row{background:#11181b;border:1px solid #1f2a2f;border-radius:10px;padding:12px;margin-top:10px}\n.link-row .tag{font-size:12px;color:#2dd4bf;margin-bottom:6px}\n.link-row .u{word-break:break-all;font-size:13px;color:#eef6f5;font-family:\"JetBrains Mono\",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}\n.link-row .ops{display:flex;gap:8px;margin-top:10px}\n.link-row .ops button,.link-row .ops a{flex:1;padding:9px;border:0;border-radius:8px;background:#1b272c;color:#eef6f5;font-size:14px;text-align:center;text-decoration:none;cursor:pointer}\n.link-row .ops a.imp{background:linear-gradient(135deg,#14b8a6,#2563eb);color:#fff}\n.note{color:#a3bab5;font-size:13px;margin-top:10px;line-height:1.6}\n/* Lucian UX/UI Prompt #008, #244, #434, #438 · MIT License */\n@keyframes ux-shake{15%,85%{transform:translateX(-2px)}30%,70%{transform:translateX(5px)}45%,55%{transform:translateX(-7px)}}\n.is-bad{box-shadow:0 0 0 1.5px #ef4444,0 0 0 6px rgba(239,68,68,.14)!important;border-color:#ef4444!important;animation:ux-shake .45s cubic-bezier(.36,.07,.19,.97)}\n#secN.is-busy textarea,#secN.is-busy select,#secN.is-busy input,#secC.is-busy textarea,#secC.is-busy select,#secC.is-busy input{opacity:.55;pointer-events:none}\n.go{position:relative}\n.go .go-l{display:block;transition:opacity .22s ease,filter .22s ease,transform .3s ease}\n.go[data-s=\"busy\"] .go-l,.go[data-s=\"ok\"] .go-l{opacity:0;filter:blur(4px);transform:scale(.92)}\n.go-sp{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2.5px solid rgba(255,255,255,.28);border-top-color:#fff;opacity:0;pointer-events:none;animation:ux-spin .75s linear infinite;transition:opacity .2s ease}\n@keyframes ux-spin{to{transform:rotate(360deg)}}\n.go[data-s=\"busy\"] .go-sp{opacity:1;transition-delay:.15s}\n.go-ck{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .2s ease,transform .4s cubic-bezier(.34,1.6,.5,1)}\n.go-ck path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .38s ease .12s}\n.go[data-s=\"ok\"]{background:#10b981;animation:ux-pop .5s cubic-bezier(.34,1.7,.5,1)}\n@keyframes ux-pop{40%{transform:scale(1.03)}}\n.go[data-s=\"ok\"] .go-ck{opacity:1;transform:none}\n.go[data-s=\"ok\"] .go-ck path{stroke-dashoffset:0}\n.go-ring{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px #10b981;opacity:0;pointer-events:none}\n.go[data-s=\"ok\"] .go-ring{animation:ux-ring .7s ease .1s}\n@keyframes ux-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}\n.link-row .ops button.cp{display:flex;align-items:center;justify-content:center;gap:6px}\n.cp-ic{position:relative;width:16px;height:16px;flex:none}\n.cp-ic svg{position:absolute;inset:0;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s ease,transform .5s cubic-bezier(.34,1.45,.64,1)}\n.cp-ic .cp-ok{opacity:0;transform:scale(.4) rotate(-30deg)}\n.cp-ic .cp-ok path{stroke-width:2.6;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .4s ease .1s}\nbutton.cp.is-copied{background:rgba(16,185,129,.22)!important;color:#4ade80!important}\nbutton.cp.is-copied .cp-i{opacity:0;transform:scale(.4) rotate(30deg)}\nbutton.cp.is-copied .cp-ok{opacity:1;transform:none}\nbutton.cp.is-copied .cp-ok path{stroke-dashoffset:0}\n@media (prefers-reduced-motion: reduce){.is-bad,.go[data-s=\"ok\"],.go[data-s=\"ok\"] .go-ring{animation:none}.go-sp{animation-duration:1.4s}}\n.hide{display:none}\nfooter{color:#5d726d;font-size:13px;margin-top:24px;line-height:1.6}\nfooter a{color:#5eead4}\n.updatenote{display:flex;gap:10px;align-items:center;background:rgba(20,184,166,.12);border:1px solid rgba(45,212,191,.45);color:#eef6f5;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px}\n.updatenote a{color:#5eead4}\n.updatenote button{margin-left:auto;background:#1b272c;color:#eef6f5;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}\n/* 结构层 (2.2): 双列 — 主表单左, 恢复卡右轨 */\n.wrap{max-width:860px}\n.wrap>.card{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 16px;margin-bottom:16px}\n.wrap>.card h2{margin:0;font-size:14px;white-space:nowrap}\n.wrap>.card .restore{flex:1;min-width:220px}\n.wrap>.card .err,.wrap>.card .ok{flex-basis:100%;margin-top:2px}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<div id=\"updatenote\" class=\"hide\"></div>\n<div id=\"fillnote\" class=\"hide\"></div>\n<header class=\"hero\">\n<img class=\"logo\" src=\"/logo.svg\" alt=\"Subscription Converter\">\n<div class=\"hero-badge\">SUBSCRIPTION CONVERTER</div>\n<h1>订阅转换</h1>\n<p class=\"sub\">把节点、订阅转成客户端能直接用的订阅链接，支持普通转换与链式代理。</p>\n<p class=\"note\" style=\"text-align:center\">支持输入：Shadowsocks、VMess、VLESS、Trojan、Hysteria2、TUIC、AnyTLS、Snell、GOST Relay、HTTP(S) 端点、WireGuard / WARP（.conf 或 wireguard:// 链接）、MASQUE（Mihomo YAML 节点，仅输出 Mihomo）；也可整块粘贴 Clash YAML、sing-box JSON、base64 订阅。Quantumult X 不支持 WireGuard / MASQUE。</p>\n</header>\n\n<div class=\"card\">\n<h2>已有短链？恢复上次的填写</h2>\n<div class=\"restore\">\n<input id=\"rcode\" placeholder=\"粘贴短码或完整链接\">\n<button class=\"go\" style=\"margin-top:0;width:auto;padding:10px 18px\" onclick=\"restore()\">恢复</button>\n</div>\n<div class=\"err\" id=\"rerr\">没找到这个短码</div>\n<div class=\"ok\" id=\"rok\">已恢复到下方表单，可修改后重新生成</div>\n</div>\n\n<div class=\"tabs\">\n<button id=\"tabN\" class=\"on\" onclick=\"mode('n')\">普通转换</button>\n<button id=\"tabC\" onclick=\"mode('c')\">链式代理</button>\n</div>\n\n<div id=\"secN\">\n<label>节点 / 订阅（每行一个，可任意混填）</label>\n<div class=\"ta-wrap\"><textarea id=\"u\" rows=\"6\" placeholder=\"ss://...&#10;trojan://...&#10;wireguard://... 或整块粘贴 WireGuard .conf&#10;https://订阅地址\"></textarea><button class=\"clear\" onclick=\"clr('u')\">清空</button></div>\n<label>目标格式</label>\n<select id=\"t\">\n<option value=\"clash\">Clash / Mihomo</option>\n<option value=\"singbox\">sing-box</option>\n<option value=\"v2ray\">V2Ray</option>\n<option value=\"surge\">Surge</option>\n<option value=\"loon\">Loon</option>\n<option value=\"quanx\">Quantumult X</option>\n</select>\n<label>自定义后缀（可选，不填则随机）</label>\n<input id=\"codeN\" placeholder=\"如 home，只用字母、数字、-、_\">\n<label>订阅名（可选，导入客户端时显示的名字）</label>\n<input id=\"nameN\" placeholder=\"如 UR丹佛\">\n<label>流量（可选，填总量，客户端里会显示额度）</label>\n<input id=\"trafficN\" placeholder=\"如 100G、1TB、500M，不填单位按 GB\">\n<label>已用（可选，源订阅报不出用量时手填，客户端里显示已用多少）</label>\n<input id=\"usedN\" placeholder=\"如 20G，不填单位按 GB\">\n<label>到期（可选，自建订阅自己填，客户端里显示到期日）</label>\n<input type=\"date\" id=\"expireN\">\n<label><input type=\"checkbox\" id=\"xpacketN\" style=\"width:auto\"> xhttp stream 模式自动改 packet-up（服务端在 Cloudflare 边缘之后时 stream 模式会卡死，勾选即同意自动改）</label>\n<button class=\"go\" id=\"goN\" data-s=\"idle\" onclick=\"genN()\"><span class=\"go-l\">生成转换链接</span><i class=\"go-sp\" aria-hidden=\"true\"></i><svg class=\"go-ck\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m5.5 12.5 4.5 4.5 8.5-9.5\"/></svg><i class=\"go-ring\" aria-hidden=\"true\"></i></button>\n<div class=\"err\" id=\"errN\"></div>\n<div class=\"out\" id=\"outN\"></div>\n</div>\n\n<div id=\"secC\" class=\"hide\">\n<label>入口（每行一个，可混填节点与订阅）</label>\n<div class=\"ta-wrap\"><textarea id=\"ein\" rows=\"4\" placeholder=\"链的第一站，如日本入口节点或入口订阅\"></textarea><button class=\"clear\" onclick=\"clr('ein')\">清空</button></div>\n<label>出口（每行一个，可混填节点与订阅）</label>\n<div class=\"ta-wrap\"><textarea id=\"eout\" rows=\"4\" placeholder=\"链的第二站，如美国出口节点或出口订阅\"></textarea><button class=\"clear\" onclick=\"clr('eout')\">清空</button></div>\n<label>目标格式</label>\n<select id=\"tc\">\n<option value=\"singbox\">sing-box</option>\n<option value=\"clash\">Mihomo / Clash</option>\n<option value=\"surge\">Surge</option>\n<option value=\"loon\">Loon</option>\n<option value=\"quanx\">Quantumult X</option>\n</select>\n<label>自定义后缀（可选，不填则随机）</label>\n<input id=\"codeC\" placeholder=\"如 chain，只用字母、数字、-、_\">\n<label>订阅名（可选，导入客户端时显示的名字）</label>\n<input id=\"nameC\" placeholder=\"如 UR丹佛\">\n<label>流量（可选，填总量，客户端里会显示额度）</label>\n<input id=\"trafficC\" placeholder=\"如 100G、1TB、500M，不填单位按 GB\">\n<label>已用（可选，源订阅报不出用量时手填，客户端里显示已用多少）</label>\n<input id=\"usedC\" placeholder=\"如 20G，不填单位按 GB\">\n<label>到期（可选，自建订阅自己填，客户端里显示到期日）</label>\n<input type=\"date\" id=\"expireC\">\n<label><input type=\"checkbox\" id=\"xpacketC\" style=\"width:auto\"> xhttp stream 模式自动改 packet-up（服务端在 Cloudflare 边缘之后时 stream 模式会卡死，勾选即同意自动改）</label>\n<button class=\"go\" id=\"goC\" data-s=\"idle\" onclick=\"genC()\"><span class=\"go-l\">生成链式订阅链接</span><i class=\"go-sp\" aria-hidden=\"true\"></i><svg class=\"go-ck\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m5.5 12.5 4.5 4.5 8.5-9.5\"/></svg><i class=\"go-ring\" aria-hidden=\"true\"></i></button>\n<div class=\"err\" id=\"errC\"></div>\n<div class=\"out\" id=\"outC\"></div>\n<p class=\"note\">生成的链接可直接当订阅地址填进客户端，每次更新都会重新按入口到出口串好。短链里的字母代表格式：/m/ Mihomo、/s/ sing-box、/v/ V2Ray、/g/ Surge、/l/ Loon、/q/ Quantumult X，同一个码改字母就能切换格式，不用重新生成；/c/ 是自适应链接：按来取订阅的客户端自动出对应格式，认不出时按生成时选的格式出。</p>\n</div>\n\n<footer>运行在你自己的 Cloudflare 账号上（Workers + KV），订阅内容只保存在你的 KV 中，不经过任何第三方。<br>v1.1.32 · 仓库 <a href=\"https://github.com/dukangalex/subscription-chain-converter-cf\" target=\"_blank\" rel=\"noopener\">GitHub</a> · 频道 <a href=\"https://t.me/AngelaNexus\" target=\"_blank\" rel=\"noopener\">Telegram @AngelaNexus</a></footer>\n</div>\n<script>\nfunction $(id){return document.getElementById(id)}\nfunction mode(m){\n  $(\"secN\").className = m===\"n\" ? \"\" : \"hide\";\n  $(\"secC\").className = m===\"c\" ? \"\" : \"hide\";\n  $(\"tabN\").className = m===\"n\" ? \"on\" : \"\";\n  $(\"tabC\").className = m===\"c\" ? \"on\" : \"\";\n}\nfunction clr(id){$(id).value=\"\";$(id).focus()}\nfunction lines(id){\n  return $(id).value.split(/\\n+/).map(function(s){return s.trim()}).filter(function(s){return s.length>0});\n}\nfunction itemsOf(id){\n  var t=$(id).value.trim();\n  if(t && (t.charAt(0)===\"{\" || /(^|\\n)\\s*proxies\\s*:/.test(t) || /\[interface\]/i.test(t))) return [t];\n  return lines(id);\n}\nfunction showErr(id,msg){var e=$(id);e.textContent=msg;e.style.display=\"block\"}\nfunction hideErr(id){$(id).style.display=\"none\"}\nfunction extractCode(s){\n  s=(s||\"\").trim();\n  if(!s) return \"\";\n  s=s.split(/[?#]/)[0];\n  var parts=s.split(\"/\").filter(function(p){return p.length>0});\n  return parts.length?parts[parts.length-1]:\"\";\n}\nfunction fmtExpire(ts){var d=new Date((+ts+8*3600)*1000);function p(n){return (n<10?\"0\":\"\")+n}return d.getUTCFullYear()+\"-\"+p(d.getUTCMonth()+1)+\"-\"+p(d.getUTCDate())}\nfunction fmtTraffic(b){var u=[\"B\",\"KB\",\"MB\",\"GB\",\"TB\"],i=0;b=+b||0;while(b>=1000&&i<4){b/=1000;i++}return (Math.round(b*10)/10)+u[i]}\nfunction restore(){\n  var code=extractCode($(\"rcode\").value);\n  $(\"rerr\").style.display=\"none\";$(\"rok\").style.display=\"none\";\n  if(!code){$(\"rerr\").style.display=\"block\";flagField($(\"rcode\"),true);return}\n  fetch(\"/api/link/\"+encodeURIComponent(code)).then(function(r){\n    if(!r.ok) throw new Error(\"nf\");\n    return r.json();\n  }).then(function(rec){\n    if(rec.kind===\"chain\"){\n      mode(\"c\");\n      $(\"ein\").value=(rec.entry||\"\").split(\"|\").join(\"\\n\");\n      $(\"eout\").value=(rec.exit||\"\").split(\"|\").join(\"\\n\");\n      if(rec.target) $(\"tc\").value=rec.target;\n      $(\"codeC\").value=code;\n      if(rec.name) $(\"nameC\").value=rec.name;\n      if(rec.traffic) $(\"trafficC\").value=fmtTraffic(rec.traffic);\n      if(rec.used) $(\"usedC\").value=fmtTraffic(rec.used);\n      if(rec.expire) $(\"expireC\").value=fmtExpire(rec.expire);\n      if(rec.xpacket) $(\"xpacketC\").checked=true;\n    }else{\n      mode(\"n\");\n      $(\"u\").value=(rec.url||\"\").split(\"|\").join(\"\\n\");\n      if(rec.target) $(\"t\").value=rec.target;\n      $(\"codeN\").value=code;\n      if(rec.name) $(\"nameN\").value=rec.name;\n      if(rec.traffic) $(\"trafficN\").value=fmtTraffic(rec.traffic);\n      if(rec.used) $(\"usedN\").value=fmtTraffic(rec.used);\n      if(rec.expire) $(\"expireN\").value=fmtExpire(rec.expire);\n      if(rec.xpacket) $(\"xpacketN\").checked=true;\n    }\n    $(\"rok\").style.display=\"block\";\n  }).catch(function(){\n    $(\"rerr\").style.display=\"block\";flagField($(\"rcode\"),true);\n  });\n}\nfunction copyText(btn,txt){\n  function done(){btn.classList.add(\"is-copied\");var tx=btn.querySelector(\".cp-tx\");if(tx)tx.textContent=\"已复制\";setTimeout(function(){btn.classList.remove(\"is-copied\");if(tx)tx.textContent=\"复制链接\"},1800)}\n  if(navigator.clipboard&&navigator.clipboard.writeText){\n    navigator.clipboard.writeText(txt).then(done).catch(function(){fallback()});\n  }else{fallback()}\n  function fallback(){\n    var ta=document.createElement(\"textarea\");\n    ta.value=txt;document.body.appendChild(ta);ta.select();\n    try{document.execCommand(\"copy\");done()}catch(e){}\n    document.body.removeChild(ta);\n  }\n}\nfunction linkRow(tag,url,imp){\n  var row=document.createElement(\"div\");row.className=\"link-row\";\n  var t=document.createElement(\"div\");t.className=\"tag\";t.textContent=tag;row.appendChild(t);\n  var u=document.createElement(\"div\");u.className=\"u\";u.textContent=url;row.appendChild(u);\n  var ops=document.createElement(\"div\");ops.className=\"ops\";\n  var cp=document.createElement(\"button\");cp.className=\"cp\";cp.innerHTML=\"<span class=\\\"cp-ic\\\"><svg class=\\\"cp-i\\\" viewBox=\\\"0 0 24 24\\\" aria-hidden=\\\"true\\\"><rect x=\\\"8.5\\\" y=\\\"8.5\\\" width=\\\"11\\\" height=\\\"11\\\" rx=\\\"2.5\\\"/><path d=\\\"M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2\\\"/></svg><svg class=\\\"cp-ok\\\" viewBox=\\\"0 0 24 24\\\" aria-hidden=\\\"true\\\"><path d=\\\"M5.5 12.5l4.2 4.2L18.5 8\\\"/></svg></span><span class=\\\"cp-tx\\\">复制链接</span>\";\n  cp.onclick=function(){copyText(cp,url)};\n  ops.appendChild(cp);\n  var op=document.createElement(\"button\");op.textContent=\"打开链接\";\n  op.onclick=function(){location.href=url};\n  ops.appendChild(op);\n  if(imp){\n    var a=document.createElement(\"a\");a.className=\"imp\";a.textContent=imp.label;a.href=imp.href;\n    ops.appendChild(a);\n  }\n  row.appendChild(ops);\n  return row;\n}\nfunction render(outId,rows,note){\n  var out=$(outId);out.innerHTML=\"\";\n  rows.forEach(function(r){out.appendChild(linkRow(r.tag,r.url,r.imp))});\n  if(note){\n    var n=document.createElement(\"div\");n.className=\"note\";n.textContent=note;out.appendChild(n);\n  }\n  out.style.display=\"block\";\n}\nfunction shorten(body){\n  return fetch(\"/shorten\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},body:JSON.stringify(body)})\n    .then(function(r){return r.text().then(function(t){return {ok:r.ok,status:r.status,text:t}})});\n}\nfunction countItems(s){return (s||\"\").split(\"|\").filter(function(x){return x.trim().length>0}).length}\nfunction firstHostOf(s){\n  var f=((s||\"\").split(\"|\")[0]||\"\").split(\"#\")[0];\n  var m=f.match(/^[a-zA-Z][a-zA-Z0-9+.-]*:\\/\\/(?:[^@/?#]*@)?([^/:?#]+)/);\n  return m?m[1]:f.slice(0,40);\n}\nfunction describeOld(code,rec){\n  var head=\"后缀「\"+code+\"」是你之前生成过的一条\";\n  var tail=\"要继续用这个后缀，就点「继续用这个后缀」：会用这次填写的内容更新它，订阅地址保持不变，已经导入的客户端不用改，下次更新就会拿到新内容。不想用就换个后缀，你之前的链接不受影响。\";\n  if(!rec) return head+\"链接。\"+tail;\n  var kind=rec.kind===\"chain\"?\"链式代理\":\"普通转换\";\n  var bits=[];\n  if(rec.kind===\"chain\"){\n    bits.push(\"入口 \"+countItems(rec.entry)+\" 条、出口 \"+countItems(rec.exit)+\" 条\");\n  }else{\n    bits.push(\"共 \"+countItems(rec.url)+\" 条输入\");\n    var h=firstHostOf(rec.url); if(h) bits.push(\"第一条来自 \"+h);\n  }\n  if(rec.created) bits.push(\"生成于 \"+String(rec.created).slice(0,10));\n  return head+kind+\"链接（\"+bits.join(\"，\")+\"）。\"+tail;\n}\nfunction askOverwrite(sec,code,retry,codeInputId){\n  var out=$(sec===\"N\"?\"outN\":\"outC\");out.innerHTML=\"\";\n  var box=document.createElement(\"div\");box.className=\"link-row\";\n  var t=document.createElement(\"div\");t.className=\"tag\";t.textContent=\"这个后缀已经有你的一条链接了\";box.appendChild(t);\n  var u=document.createElement(\"div\");u.className=\"u\";u.style.fontFamily=\"inherit\";u.textContent=\"正在读取这条旧链接的内容…\";box.appendChild(u);\n  var ops=document.createElement(\"div\");ops.className=\"ops\";\n  var b1=document.createElement(\"button\");b1.textContent=\"继续用这个后缀\";b1.onclick=function(){retry()};\n  var b2=document.createElement(\"button\");b2.textContent=\"换个后缀\";b2.onclick=function(){out.style.display=\"none\";var i=$(codeInputId);i.focus();i.select();showErr(sec===\"N\"?\"errN\":\"errC\",\"已取消。换个后缀会生成新地址，你之前的链接不受影响\")};\n  ops.appendChild(b1);ops.appendChild(b2);box.appendChild(ops);out.appendChild(box);out.style.display=\"block\";\n  fetch(\"/api/link/\"+encodeURIComponent(code)).then(function(r){return r.ok?r.json():null}).then(function(rec){u.textContent=describeOld(code,rec)}).catch(function(){u.textContent=describeOld(code,null)});\n}\nvar RM=window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\nfunction goState(btn,s){btn.dataset.s=s;if(s===\"busy\"){btn.setAttribute(\"aria-busy\",\"true\")}else{btn.removeAttribute(\"aria-busy\")}}\nfunction flagField(el,jump){\n  if(!el)return;\n  el.classList.remove(\"is-bad\");void el.offsetWidth;el.classList.add(\"is-bad\");\n  if(jump){el.scrollIntoView({behavior:RM?\"auto\":\"smooth\",block:\"center\"});\n  setTimeout(function(){try{el.focus({preventScroll:true})}catch(e){el.focus()}},RM?0:280)}\n  el.addEventListener(\"input\",function h(){el.classList.remove(\"is-bad\");el.removeEventListener(\"input\",h)});\n}\nfunction clearFlags(sec){Array.prototype.forEach.call(sec.querySelectorAll(\".is-bad\"),function(x){x.classList.remove(\"is-bad\")})}\nfunction genN(){attemptN(false)}\nfunction attemptN(force){\n  var it=itemsOf(\"u\");hideErr(\"errN\");clearFlags($(\"secN\"));\n  if(!it.length){showErr(\"errN\",\"先粘贴节点或订阅链接\");flagField($(\"u\"),true);return}\n  var tg=$(\"t\").value, cd=$(\"codeN\").value.trim(), nm=$(\"nameN\").value.trim(), tf=$(\"trafficN\").value.trim(), ud=$(\"usedN\").value.trim(), ex=$(\"expireN\").value, xp=$(\"xpacketN\").checked;\n  var body={target:tg,url:it.join(\"|\")}; if(cd)body.code=cd; if(force)body.force=true; if(nm)body.name=nm; if(tf)body.traffic=tf; if(ud)body.used=ud; if(ex)body.expire=ex; if(xp)body.xhttp_packet=1;\n  var btn=$(\"goN\");btn.disabled=true;goState(btn,\"busy\");$(\"secN\").classList.add(\"is-busy\");\n  shorten(body).then(function(res){\n    if(res.ok){goState(btn,\"ok\");\n      var url=res.text.trim(), code=extractCode(url);\n      if(code){\n        var rows=[\n          {tag:\"自适应（推荐）\",url:location.origin+\"/c/\"+code},\n          {tag:\"Mihomo\",url:location.origin+\"/m/\"+code,imp:{label:\"一键导入 Clash\",href:\"clash://install-config?url=\"+encodeURIComponent(location.origin+\"/m/\"+code)}},\n          {tag:\"sing-box\",url:location.origin+\"/s/\"+code,imp:{label:\"一键导入 sing-box\",href:\"sing-box://import-remote-profile?url=\"+encodeURIComponent(location.origin+\"/s/\"+code)}},\n          {tag:\"V2Ray\",url:location.origin+\"/v/\"+code},\n          {tag:\"Surge\",url:location.origin+\"/g/\"+code},\n          {tag:\"Loon\",url:location.origin+\"/l/\"+code},\n          {tag:\"Quantumult X\",url:location.origin+\"/q/\"+code}\n        ];\n        render(\"outN\",rows,force?\"已用原后缀更新：订阅地址没有变，客户端下次更新就会拿到新内容\":\"短链里的字母代表格式：/m/ Mihomo、/s/ sing-box、/v/ V2Ray、/g/ Surge、/l/ Loon、/q/ Quantumult X，同一个码改字母就能切换格式，不用重新生成；/c/ 是自适应链接：按来取订阅的客户端自动出对应格式，认不出时按生成时选的格式出。\");\n      }else{\n        render(\"outN\",[{tag:\"订阅链接\",url:url}],force?\"已用原后缀更新：订阅地址没有变，客户端下次更新就会拿到新内容\":\"\");\n      }\n    }else if(cd){\n      if(res.status===409&&!force){askOverwrite(\"N\",cd,function(){attemptN(true)},\"codeN\")}else{showErr(\"errN\",res.text||\"生成失败\");if(cd&&res.status===400)flagField($(\"codeN\"),true)}\n    }else{\n      var base=(tg===\"clash\"||tg===\"singbox\")?\"/conv\":\"/sub\";\n      var u2=location.origin+base+\"?target=\"+tg+\"&url=\"+encodeURIComponent(it.join(\"|\"))+(nm?\"&name=\"+encodeURIComponent(nm):\"\")+(tf?\"&traffic=\"+encodeURIComponent(tf):\"\")+(ud?\"&used=\"+encodeURIComponent(ud):\"\")+(ex?\"&expire=\"+encodeURIComponent(ex):\"\")+(xp?\"&xhttp_packet=1\":\"\");\n      render(\"outN\",[{tag:\"订阅链接（长链接）\",url:u2}],\"短链服务暂不可用，已生成长链接\");\n    }\n  }).catch(function(){\n    if(cd){showErr(\"errN\",\"生成失败，请稍后再试\")}\n    else{\n      var base=(tg===\"clash\"||tg===\"singbox\")?\"/conv\":\"/sub\";\n      var u2=location.origin+base+\"?target=\"+tg+\"&url=\"+encodeURIComponent(it.join(\"|\"))+(nm?\"&name=\"+encodeURIComponent(nm):\"\")+(tf?\"&traffic=\"+encodeURIComponent(tf):\"\")+(ud?\"&used=\"+encodeURIComponent(ud):\"\")+(ex?\"&expire=\"+encodeURIComponent(ex):\"\")+(xp?\"&xhttp_packet=1\":\"\");\n      render(\"outN\",[{tag:\"订阅链接（长链接）\",url:u2}],\"短链服务暂不可用，已生成长链接\");\n    }\n  }).finally(function(){\n    if(btn.dataset.s===\"ok\"){setTimeout(function(){goState(btn,\"idle\");btn.disabled=false;$(\"secN\").classList.remove(\"is-busy\")},RM?350:1000)}\n    else{goState(btn,\"idle\");btn.disabled=false;$(\"secN\").classList.remove(\"is-busy\")}\n  });\n}\nfunction genC(){attemptC(false)}\nfunction attemptC(force){\n  var a=itemsOf(\"ein\"), b=itemsOf(\"eout\");hideErr(\"errC\");clearFlags($(\"secC\"));\n  if(!a.length||!b.length){showErr(\"errC\",\"入口和出口都要填\");if(!a.length)flagField($(\"ein\"),true);else if(!b.length)flagField($(\"eout\"),true);if(!a.length&&!b.length)flagField($(\"eout\"),false);return}\n  var tg=$(\"tc\").value, cd=$(\"codeC\").value.trim(), nm=$(\"nameC\").value.trim(), tf=$(\"trafficC\").value.trim(), ud=$(\"usedC\").value.trim(), ex=$(\"expireC\").value, xp=$(\"xpacketC\").checked;\n  var body={target:tg,entry:a.join(\"|\"),exit:b.join(\"|\")}; if(cd)body.code=cd; if(force)body.force=true; if(nm)body.name=nm; if(tf)body.traffic=tf; if(ud)body.used=ud; if(ex)body.expire=ex; if(xp)body.xhttp_packet=1;\n  var btn=$(\"goC\");btn.disabled=true;goState(btn,\"busy\");$(\"secC\").classList.add(\"is-busy\");\n  shorten(body).then(function(res){\n    if(res.ok){goState(btn,\"ok\");\n      var url=res.text.trim(), code=extractCode(url);\n      if(code){\n        var rows=[\n          {tag:\"自适应（推荐）\",url:location.origin+\"/c/\"+code},\n          {tag:\"Mihomo\",url:location.origin+\"/m/\"+code,imp:{label:\"一键导入 Clash\",href:\"clash://install-config?url=\"+encodeURIComponent(location.origin+\"/m/\"+code)}},\n          {tag:\"sing-box\",url:location.origin+\"/s/\"+code,imp:{label:\"一键导入 sing-box\",href:\"sing-box://import-remote-profile?url=\"+encodeURIComponent(location.origin+\"/s/\"+code)}},\n          {tag:\"Surge\",url:location.origin+\"/g/\"+code},\n          {tag:\"Loon\",url:location.origin+\"/l/\"+code},\n          {tag:\"Quantumult X\",url:location.origin+\"/q/\"+code}\n        ];\n        render(\"outC\",rows,force?\"已用原后缀更新：订阅地址没有变，客户端下次更新就会拿到新内容\":\"\");\n      }else{\n        render(\"outC\",[{tag:\"订阅链接\",url:url}],force?\"已用原后缀更新：订阅地址没有变，客户端下次更新就会拿到新内容\":\"\");\n      }\n    }else if(cd){\n      if(res.status===409&&!force){askOverwrite(\"C\",cd,function(){attemptC(true)},\"codeC\")}else{showErr(\"errC\",res.text||\"生成失败\");if(cd&&res.status===400)flagField($(\"codeC\"),true)}\n    }else{\n      var u2=location.origin+\"/chain?target=\"+tg+\"&entry=\"+encodeURIComponent(a.join(\"|\"))+\"&exit=\"+encodeURIComponent(b.join(\"|\"))+(nm?\"&name=\"+encodeURIComponent(nm):\"\")+(tf?\"&traffic=\"+encodeURIComponent(tf):\"\")+(ud?\"&used=\"+encodeURIComponent(ud):\"\")+(ex?\"&expire=\"+encodeURIComponent(ex):\"\")+(xp?\"&xhttp_packet=1\":\"\");\n      render(\"outC\",[{tag:\"订阅链接（长链接）\",url:u2}],\"短链服务暂不可用，已生成长链接\");\n    }\n  }).catch(function(){\n    if(cd){showErr(\"errC\",\"生成失败，请稍后再试\")}\n    else{\n      var u2=location.origin+\"/chain?target=\"+tg+\"&entry=\"+encodeURIComponent(a.join(\"|\"))+\"&exit=\"+encodeURIComponent(b.join(\"|\"))+(nm?\"&name=\"+encodeURIComponent(nm):\"\")+(tf?\"&traffic=\"+encodeURIComponent(tf):\"\")+(ud?\"&used=\"+encodeURIComponent(ud):\"\")+(ex?\"&expire=\"+encodeURIComponent(ex):\"\")+(xp?\"&xhttp_packet=1\":\"\");\n      render(\"outC\",[{tag:\"订阅链接（长链接）\",url:u2}],\"短链服务暂不可用，已生成长链接\");\n    }\n  }).finally(function(){\n    if(btn.dataset.s===\"ok\"){setTimeout(function(){goState(btn,\"idle\");btn.disabled=false;$(\"secC\").classList.remove(\"is-busy\")},RM?350:1000)}\n    else{goState(btn,\"idle\");btn.disabled=false;$(\"secC\").classList.remove(\"is-busy\")}\n  });\n}\n\n// Update check: compare the version published in the repo's VERSION\n// file with the one built into this page; prompt only when newer.\n// The result is cached for a day; dismissing hides that version.\n(function(){\n  var CURVER=\"1.1.32\";\n  var REPO=\"https://github.com/dukangalex/subscription-chain-converter-cf\";\n  var KEY=\"conv_update_check\";\n  function ver(s){return String(s||\"\").trim().replace(/^v/,\"\").split(\".\").map(function(x){return parseInt(x,10)||0})}\n  function newer(a,b){var x=ver(a),y=ver(b);for(var k=0;k<3;k++){if((x[k]||0)!==(y[k]||0))return (x[k]||0)>(y[k]||0)}return false}\n  var store=null; try{store=JSON.parse(localStorage.getItem(KEY)||\"null\")}catch(e){}\n  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}\n  function show(v){\n    if(store&&store.dismissed===v)return;\n    var bar=$(\"updatenote\"); if(!bar)return;\n    bar.innerHTML=\"\";\n    var s=document.createElement(\"span\");s.textContent=\"有新版本 v\"+v+\" 可用（当前 v\"+CURVER+\"）。\";bar.appendChild(s);\n    var a=document.createElement(\"a\");a.href=REPO;a.target=\"_blank\";a.rel=\"noopener\";a.textContent=\"去仓库查看更新\";bar.appendChild(a);\n    var x=document.createElement(\"button\");x.textContent=\"知道了\";\n    x.onclick=function(){bar.className=\"hide\";save({v:v,at:Date.now(),dismissed:v})};\n    bar.appendChild(x);bar.className=\"updatenote\";\n  }\n  if(store&&store.v&&newer(store.v,CURVER)&&(Date.now()-(store.at||0)<86400000))show(store.v);\n  fetch(\"https://raw.githubusercontent.com/dukangalex/subscription-chain-converter-cf/main/VERSION\")\n    .then(function(r){return r.ok?r.text():null})\n    .then(function(t){\n      if(!t)return;\n      var v=t.trim().split(/\\s+/)[0];\n      if(!/^v?\\d+\\.\\d+\\.\\d+$/.test(v))return;\n      save({v:v,at:Date.now(),dismissed:store?store.dismissed:null});\n      if(newer(v,CURVER))show(v);\n    }).catch(function(){});\n})();\n\n// First-run helper: while the rule mirror has never been filled,\n// show a one-tap fill bar. The endpoint is tokenless only in this\n// bootstrap state; the worker also auto-fills in the background.\n(function(){\n  var bar=$(\"fillnote\"); if(!bar)return;\n  function hide(){bar.className=\"hide\"}\n  function check(){\n    fetch(\"/api/rules-status\").then(function(r){return r.json()}).then(function(d){\n      if(!d||d.filled){hide();return}\n      bar.innerHTML=\"\";\n      var s=document.createElement(\"span\");\n      s.textContent=\"规则镜像还没有填充（首次使用需要），不填充生成的配置会缺规则。\";\n      bar.appendChild(s);\n      var b=document.createElement(\"button\");b.textContent=\"立即填充\";\n      function finish(ok){\n        s.textContent=\"规则镜像已填充完成（\"+ok+\" 个文件），可以正常生成了。\";\n        b.textContent=\"完成\";setTimeout(hide,2500);\n      }\n      function poll(n){\n        fetch(\"/api/rules-status\").then(function(r){return r.json()}).then(function(d){\n          if(d&&d.filled&&!d.refreshing){finish(d.status?d.status.ok:0);return}\n          if(n>0){s.textContent=\"正在填充规则镜像，请稍候…\";setTimeout(function(){poll(n-1)},3000)}\n          else check();\n        }).catch(function(){if(n>0)setTimeout(function(){poll(n-1)},3000);else check()});\n      }\n      b.onclick=function(){\n        b.disabled=true;b.textContent=\"填充中…\";\n        fetch(\"/admin/refresh\",{method:\"POST\"}).then(function(r){return r.ok?r.json():null}).then(function(st){\n          if(st&&!st.partial&&typeof st.ok===\"number\")finish(st.ok);\n          else if(st&&st.partial)poll(40);\n          else check();\n        }).catch(function(){b.disabled=false;b.textContent=\"重试填充\"});\n      };\n      bar.appendChild(b);bar.className=\"updatenote\";\n    }).catch(function(){});\n  }\n  check();\n})();\n</script>\n</body>\n</html>\n";
 
 // ------------------------------------------------------------ utilities
 // Product version; the page footer shows the same literal — keep the
 // two in step when bumping.
-const VERSION = "1.1.31";
+const VERSION = "1.1.32";
 // Throttle for the first-run rule-mirror auto-fill (per isolate).
 let lastAutoFill = 0;
 const _enc = new TextEncoder();
@@ -830,6 +830,195 @@ function applyTlsUri(node, q) {
   if (ai === "1" || ai === "true") node["skip-cert-verify"] = true;
 }
 
+
+// ------------------------------------------------- WireGuard / WARP / MASQUE
+// Internal node shape is the Mihomo form (type: wireguard with
+// private-key/public-key/ip/ipv6/allowed-ips/reserved/mtu), plus
+// two internal-only fields clashEmit strips: _addresses (CIDR
+// list, for sing-box endpoints) and _dns. MASQUE nodes keep the
+// Mihomo type: masque shape; sing-box has no MASQUE in a stable
+// release yet (1.15.0 alpha/beta), so they only emit to Mihomo.
+function wgReserved(v) {
+  if (Array.isArray(v)) {
+    const a = v.map((x) => intOr(x, -1));
+    return a.length === 3 && a.every((x) => x >= 0 && x <= 255)
+      ? a : undefined;
+  }
+  if (typeof v === "number") return undefined;
+  const t = String(v ?? "").trim();
+  if (!t) return undefined;
+  if (/^\d+\s*[,/]\s*\d+\s*[,/]\s*\d+$/.test(t)) {
+    return wgReserved(t.split(/[,/]/));
+  }
+  try {
+    const b = b64ToBytes(t);
+    if (b.length === 3) return [b[0], b[1], b[2]];
+  } catch { /* not base64 */ }
+  return undefined;
+}
+function wgPeersOf(node) {
+  const raw = Array.isArray(node.peers) && node.peers.length
+    ? node.peers : [node];
+  return raw.map((pr) => {
+    const peer = {
+      server: pr.server, port: toPort(pr.port, 51820),
+      "public-key": pr["public-key"] || "",
+    };
+    const psk = pr["pre-shared-key"] || pr.presharedkey;
+    if (psk) peer["pre-shared-key"] = psk;
+    const allowed = pr["allowed-ips"] || node["allowed-ips"];
+    peer["allowed-ips"] = Array.isArray(allowed) && allowed.length
+      ? allowed.map(String)
+      : ["0.0.0.0/0", ...(node.ipv6 ? ["::/0"] : [])];
+    const res = wgReserved(pr.reserved ?? node.reserved);
+    if (res) peer.reserved = res;
+    const ka = intOr(pr["persistent-keepalive"] ??
+      node["persistent-keepalive"], 0);
+    if (ka > 0) peer["persistent-keepalive"] = ka;
+    return peer;
+  });
+}
+function wgNormalize(node) {
+  const t = String(node.type || "").toLowerCase();
+  if (t === "masque") {
+    if (node.udp === undefined) node.udp = true;
+    if (node.mtu !== undefined) node.mtu = intOr(node.mtu, 1280);
+    return node;
+  }
+  if (t !== "wireguard") return node;
+  if (node.udp === undefined) node.udp = true;
+  const bare = (v) => String(v).split("/")[0];
+  if (!Array.isArray(node._addresses) || !node._addresses.length) {
+    const addrs = [];
+    if (node.ip) addrs.push(String(node.ip).includes("/")
+      ? String(node.ip) : `${node.ip}/32`);
+    if (node.ipv6) addrs.push(String(node.ipv6).includes("/")
+      ? String(node.ipv6) : `${node.ipv6}/128`);
+    if (addrs.length) node._addresses = addrs;
+  }
+  if (node.ip) node.ip = bare(node.ip);
+  if (node.ipv6) node.ipv6 = bare(node.ipv6);
+  for (const a of node._addresses || []) {
+    if (a.includes(":") && !node.ipv6) node.ipv6 = bare(a);
+    if (!a.includes(":") && !node.ip) node.ip = bare(a);
+  }
+  const dns = node._dns || node.dns;
+  if (Array.isArray(dns) && dns.length) {
+    node._dns = dns.map(String);
+    node.dns = node._dns;
+    if (node["remote-dns-resolve"] === undefined) {
+      node["remote-dns-resolve"] = true;
+    }
+  }
+  const peers = wgPeersOf(node);
+  node.peers = peers;
+  const first = peers[0];
+  node.server = first.server;
+  node.port = first.port;
+  node["public-key"] = first["public-key"];
+  if (first["pre-shared-key"]) {
+    node["pre-shared-key"] = first["pre-shared-key"];
+  }
+  node["allowed-ips"] = first["allowed-ips"];
+  if (first.reserved) node.reserved = first.reserved;
+  else delete node.reserved;
+  if (first["persistent-keepalive"]) {
+    node["persistent-keepalive"] = first["persistent-keepalive"];
+  }
+  if (node.mtu !== undefined) node.mtu = intOr(node.mtu, 1280);
+  return node;
+}
+// Whole wg-quick / wgcf .conf text -> one node per [Peer]. WARP
+// profiles from wgcf carry no Reserved (it lives in the register
+// API's client_id); a nonstandard Reserved line is honored when
+// present, absence stays absence (never invented as [0,0,0]).
+function parseWgConf(text, nameHint) {
+  const iface = { Address: [], DNS: [] };
+  const peers = [];
+  let cur = null;
+  for (const rawLine of String(text).split(/\r\n|\r|\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#") || line.startsWith(";")) continue;
+    const sec = line.match(/^\[([^\]]+)\]$/);
+    if (sec) {
+      const name = sec[1].trim().toLowerCase();
+      cur = name === "peer" ? {} : name === "interface" ? iface : null;
+      if (cur && cur !== iface) peers.push(cur);
+      continue;
+    }
+    const eq = line.indexOf("=");
+    if (!cur || eq < 0) continue;
+    const key = line.slice(0, eq).trim();
+    const val = line.slice(eq + 1).trim();
+    if (cur === iface && (key === "Address" || key === "DNS")) {
+      iface[key].push(...val.split(",").map((x) => x.trim())
+        .filter(Boolean));
+    } else if (cur === iface) {
+      iface[key] = val;
+    } else if (key === "AllowedIPs") {
+      cur.AllowedIPs = [...(cur.AllowedIPs || []),
+        ...val.split(",").map((x) => x.trim()).filter(Boolean)];
+    } else {
+      cur[key] = val;
+    }
+  }
+  if (!iface.PrivateKey || !peers.length) return [];
+  const out = [];
+  for (const pr of peers) {
+    if (!pr.PublicKey || !pr.Endpoint) continue;
+    let host = pr.Endpoint, port = 51820;
+    const m6 = pr.Endpoint.match(/^\[(.+)\]:(\d+)$/);
+    const m4 = pr.Endpoint.match(/^(.+):(\d+)$/);
+    if (m6) { host = m6[1]; port = Number(m6[2]); }
+    else if (m4) { host = m4[1]; port = Number(m4[2]); }
+    const warp = /cloudflareclient\.com$/i.test(host);
+    const node = {
+      name: nameHint || (warp ? "WARP" : "WireGuard"),
+      type: "wireguard", server: host, port,
+      "private-key": iface.PrivateKey,
+      "public-key": pr.PublicKey,
+      _addresses: iface.Address,
+    };
+    if (pr.PresharedKey) node["pre-shared-key"] = pr.PresharedKey;
+    if (pr.AllowedIPs && pr.AllowedIPs.length) {
+      node["allowed-ips"] = pr.AllowedIPs;
+    }
+    const res = wgReserved(pr.Reserved ?? iface.Reserved);
+    if (res) node.reserved = res;
+    if (iface.MTU) node.mtu = intOr(iface.MTU, 1280);
+    if (iface.DNS.length) node._dns = iface.DNS;
+    const ka = intOr(pr.PersistentKeepalive, 0);
+    if (ka > 0) node["persistent-keepalive"] = ka;
+    out.push(wgNormalize(node));
+  }
+  return out;
+}
+function surgeWgSection(node, secName) {
+  const lines = [`[WireGuard ${secName}]`,
+    `private-key = ${node["private-key"] || ""}`];
+  if (node.ip) lines.push(`self-ip = ${node.ip}`);
+  if (node.ipv6) lines.push(`self-ip-v6 = ${node.ipv6}`);
+  const dns = node._dns || node.dns;
+  if (Array.isArray(dns) && dns.length) {
+    lines.push(`dns-server = ${dns.join(", ")}`);
+  }
+  if (node.mtu) lines.push(`mtu = ${node.mtu}`);
+  for (const pr of wgPeersOf(node)) {
+    const bits = [`public-key = ${pr["public-key"]}`,
+      `allowed-ips = "${pr["allowed-ips"].join(", ")}"`,
+      `endpoint = ${urlHost(String(pr.server))}:${pr.port}`];
+    if (pr["pre-shared-key"]) {
+      bits.push(`preshared-key = ${pr["pre-shared-key"]}`);
+    }
+    if (pr.reserved) bits.push(`client-id = ${pr.reserved.join("/")}`);
+    if (pr["persistent-keepalive"]) {
+      bits.push(`keepalive = ${pr["persistent-keepalive"]}`);
+    }
+    lines.push(`peer = (${bits.join(", ")})`);
+  }
+  return lines.join("\n");
+}
+
 function parseUri(line) {
   line = String(line).trim();
   if (!line.includes("://")) return null;
@@ -1012,6 +1201,64 @@ function parseUri(line) {
       if (ins === "1" || ins === "true") node["skip-cert-verify"] = true;
       return node;
     }
+    if (scheme === "wireguard" || scheme === "wg") {
+      // Community share-link form (no formal spec): private key in
+      // userinfo, publickey/address/reserved/mtu/dns/presharedkey/
+      // keepalive in the query — the parameter set Surge, v2rayN
+      // and friends accept. A second form carries the whole .conf
+      // base64-encoded (Amnezia-style); tell them apart by the
+      // absence of "@" and "?".
+      const bareRest = rest.split("#")[0];
+      if (!bareRest.includes("@") && !bareRest.includes("?")) {
+        const confNodes = parseWgConf(b64ToText(bareRest),
+          name !== scheme ? name : null);
+        if (!confNodes.length) return null;
+        const node = confNodes[0];
+        if (confNodes.length > 1) {
+          node.peers = confNodes.flatMap((n) => wgPeersOf(n));
+          wgNormalize(node);
+        }
+        return node;
+      }
+      const qn = {};
+      for (const [k, v] of q.entries()) {
+        qn[k.toLowerCase().replace(/[-_]/g, "")] =
+          Array.isArray(v) ? v[0] : v;
+      }
+      const qv = (...keys) => {
+        for (const k of keys) if (qn[k]) return qn[k];
+        return "";
+      };
+      const priv = user || qv("privatekey", "secretkey");
+      const pub = qv("publickey", "peerpublickey");
+      if (!priv || !pub || !host) return null;
+      const addrs = qv("address", "addresses", "localaddress")
+        .split(",").map((x) => x.trim()).filter(Boolean);
+      const ipQ = qv("ip"), ip6Q = qv("ipv6");
+      if (ipQ) addrs.push(ipQ.includes("/") ? ipQ : `${ipQ}/32`);
+      if (ip6Q) addrs.push(ip6Q.includes("/") ? ip6Q : `${ip6Q}/128`);
+      const warp = /cloudflareclient\.com$/i.test(host);
+      const node = {
+        name: name !== scheme ? name : (warp ? "WARP" : "WireGuard"),
+        type: "wireguard", server: host, port: port || 51820,
+        "private-key": priv, "public-key": pub, _addresses: addrs,
+      };
+      const psk = qv("presharedkey");
+      if (psk) node["pre-shared-key"] = psk;
+      const allowed = qv("allowedips").split(",")
+        .map((x) => x.trim()).filter(Boolean);
+      if (allowed.length) node["allowed-ips"] = allowed;
+      const res = wgReserved(qv("reserved"));
+      if (res) node.reserved = res;
+      const mtu = intOr(qv("mtu"), 0);
+      if (mtu > 0) node.mtu = mtu;
+      const dns = qv("dns").split(",").map((x) => x.trim())
+        .filter(Boolean);
+      if (dns.length) node._dns = dns;
+      const ka = intOr(qv("keepalive", "persistentkeepalive"), 0);
+      if (ka > 0) node["persistent-keepalive"] = ka;
+      return wgNormalize(node);
+    }
     if (scheme === "http" || scheme === "https") {
       // HTTP(S) proxy endpoints are handed out as bare links
       // (https://host:port, optional userinfo and #name). Only the
@@ -1039,6 +1286,39 @@ function parseUri(line) {
 // ------------------------------------------------- sing-box outbound -> node
 function sbToNode(o) {
   const t = o.type;
+  if (t === "wireguard") {
+    // sing-box endpoint form (peers[]) and the legacy outbound
+    // form (peer_public_key) both land on the Mihomo node shape.
+    const node = {
+      name: o.tag || "WireGuard", type: "wireguard",
+      "private-key": o.private_key || "",
+      _addresses: o.address || o.local_address || [],
+    };
+    if (o.mtu) node.mtu = o.mtu;
+    if (Array.isArray(o.peers) && o.peers.length) {
+      node.peers = o.peers.map((pr) => {
+        const peer = {
+          server: pr.address, port: pr.port || 51820,
+          "public-key": pr.public_key || "",
+          "allowed-ips": pr.allowed_ips || [],
+        };
+        if (pr.pre_shared_key) peer["pre-shared-key"] = pr.pre_shared_key;
+        if (pr.reserved) peer.reserved = pr.reserved;
+        if (pr.persistent_keepalive_interval) {
+          peer["persistent-keepalive"] =
+            pr.persistent_keepalive_interval;
+        }
+        return peer;
+      });
+    } else {
+      node.server = o.server;
+      node.port = o.server_port || 51820;
+      node["public-key"] = o.peer_public_key || "";
+      if (o.pre_shared_key) node["pre-shared-key"] = o.pre_shared_key;
+      if (o.reserved) node.reserved = o.reserved;
+    }
+    return wgNormalize(node);
+  }
   const node = { name: o.tag, type: t, server: o.server, port: o.server_port };
   const tls = o.tls || {};
   if (tls.enabled) {
@@ -1100,14 +1380,22 @@ function sbToNode(o) {
 async function classifyText(text, depth) {
   text = String(text).trim();
   if (!text) return [];
+  if (/\[interface\]/i.test(text) && /privatekey\s*=/i.test(text)) {
+    const confNodes = parseWgConf(text);
+    if (confNodes.length) return confNodes;
+  }
   if (text.startsWith("{")) {
     try {
       const doc = JSON.parse(text);
-      if (isObj(doc) && Array.isArray(doc.outbounds)) {
-        return doc.outbounds
+      if (isObj(doc) &&
+          (Array.isArray(doc.outbounds) || Array.isArray(doc.endpoints))) {
+        const leaves = (doc.outbounds || [])
           .filter((o) => isObj(o) && !GROUP_TYPES.has(o.type) &&
-            !BUILTIN_TYPES.has(o.type) && o.server)
-          .map(sbToNode);
+            !BUILTIN_TYPES.has(o.type) && o.server);
+        const eps = (doc.endpoints || [])
+          .filter((o) => isObj(o) && o.type === "wireguard");
+        const nodes = [...leaves, ...eps].map(sbToNode);
+        if (nodes.length) return nodes;
       }
     } catch {
       // fall through to the YAML attempt, like the Python service
@@ -1135,7 +1423,8 @@ async function classifyText(text, depth) {
   }
   try {
     const decoded = b64ToText(text);
-    if (decoded.includes("://") || decoded.includes("proxies:")) {
+    if (decoded.includes("://") || decoded.includes("proxies:") ||
+        /\[interface\]/i.test(decoded)) {
       const inner = await classifyText(decoded, depth);
       if (inner.length) return inner;
     }
@@ -1240,6 +1529,7 @@ async function gather(items, sink) {
     }
     for (let n of found) {
       if (!n.server || !n.type) continue;
+      n = wgNormalize(n);
       if (["username", "password"].some((k) =>
             typeof n[k] === "string" &&
             ["none", "null"].includes(n[k].trim().toLowerCase()))) {
@@ -1310,6 +1600,37 @@ function transportSb(node) {
 
 function sbEmit(node) {
   const t = String(node.type || "").toLowerCase();
+  if (t === "wireguard") {
+    // sing-box carries WireGuard as a top-level endpoint, not an
+    // outbound; the assemblers split endpoints out of the leaf
+    // list into sk.endpoints (groups still reference the tag).
+    const ep = {
+      type: "wireguard", tag: String(node.name || t),
+      address: node._addresses && node._addresses.length
+        ? node._addresses
+        : [node.ip ? `${node.ip}/32` : "172.16.0.2/32",
+           ...(node.ipv6 ? [`${node.ipv6}/128`] : [])],
+      private_key: node["private-key"] || "",
+      peers: wgPeersOf(node).map((pr) => {
+        const peer = {
+          address: pr.server, port: pr.port,
+          public_key: pr["public-key"],
+          allowed_ips: pr["allowed-ips"],
+        };
+        if (pr["pre-shared-key"]) {
+          peer.pre_shared_key = pr["pre-shared-key"];
+        }
+        if (pr.reserved) peer.reserved = pr.reserved;
+        if (pr["persistent-keepalive"]) {
+          peer.persistent_keepalive_interval =
+            pr["persistent-keepalive"];
+        }
+        return peer;
+      }),
+    };
+    if (node.mtu) ep.mtu = node.mtu;
+    return ep;
+  }
   const ob = {
     type: t, tag: String(node.name || t), server: node.server,
     server_port: toPort(node.port, 443),
@@ -1379,7 +1700,10 @@ function sbEmit(node) {
 // unsupported types are dropped from sing-box output instead of
 // failing the whole conversion.
 const SB_SUPPORTED = new Set(["ss", "shadowsocks", "vless", "vmess",
-  "trojan", "tuic", "hysteria2", "hy2", "anytls", "http"]);
+  "trojan", "tuic", "hysteria2", "hy2", "anytls", "http", "wireguard"]);
+// MASQUE is deliberately absent: sing-box stable has no MASQUE
+// endpoint (1.15.0 alpha/beta only), so masque nodes drop here
+// and a masque-only pool errors explicitly at the builders.
 function sbEmitAll(nodes) {
   return nodes
     .filter((n) => SB_SUPPORTED.has(String(n.type || "").toLowerCase()))
@@ -1389,7 +1713,20 @@ function sbEmitAll(nodes) {
 function clashEmit(node) {
   const p = {};
   for (const [k, v] of Object.entries(node)) {
+    if (k.startsWith("_")) continue;
     if (v !== null && v !== undefined) p[k] = v;
+  }
+  if (String(p.type || "").toLowerCase() === "wireguard") {
+    if (Array.isArray(p.peers) && p.peers.length > 1) {
+      // Multi-peer form: Mihomo ignores the top-level peer fields
+      // when peers[] is present; drop the mirrors so the output
+      // says one thing once.
+      for (const k of ["server", "port", "public-key",
+        "pre-shared-key", "allowed-ips", "reserved",
+        "persistent-keepalive"]) delete p[k];
+    } else {
+      delete p.peers;
+    }
   }
   if (String(p.type || "").toLowerCase() === "ss" && !("cipher" in p)) {
     p.cipher = "aes-256-gcm";
@@ -1613,8 +1950,31 @@ function nodeToShareLink(node) {
       : "";
     return `${node.tls ? "https" : "http"}://${auth}${host}:${port}` + frag;
   }
-  // snell, ssr, socks5, wireguard, ... have no standard share
-  // link; skip rather than emit something no client can import.
+  if (t === "wireguard") {
+    // Community wireguard:// form (Surge/v2rayN parameter set).
+    const addrs = node._addresses && node._addresses.length
+      ? node._addresses
+      : [node.ip ? `${node.ip}/32` : "",
+         node.ipv6 ? `${node.ipv6}/128` : ""].filter(Boolean);
+    const dns = node._dns || node.dns;
+    return `wireguard://${encodeURIComponent(node["private-key"] || "")}` +
+      `@${host}:${portOf(node)}` + q([
+        ["publickey", node["public-key"] || ""],
+        ["address", addrs.join(",")],
+        ["presharedkey", node["pre-shared-key"] || ""],
+        ["reserved", Array.isArray(node.reserved)
+          ? node.reserved.join(",") : ""],
+        ["mtu", node.mtu || ""],
+        ["dns", Array.isArray(dns) ? dns.join(",") : ""],
+        ["keepalive", node["persistent-keepalive"] || ""],
+        ["allowedips", Array.isArray(node["allowed-ips"]) &&
+          node["allowed-ips"].join(",") !== "0.0.0.0/0,::/0" &&
+          node["allowed-ips"].join(",") !== "0.0.0.0/0"
+          ? node["allowed-ips"].join(",") : ""],
+      ]) + frag;
+  }
+  // snell, ssr, socks5, masque, ... have no standard share link;
+  // skip rather than emit something no client can import.
   return null;
 }
 
@@ -1709,8 +2069,13 @@ function surgeEmit(node) {
     if (node.password) parts.push("password=" + node.password);
     parts.push("tls=" + (node.tls ? "true" : "false"));
     if (scv) parts.push("skip-cert-verify=true");
+  } else if (t === "wireguard") {
+    // Two-part form: the [Proxy] line only names a detached
+    // [WireGuard <section>] block; renderPairs fills the unique
+    // section name and attaches the block to the pair.
+    return "wireguard, section-name=__WGSECTION__";
   } else {
-    // vless, tuic, ssr, wireguard, ... — Surge has no native syntax
+    // vless, tuic, ssr, masque, ... — Surge has no native syntax
     // for them (see the header note); skip.
     return null;
   }
@@ -1847,6 +2212,35 @@ function loonEmit(node) {
     }
     if (node.tls && sni) parts.push("tls-name=" + sni);
     if (scv) parts.push("skip-cert-verify=true");
+  } else if (t === "wireguard") {
+    // Loon single-line form; dns/dnsv6 split by family, values
+    // with commas or "=" quoted. udp=true is appended below.
+    parts.push("WireGuard");
+    if (node.ip) parts.push("interface-ip=" + node.ip);
+    if (node.ipv6) parts.push("interface-ipv6=" + node.ipv6);
+    parts.push("private-key=" + quoted(node["private-key"] || ""));
+    if (node.mtu) parts.push("mtu=" + node.mtu);
+    const dns = node._dns || node.dns || [];
+    const dns4 = dns.filter((d) => !String(d).includes(":"));
+    const dns6 = dns.filter((d) => String(d).includes(":"));
+    if (dns4.length) parts.push("dns=" + dns4.join(","));
+    if (dns6.length) parts.push("dnsv6=" + dns6.join(","));
+    const peers = wgPeersOf(node);
+    const ka = peers[0] && peers[0]["persistent-keepalive"];
+    if (ka) parts.push("keepalive=" + ka);
+    const peerStrs = peers.map((pr) => {
+      const bits = ["public-key=" + quoted(pr["public-key"])];
+      if (pr["pre-shared-key"]) {
+        bits.push("preshared-key=" + quoted(pr["pre-shared-key"]));
+      }
+      if (pr.reserved) {
+        bits.push(`reserved=[${pr.reserved.join(",")}]`);
+      }
+      bits.push("allowed-ips=" + quoted(pr["allowed-ips"].join(",")));
+      bits.push(`endpoint=${urlHost(String(pr.server))}:${pr.port}`);
+      return "{" + bits.join(",") + "}";
+    });
+    parts.push(`peers=[${peerStrs.join(",")}]`);
   } else {
     return null;
   }
@@ -1992,13 +2386,20 @@ function quanxEmit(node) {
 // ------------------------------------------------------- text assembling
 const TEXT_EMITTERS = { surge: surgeEmit, loon: loonEmit, quanx: quanxEmit };
 
+let wgSectionSeq = 0;
 function renderPairs(target, nodes) {
   const emit = TEXT_EMITTERS[target];
   const out = [];
   for (const n of nodes) {
-    const body = emit(n);
+    let body = emit(n);
     if (body === null) continue;
-    out.push({ name: txtName(n.name), body });
+    const pair = { name: txtName(n.name), body };
+    if (target === "surge" && body.includes("__WGSECTION__")) {
+      const sec = `wg${++wgSectionSeq}`;
+      pair.body = body.replace("__WGSECTION__", sec);
+      pair.section = surgeWgSection(n, sec);
+    }
+    out.push(pair);
   }
   return out;
 }
@@ -2070,6 +2471,9 @@ function assembleSurge(entries, exits) {
   }
   lines.push("IP-CIDR6,::1/128,DIRECT,no-resolve",
     "GEOIP,CN,DIRECT", "FINAL,Proxy");
+  for (const p of [...(entries || []), ...exits]) {
+    if (p.section) lines.push("", p.section);
+  }
   return lines.join("\n") + "\n";
 }
 
@@ -2199,8 +2603,16 @@ function buildTextPlain(target, nodes) {
     throw new Error(`没有 ${TEXT_FORMAT_NAMES[target]} 可用的节点` +
       "（该客户端不支持所给协议）");
   }
-  return [TEXT_ASSEMBLERS[target](null, pairs),
-    "text/plain; charset=utf-8"];
+  let body = TEXT_ASSEMBLERS[target](null, pairs);
+  if (target === "quanx") {
+    const skipped = nodes.filter((n) =>
+      ["wireguard", "masque"].includes(nodeType(n))).length;
+    if (skipped) {
+      body = `# ${skipped} 个 WireGuard/MASQUE 节点 Quantumult X ` +
+        "不支持，已跳过\n" + body;
+    }
+  }
+  return [body, "text/plain; charset=utf-8"];
 }
 
 async function mergeTextChain(target, entryItems, exitItems, opts, sink) {
@@ -2230,8 +2642,16 @@ async function mergeTextChain(target, entryItems, exitItems, opts, sink) {
     throw new Error(`没有 ${TEXT_FORMAT_NAMES[target]} 可用的` +
       "入口或出口节点（该客户端不支持所给协议）");
   }
-  return [TEXT_ASSEMBLERS[target](entries, exits),
-    "text/plain; charset=utf-8"];
+  let body = TEXT_ASSEMBLERS[target](entries, exits);
+  if (target === "quanx") {
+    const skipped = [...enodes, ...xnodes].filter((n) =>
+      ["wireguard", "masque"].includes(nodeType(n))).length;
+    if (skipped) {
+      body = `# ${skipped} 个 WireGuard/MASQUE 节点 Quantumult X ` +
+        "不支持，已跳过\n" + body;
+    }
+  }
+  return [body, "text/plain; charset=utf-8"];
 }
 
 function buildChainFor(target, entry, exit_, origin, opts, sink) {
@@ -2304,6 +2724,7 @@ function defaultGroupFirst(groups, key) {
 }
 
 function sbLeafFix(o) {
+  if (o.type === "wireguard") return o; // endpoint: no dial fields
   // Per-node normalization the sing-box overlay script applies:
   // domain_resolver is repointed at the skeleton's CN DNS (any legacy
   // domain_strategy is folded into it and dropped), TCP keep-alive
@@ -2415,10 +2836,14 @@ function ownSingboxChain(enodes, xnodes, origin) {
     o.detour = ENTRY_AUTO;
     return o;
   });
+  const endpoints = [...entries, ...exits]
+    .filter((o) => o.type === "wireguard");
+  if (endpoints.length) sk.endpoints = endpoints;
   const out = [];
   for (const o of sk.outbounds || []) {
     if (o.type === "@nodes@") {
-      out.push(...entries, ...exits);
+      out.push(...entries.filter((x) => x.type !== "wireguard"),
+        ...exits.filter((x) => x.type !== "wireguard"));
       continue;
     }
     if ("outbounds" in o) o.outbounds = fillMembers(o.outbounds, en, xn);
@@ -2748,6 +3173,11 @@ async function mergeSingbox(entryItems, exitItems, origin, opts, sink) {
   const xnodes = sbEmitAll(xnodesRaw);
   STAGE.cur = "merge";
   if (!enodes.length || !xnodes.length) {
+    const masqueOnly = [...enodesRaw, ...xnodesRaw].some((n) =>
+      String(n.type || "").toLowerCase() === "masque");
+    if (masqueOnly) {
+      throw new Error("MASQUE 节点 sing-box 正式版不支持，仅 Mihomo 可用");
+    }
     throw new Error("入口或出口没有可用节点");
   }
   const built = ownSingboxChain(enodes, xnodes, origin);
@@ -2797,13 +3227,22 @@ async function buildConfig(target, items, origin, opts, sink) {
       delete o.detour;
       return o;
     });
-    if (!emitted.length) throw new Error("没有可用节点");
+    if (!emitted.length) {
+      if (plain.nodes.some((n) =>
+        String(n.type || "").toLowerCase() === "masque")) {
+        throw new Error(
+          "MASQUE 节点 sing-box 正式版不支持，仅 Mihomo 可用");
+      }
+      throw new Error("没有可用节点");
+    }
     const tags = emitted.map((o) => o.tag);
     const sk = materialize(skeletonSingbox, origin);
+    const endpoints = emitted.filter((o) => o.type === "wireguard");
+    if (endpoints.length) sk.endpoints = endpoints;
     const out = [];
     for (const o of sk.outbounds || []) {
       if (o.type === "@nodes@") {
-        out.push(...emitted);
+        out.push(...emitted.filter((x) => x.type !== "wireguard"));
         continue;
       }
       if ("outbounds" in o) o.outbounds = fillMembers(o.outbounds, [], tags);
