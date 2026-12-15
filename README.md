@@ -217,6 +217,15 @@ Notes:
   is the HTTP/2 fallback, used with `network: h2` only when no
   main endpoint is present); account fields
   (`license`/`id`/`access_token`) never enter the output.
+- MASQUE as a chain exit defaults to `network: h2`
+  (CONNECT-IP over HTTP/2, TCP through the entry hop). The QUIC
+  form needs the entry to forward UDP to the WARP endpoint on
+  port 443, which many entries cannot do (Vision blocks
+  UDP/443, XUDP datagram limits close the QUIC transport) —
+  the tunnel then dies with "use of closed network
+  connection". An explicit `network:` in a YAML node is
+  respected; plain (non-chain) conversion keeps the QUIC
+  default.
 - WireGuard nodes can sit in either chain tier: Mihomo chains via
   `dialer-proxy`, sing-box via endpoint `detour`, Surge via
   `underlying-proxy`, Loon via its Chain policy. The front hop

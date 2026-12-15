@@ -189,6 +189,12 @@ sing-box JSON（含 WireGuard `endpoints`）、整块 WireGuard `.conf`
   （`endpoint_h2_*` 是 HTTP/2 备选端点，仅在没有主端点时以
   `network: h2` 使用）；账号字段（`license`/`id`/`access_token`）
   不进产物。
+- MASQUE 作链式出口时默认 `network: h2`（CONNECT-IP 走 HTTP/2，
+  TCP 经入口）。QUIC 形态要求入口把 UDP 转发到 WARP 端点 443
+  端口，很多入口做不到（Vision 挡 UDP/443、XUDP 数据报上限会
+  关掉 QUIC 传输），隧道随即以「use of closed network
+  connection」断开。YAML 节点里显式写的 `network:` 予以保留；
+  普通转换保持 QUIC 默认。
 - WireGuard 节点可放链式任一层：Mihomo 用 `dialer-proxy`、
   sing-box 用 endpoint `detour`、Surge 用 `underlying-proxy`、
   Loon 用 Chain 策略。前置一跳须能承载 UDP，WireGuard 握手才通。

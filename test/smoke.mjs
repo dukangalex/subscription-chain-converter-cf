@@ -1344,7 +1344,12 @@ let code = null;
     .text();
   check("warp masque account as chain exit",
     chain.includes("type: masque") &&
-    chain.includes("dialer-proxy: 链式入口"));
+    chain.includes("dialer-proxy: 链式入口") &&
+    // Chain-exit MASQUE defaults to h2 (TCP through the entry);
+    // QUIC would need the entry to forward UDP/443.
+    chain.includes("network: h2"));
+  check("warp masque plain conversion keeps quic default",
+    !clash.includes("network: h2"));
 }
 
 console.log(failures === 0
