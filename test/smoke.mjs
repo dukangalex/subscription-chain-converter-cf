@@ -66,18 +66,31 @@ class D1Stub {
     return stmt;
   }
   _run(sql, a) {
-    if (sql.startsWith("CREATE")) return;
+    if (sql.startsWith("CREATE") || sql.startsWith("ALTER")) return;
     if (sql.includes("INSERT INTO links")) {
-      const [code, kind, target, url, entry, exit, hash, created_at] = a;
+      const [code, kind, target, url, entry, exit, hash, created_at,
+        name, traffic, used, expire, xpacket] = a;
       this.links.set(code, {
-        code, kind, target, url, entry, exit, hash, created_at, hits: 0,
+        code, kind, target, url, entry, exit, hash, created_at,
+        name, traffic, used, expire, xpacket, hits: 0,
       });
       return;
     }
     if (sql.includes("UPDATE links SET kind")) {
-      const [kind, target, url, entry, exit, hash, code] = a;
+      const [kind, target, url, entry, exit, hash,
+        name, traffic, used, expire, xpacket, code] = a;
       const row = this.links.get(code);
-      if (row) Object.assign(row, { kind, target, url, entry, exit, hash });
+      if (row) Object.assign(row, {
+        kind, target, url, entry, exit, hash,
+        name, traffic, used, expire, xpacket,
+      });
+      return;
+    }
+    const setOne = sql.match(
+      /^UPDATE links SET (name|traffic|used|expire|xpacket) = \?/);
+    if (setOne) {
+      const row = this.links.get(a[1]);
+      if (row) row[setOne[1]] = a[0];
       return;
     }
     if (sql.includes("UPDATE links SET hits")) {
