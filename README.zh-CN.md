@@ -180,10 +180,15 @@ sing-box JSON（含 WireGuard `endpoints`）、整块 WireGuard `.conf`
   `Reserved = a,b,c` 或在链接里加 `reserved=a,b,c`；缺失时部分
   WARP 端点会拒绝握手。
 - MASQUE 输入是 Mihomo YAML 节点（`type: masque`，如 usque 为 WARP
-  CONNECT-IP 生成的配置），只输出 Mihomo：sing-box 正式版尚无
+  CONNECT-IP 生成的配置），或整块 WARP MASQUE 账号 JSON
+  （`private_key` + `endpoint_pub_key` + `endpoint_v4`/`endpoint_v6`，
+  注册工具导出的形态），只输出 Mihomo：sing-box 正式版尚无
   MASQUE endpoint（1.15.0 alpha/beta），Surge/Loon/Quantumult X
-  也没有 MASQUE 语法。只给 MASQUE 节点却选 sing-box 时会明确报错，
-  不静默丢弃。
+  也没有 MASQUE 语法。只给 MASQUE 节点却选不支持的格式时会明确
+  报错，不静默丢弃。账号 JSON 取主端点、端口 443
+  （`endpoint_h2_*` 是 HTTP/2 备选端点，仅在没有主端点时以
+  `network: h2` 使用）；账号字段（`license`/`id`/`access_token`）
+  不进产物。
 - WireGuard 节点可放链式任一层：Mihomo 用 `dialer-proxy`、
   sing-box 用 endpoint `detour`、Surge 用 `underlying-proxy`、
   Loon 用 Chain 策略。前置一跳须能承载 UDP，WireGuard 握手才通。

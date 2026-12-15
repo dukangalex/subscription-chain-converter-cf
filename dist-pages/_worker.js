@@ -6867,7 +6867,7 @@ footer a{color:#5eead4}
 <div class="hero-badge">SUBSCRIPTION CONVERTER</div>
 <h1>\u8BA2\u9605\u8F6C\u6362</h1>
 <p class="sub">\u628A\u8282\u70B9\u3001\u8BA2\u9605\u8F6C\u6210\u5BA2\u6237\u7AEF\u80FD\u76F4\u63A5\u7528\u7684\u8BA2\u9605\u94FE\u63A5\uFF0C\u652F\u6301\u666E\u901A\u8F6C\u6362\u4E0E\u94FE\u5F0F\u4EE3\u7406\u3002</p>
-<p class="note" style="text-align:center">\u652F\u6301\u8F93\u5165\uFF1AShadowsocks\u3001VMess\u3001VLESS\u3001Trojan\u3001Hysteria2\u3001TUIC\u3001AnyTLS\u3001Snell\u3001GOST Relay\u3001HTTP(S) \u7AEF\u70B9\u3001WireGuard / WARP\uFF08.conf \u6216 wireguard:// \u94FE\u63A5\uFF09\u3001MASQUE\uFF08Mihomo YAML \u8282\u70B9\uFF0C\u4EC5\u8F93\u51FA Mihomo\uFF09\uFF1B\u4E5F\u53EF\u6574\u5757\u7C98\u8D34 Clash YAML\u3001sing-box JSON\u3001base64 \u8BA2\u9605\u3002Quantumult X \u4E0D\u652F\u6301 WireGuard / MASQUE\u3002</p>
+<p class="note" style="text-align:center">\u652F\u6301\u8F93\u5165\uFF1AShadowsocks\u3001VMess\u3001VLESS\u3001Trojan\u3001Hysteria2\u3001TUIC\u3001AnyTLS\u3001Snell\u3001GOST Relay\u3001HTTP(S) \u7AEF\u70B9\u3001WireGuard / WARP\uFF08.conf \u6216 wireguard:// \u94FE\u63A5\uFF09\u3001MASQUE\uFF08Mihomo YAML \u8282\u70B9\u6216 WARP MASQUE \u8D26\u53F7 JSON\uFF0C\u4EC5\u8F93\u51FA Mihomo\uFF09\uFF1B\u4E5F\u53EF\u6574\u5757\u7C98\u8D34 Clash YAML\u3001sing-box JSON\u3001base64 \u8BA2\u9605\u3002Quantumult X \u4E0D\u652F\u6301 WireGuard / MASQUE\u3002</p>
 </header>
 
 <div class="card">
@@ -6943,7 +6943,7 @@ footer a{color:#5eead4}
 <p class="note">\u751F\u6210\u7684\u94FE\u63A5\u53EF\u76F4\u63A5\u5F53\u8BA2\u9605\u5730\u5740\u586B\u8FDB\u5BA2\u6237\u7AEF\uFF0C\u6BCF\u6B21\u66F4\u65B0\u90FD\u4F1A\u91CD\u65B0\u6309\u5165\u53E3\u5230\u51FA\u53E3\u4E32\u597D\u3002\u77ED\u94FE\u91CC\u7684\u5B57\u6BCD\u4EE3\u8868\u683C\u5F0F\uFF1A/m/ Mihomo\u3001/s/ sing-box\u3001/v/ V2Ray\u3001/g/ Surge\u3001/l/ Loon\u3001/q/ Quantumult X\uFF0C\u540C\u4E00\u4E2A\u7801\u6539\u5B57\u6BCD\u5C31\u80FD\u5207\u6362\u683C\u5F0F\uFF0C\u4E0D\u7528\u91CD\u65B0\u751F\u6210\uFF1B/c/ \u662F\u81EA\u9002\u5E94\u94FE\u63A5\uFF1A\u6309\u6765\u53D6\u8BA2\u9605\u7684\u5BA2\u6237\u7AEF\u81EA\u52A8\u51FA\u5BF9\u5E94\u683C\u5F0F\uFF0C\u8BA4\u4E0D\u51FA\u65F6\u6309\u751F\u6210\u65F6\u9009\u7684\u683C\u5F0F\u51FA\u3002</p>
 </div>
 
-<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.32 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
+<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.33 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -7180,7 +7180,7 @@ function attemptC(force){
 // file with the one built into this page; prompt only when newer.
 // The result is cached for a day; dismissing hides that version.
 (function(){
-  var CURVER="1.1.32";
+  var CURVER="1.1.33";
   var REPO="https://github.com/dukangalex/subscription-chain-converter-cf";
   var KEY="conv_update_check";
   function ver(s){return String(s||"").trim().replace(/^v/,"").split(".").map(function(x){return parseInt(x,10)||0})}
@@ -7251,7 +7251,7 @@ function attemptC(force){
 </body>
 </html>
 `;
-var VERSION = "1.1.32";
+var VERSION = "1.1.33";
 var lastAutoFill = 0;
 var _enc = new TextEncoder();
 var _dec = new TextDecoder();
@@ -7675,6 +7675,122 @@ function parseWgConf(text, nameHint) {
   }
   return out;
 }
+function pemB64(v) {
+  return String(v ?? "").replace(/-----BEGIN [^-]+-----/g, "").replace(/-----END [^-]+-----/g, "").replace(/\s+/g, "");
+}
+function bytesToB64(bytes) {
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+function derChildren(bytes) {
+  const readTlv = (buf, off2) => {
+    const tag = buf[off2];
+    let len = buf[off2 + 1];
+    let head = 2;
+    if (len & 128) {
+      const n = len & 127;
+      len = 0;
+      for (let i = 0; i < n; i++) len = len * 256 + buf[off2 + 2 + i];
+      head = 2 + n;
+    }
+    return [
+      tag,
+      buf.slice(off2 + head, off2 + head + len),
+      off2 + head + len
+    ];
+  };
+  if (!bytes.length || bytes[0] !== 48) return null;
+  const content = readTlv(bytes, 0)[1];
+  const out = [];
+  let off = 0;
+  while (off < content.length) {
+    const [tag, body, next] = readTlv(content, off);
+    out.push([tag, body]);
+    off = next;
+  }
+  return out;
+}
+function derTlv(tag, content) {
+  const len = content.length;
+  const head = len < 128 ? [tag, len] : [tag, 129, len];
+  const out = new Uint8Array(head.length + len);
+  out.set(head);
+  out.set(content, head.length);
+  return out;
+}
+function ecPrivateKeyB64(v) {
+  const t = pemB64(v);
+  try {
+    let der = b64ToBytes(t);
+    let kids = derChildren(der);
+    if (kids && kids.length >= 3 && kids[1][0] === 48 && kids[2][0] === 4) {
+      der = kids[2][1];
+      kids = derChildren(der);
+    }
+    if (kids && kids.length >= 2 && kids[1][0] === 4 && !kids.some(([tag]) => tag === 160)) {
+      const oid = new Uint8Array(
+        [6, 8, 42, 134, 72, 206, 61, 3, 1, 7]
+      );
+      const parts = [];
+      kids.forEach(([tag, body2], i) => {
+        parts.push(derTlv(tag, body2));
+        if (i === 1) parts.push(derTlv(160, oid));
+      });
+      const bodyLen = parts.reduce((a, x) => a + x.length, 0);
+      const body = new Uint8Array(bodyLen);
+      let off = 0;
+      for (const part of parts) {
+        body.set(part, off);
+        off += part.length;
+      }
+      return bytesToB64(derTlv(48, body));
+    }
+    return bytesToB64(der);
+  } catch {
+  }
+  return t;
+}
+function parseWarpMasqueAccount(doc) {
+  if (!isObj(doc) || !doc.private_key || !(doc.endpoint_pub_key || doc.endpoint_v4)) return null;
+  let server = String(doc.endpoint_v4 || doc.endpoint_v6 || "").trim();
+  let network;
+  if (!server) {
+    server = String(doc.endpoint_h2_v4 || doc.endpoint_h2_v6 || "").trim();
+    if (server) network = "h2";
+  }
+  if (!server || !doc.endpoint_pub_key) return null;
+  let port = toPort(doc.port ?? doc.endpoint_port, 443);
+  const m6 = server.match(/^\[(.+)\]:(\d+)$/);
+  const m4 = server.match(/^([^:]+):(\d+)$/);
+  if (m6) {
+    server = m6[1];
+    port = Number(m6[2]);
+  } else if (m4) {
+    server = m4[1];
+    port = Number(m4[2]);
+  }
+  const node = {
+    name: "WARP MASQUE",
+    type: "masque",
+    server,
+    port,
+    "private-key": ecPrivateKeyB64(doc.private_key),
+    "public-key": pemB64(doc.endpoint_pub_key),
+    mtu: intOr(doc.mtu, 1280),
+    udp: true
+  };
+  if (network) node.network = network;
+  if (doc.ipv4) {
+    const v = String(doc.ipv4).trim();
+    node.ip = v.includes("/") ? v : `${v}/32`;
+  }
+  if (doc.ipv6) {
+    const v = String(doc.ipv6).trim();
+    node.ipv6 = v.includes("/") ? v : `${v}/128`;
+  }
+  return wgNormalize(node);
+}
 function surgeWgSection(node, secName) {
   const lines = [
     `[WireGuard ${secName}]`,
@@ -8093,6 +8209,8 @@ async function classifyText(text, depth) {
   if (text.startsWith("{")) {
     try {
       const doc = JSON.parse(text);
+      const masqueNode = parseWarpMasqueAccount(doc);
+      if (masqueNode) return [masqueNode];
       if (isObj(doc) && (Array.isArray(doc.outbounds) || Array.isArray(doc.endpoints))) {
         const leaves = (doc.outbounds || []).filter((o) => isObj(o) && !GROUP_TYPES.has(o.type) && !BUILTIN_TYPES.has(o.type) && o.server);
         const eps = (doc.endpoints || []).filter((o) => isObj(o) && o.type === "wireguard");
@@ -9240,10 +9358,10 @@ function buildTextPlain(target, nodes) {
     throw new Error(`\u6CA1\u6709 ${TEXT_FORMAT_NAMES[target]} \u53EF\u7528\u7684\u8282\u70B9\uFF08\u8BE5\u5BA2\u6237\u7AEF\u4E0D\u652F\u6301\u6240\u7ED9\u534F\u8BAE\uFF09`);
   }
   let body = TEXT_ASSEMBLERS[target](null, pairs);
-  if (target === "quanx") {
+  {
     const skipped = nodes.filter((n) => ["wireguard", "masque"].includes(nodeType(n))).length;
     if (skipped) {
-      body = `# ${skipped} \u4E2A WireGuard/MASQUE \u8282\u70B9 Quantumult X \u4E0D\u652F\u6301\uFF0C\u5DF2\u8DF3\u8FC7
+      body = `# ${skipped} \u4E2A WireGuard/MASQUE \u8282\u70B9 ${TEXT_FORMAT_NAMES[target]} \u4E0D\u652F\u6301\uFF0C\u5DF2\u8DF3\u8FC7
 ` + body;
     }
   }
@@ -9275,10 +9393,10 @@ async function mergeTextChain(target, entryItems, exitItems, opts, sink) {
     throw new Error(`\u6CA1\u6709 ${TEXT_FORMAT_NAMES[target]} \u53EF\u7528\u7684\u5165\u53E3\u6216\u51FA\u53E3\u8282\u70B9\uFF08\u8BE5\u5BA2\u6237\u7AEF\u4E0D\u652F\u6301\u6240\u7ED9\u534F\u8BAE\uFF09`);
   }
   let body = TEXT_ASSEMBLERS[target](entries, exits);
-  if (target === "quanx") {
+  {
     const skipped = [...enodes, ...xnodes].filter((n) => ["wireguard", "masque"].includes(nodeType(n))).length;
     if (skipped) {
-      body = `# ${skipped} \u4E2A WireGuard/MASQUE \u8282\u70B9 Quantumult X \u4E0D\u652F\u6301\uFF0C\u5DF2\u8DF3\u8FC7
+      body = `# ${skipped} \u4E2A WireGuard/MASQUE \u8282\u70B9 ${TEXT_FORMAT_NAMES[target]} \u4E0D\u652F\u6301\uFF0C\u5DF2\u8DF3\u8FC7
 ` + body;
     }
   }

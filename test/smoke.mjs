@@ -1294,6 +1294,59 @@ let code = null;
     (await masqueSb.text()).includes("MASQUE"));
 }
 
+// WARP MASQUE account JSON -> Mihomo masque node (synthetic keys)
+{
+  const enc = encodeURIComponent;
+  const account = JSON.stringify({
+    private_key:
+      "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg" +
+      "30C9HmUwiFP0QnEKzGv3GUNu5CCECw0TgVkrghEoyZyhRANCAARAHkPp3sRG+" +
+      "MyZQkEfen48JwMRFyfdV6GpWpRvpLV4zsLAYNwKkLZnESlK8xnTpAW4GAs8F" +
+      "bFksZ0+XqtQarmB",
+    endpoint_v4: "162.159.198.2",
+    endpoint_v6: "2606:4700:103::2",
+    endpoint_h2_v4: "162.159.198.2",
+    endpoint_h2_v6: "",
+    endpoint_pub_key:
+      "-----BEGIN PUBLIC KEY-----\n" +
+      "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQB5D6d7ERvjMmUJBH3p+PCcDERcn\n" +
+      "3VehqVqUb6S1eM7CwGDcCpC2ZxEpSvMZ06QFuBgLPBWxZLGdPl6rUGq5gQ==\n" +
+      "-----END PUBLIC KEY-----\n",
+    license: "SYNTHETIC-LICENSE",
+    id: "00000000-0000-4000-8000-000000000000",
+    access_token: "SYNTHETIC-TOKEN",
+    ipv4: "172.16.0.2",
+    ipv6: "2606:4700:110::2",
+  });
+  const clash = await (await call(
+    `/conv?target=clash&url=${enc(account)}`)).text();
+  check("warp masque account json to clash node",
+    clash.includes("name: WARP MASQUE") &&
+    clash.includes("type: masque") &&
+    clash.includes("server: 162.159.198.2") &&
+    clash.includes("port: 443") &&
+    clash.includes("ip: 172.16.0.2/32") &&
+    clash.includes("ipv6: 2606:4700:110::2/128") &&
+    // PKCS#8 unwrapped to SEC1, PEM markers stripped
+    clash.includes("private-key: MHcCAQEE") &&
+    clash.includes("public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE") &&
+    !clash.includes("BEGIN PUBLIC KEY") &&
+    !clash.includes("SYNTHETIC-LICENSE") &&
+    !clash.includes("SYNTHETIC-TOKEN"));
+  const sb = await call(`/conv?target=singbox&url=${enc(account)}`);
+  check("warp masque account singbox explicitly unsupported",
+    sb.status === 502 && (await sb.text()).includes("MASQUE"));
+  const surge = await call(`/sub?target=surge&url=${enc(account)}`);
+  check("warp masque account surge explicitly unsupported",
+    surge.status === 502);
+  const chain = await (await call(
+    `/chain?target=clash&entry=${enc(ENTRY)}&exit=${enc(account)}`))
+    .text();
+  check("warp masque account as chain exit",
+    chain.includes("type: masque") &&
+    chain.includes("dialer-proxy: 链式入口"));
+}
+
 console.log(failures === 0
   ? "SMOKE OK — all assertions passed"
   : `SMOKE FAILED — ${failures} assertion(s) failed`);
