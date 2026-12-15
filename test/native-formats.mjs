@@ -360,9 +360,9 @@ const chainUrl = (target) =>
   const lines = surgeProxyLines(body);
   check("surge chain: 2 entries + 2 exits (vless exit skipped)",
     lines.length === 4, `got ${lines.length}`);
-  check("surge chain: node names original, no entry/exit prefix",
+  check("surge chain: entry names original, exits carry ⛓/ marker",
     lines.some((l) => l.startsWith("SS-Node =")) &&
-    lines.some((l) => l.startsWith("Trojan-Exit =")) &&
+    lines.some((l) => l.startsWith("⛓/ Trojan-Exit =")) &&
     !lines.some((l) => /(^|\s)(入口|出口)-/.test(l)),
     lines.join(" | "));
   const exitLines = lines.filter((l) =>
@@ -431,8 +431,9 @@ const chainUrl = (target) =>
   check("loon chain: chain members are the entry/exit groups",
     members.length === 2 && members[0] === "链式入口" &&
     members[1] === "链式落地", members.join(" | "));
-  check("loon chain: node names original, no entry/exit prefix",
+  check("loon chain: entry names original, exits carry ⛓/ marker",
     lines.some((l) => l.startsWith("SS-Node =")) &&
+    lines.some((l) => l.startsWith("⛓/ ")) &&
     !lines.some((l) => /(^|\s)(入口|出口)-/.test(l)),
     lines.join(" | "));
   const loonChainMain = (sections.get("Proxy Group") || [])

@@ -288,14 +288,15 @@ let code = null;
   const sb = await (await call("/s/" + c2)).text();
   check("no direct proxy in sing-box chain pools",
     !sb.includes("直连双栈") &&
-    sb.includes('"tag": "cfg-entry"') && sb.includes('"tag": "cfg-exit"'));
+    sb.includes('"tag": "cfg-entry"') && sb.includes('"tag": "⛓/ cfg-exit"'));
 }
 
 // (b3) chain alignment with AngelaMihomo: original node names
 // (cross-pool collision suffixed), entry-side region groups
 // defaulting to their auto subgroup, every functional group
 // offering chain / region / default landing points, entry-side
-// pools, no load-balance in policy groups, no chain glyph.
+// pools, no load-balance in policy groups; exit node names
+// carry the APP chain marker ⛓/ (2026-12-14).
 {
   const yamlMod = await import("js-yaml");
   const yamlLoad = yamlMod.load || (yamlMod.default && yamlMod.default.load);
@@ -321,10 +322,10 @@ let code = null;
   const groups = doc["proxy-groups"] || [];
   const byName = Object.fromEntries(groups.map((x) => [x.name, x]));
   const proxyNames = (doc.proxies || []).map((x) => String(x.name));
-  check("chain clash node names keep originals, collision suffixed",
+  check("chain clash entry names original, exits carry ⛓/ marker",
     proxyNames.includes("🇯🇵 日本 tokyo-1") &&
-    proxyNames.includes("🇯🇵 日本 tokyo-1 (2)") &&
-    proxyNames.includes("🇺🇸 美国 us-1"), proxyNames.join(" | "));
+    proxyNames.includes("⛓/ 🇯🇵 日本 tokyo-1") &&
+    proxyNames.includes("⛓/ 🇺🇸 美国 us-1"), proxyNames.join(" | "));
   check("chain clash node names have no entry/exit prefix",
     !proxyNames.some((n) => /(^|\s)(入口|出口)-/.test(n)),
     proxyNames.join(" | "));
@@ -433,8 +434,8 @@ let code = null;
       ["🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2"]) &&
     tags["自动选择"]?.interval === "10m" &&
     tags["自动选择"]?.tolerance === 50);
-  check("chain sing-box node tags original, collision suffixed",
-    !!tags["🇯🇵 日本 tokyo-1"] && !!tags["🇯🇵 日本 tokyo-1 (2)"] &&
+  check("chain sing-box entry tags original, exits carry ⛓/ marker",
+    !!tags["🇯🇵 日本 tokyo-1"] && !!tags["⛓/ 🇯🇵 日本 tokyo-1"] &&
     !(sbDoc.outbounds || []).some((o) =>
       /(^|\s)(入口|出口)-/.test(String(o.tag || ""))));
 }
