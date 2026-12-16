@@ -145,6 +145,10 @@ const svgBytes = new TextEncoder().encode(
   '<rect width="16" height="16" fill="#000"/></svg>');
 const binBytes = new Uint8Array(256);
 for (let i = 0; i < 256; i++) binBytes[i] = (i * 37) % 251;
+// Near-empty .srs rule sets are tiny but carry the SRS magic.
+const srsBytes = new Uint8Array(62);
+srsBytes.set([0x53, 0x52, 0x53, 0x01]);
+for (let i = 4; i < 62; i++) srsBytes[i] = (i * 37) % 251;
 const srcSet = new Map(manifest.map((e) => [e.src, e.dst]));
 
 globalThis.fetch = async (url) => {
@@ -193,7 +197,9 @@ globalThis.fetch = async (url) => {
     });
   }
   if (srcSet.has(u)) {
-    const bytes = srcSet.get(u).endsWith(".svg") ? svgBytes : binBytes;
+    const dst = srcSet.get(u);
+    const bytes = dst.endsWith(".svg") ? svgBytes
+      : dst.endsWith(".srs") ? srsBytes : binBytes;
     return new Response(bytes, {
       status: 200,
       headers: { "Content-Type": "application/octet-stream" },
