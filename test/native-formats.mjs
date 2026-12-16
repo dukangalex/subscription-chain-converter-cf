@@ -387,6 +387,12 @@ const chainUrl = (target) =>
       JSON.stringify(["链式落地", "自动测速", "南苏丹",
         "其他节点", "SS-Node", "Trojan-Node"]),
     surgeChainMain);
+  check("surge chain: group order proxy/landing/entry/auto",
+    JSON.stringify(surgeChainGroups.slice(0, 6).map((l) =>
+      l.split(" = ")[0])) === JSON.stringify(
+      ["Proxy", "链式落地-自动选择", "链式落地",
+       "链式入口-自动选择", "链式入口", "自动测速"]),
+    surgeChainGroups.join(" | "));
   check("surge chain: region select defaults auto, ends with chain",
     surgeChainGroups.some((l) => l ===
       "南苏丹 = select, 南苏丹-自动选择, SS-Node, 链式落地") &&
@@ -443,6 +449,12 @@ const chainUrl = (target) =>
       JSON.stringify(["⛓ 链式代理", "链式落地", "自动测速",
         "南苏丹", "其他节点", "SS-Node", "Trojan-Node"]),
     loonChainMain);
+  check("loon chain: group order proxy/landing/entry/auto",
+    JSON.stringify((sections.get("Proxy Group") || [])
+      .slice(0, 6).map((l) => groupNameOf(l, "ini"))) ===
+      JSON.stringify(["Proxy", "链式落地-自动选择", "链式落地",
+        "链式入口-自动选择", "链式入口", "自动测速"]),
+    (sections.get("Proxy Group") || []).join(" | "));
   check("loon chain: region select defaults auto, ends with chain",
     (sections.get("Proxy Group") || []).some((l) => l ===
       "南苏丹 = select,南苏丹-自动选择,SS-Node,链式落地") &&
@@ -488,6 +500,12 @@ const chainUrl = (target) =>
       JSON.stringify(["链式落地", "自动测速", "南苏丹",
         "其他节点", "SS-Node", "Trojan-Node"]),
     quanxChainMain);
+  check("quanx chain: policy order proxy/landing/entry/auto",
+    JSON.stringify((sections.get("policy") || []).slice(0, 6)
+      .map((l) => l.split("=")[1].split(",")[0].trim())) ===
+      JSON.stringify(["Proxy", "链式落地-自动选择", "链式落地",
+        "链式入口-自动选择", "链式入口", "自动测速"]),
+    (sections.get("policy") || []).join(" | "));
   check("quanx chain: region static defaults auto, ends with chain",
     (sections.get("policy") || []).some((l) => l ===
       "static=南苏丹, 南苏丹-自动选择, SS-Node, 链式落地") &&

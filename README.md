@@ -218,18 +218,19 @@ Notes:
   main endpoint is present); account fields
   (`license`/`id`/`access_token`) never enter the output.
 - MASQUE as a chain exit defaults to `network: h2`
-  (CONNECT-IP over HTTP/2, TCP through the entry hop). The QUIC
-  form needs the entry to forward UDP to the WARP endpoint on
-  port 443, which many entries cannot do (Vision blocks
-  UDP/443, XUDP datagram limits close the QUIC transport) —
-  the tunnel then dies with "use of closed network
-  connection". An explicit `network:` in a YAML node is
-  respected; plain (non-chain) conversion keeps the QUIC
-  default.
+  (CONNECT-IP over HTTP/2, TCP through the entry hop). An
+  explicit `network:` in a YAML node is respected; plain
+  (non-chain) conversion keeps the QUIC default.
 - WireGuard nodes can sit in either chain tier: Mihomo chains via
   `dialer-proxy`, sing-box via endpoint `detour`, Surge via
-  `underlying-proxy`, Loon via its Chain policy. The front hop
-  must carry UDP for the WireGuard handshake.
+  `underlying-proxy`, Loon via its Chain policy.
+- Chain groups mirror AngelaMihomo: 默认代理 first, then the
+  visible 链式落地 and 链式入口 select groups (each defaults
+  to its hidden auto subgroup, with the tier's nodes manually
+  selectable), policy groups after, region groups last. Exit
+  nodes dial through the 链式入口 group (`dialer-proxy` /
+  `detour`; Surge `underlying-proxy`, Loon Chain, Quantumult X
+  `via-server`).
 - Quantumult X has no WireGuard/MASQUE syntax; such nodes are
   skipped there (with a comment in the output) rather than
   emitted as broken lines.

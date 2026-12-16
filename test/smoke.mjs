@@ -264,6 +264,12 @@ let code = null;
   check("sing-box chain has exit group", body.includes("链式落地"));
   check("sing-box chain exit detours via entry group",
     body.includes('"detour": "链式入口"'));
+  const sbTags = (JSON.parse(body).outbounds || []).map((o) => o.tag);
+  check("sing-box chain group order default/landing/entry",
+    JSON.stringify(sbTags.slice(0, 5)) === JSON.stringify(
+      ["默认代理", "链式落地", "链式落地-自动选择",
+       "链式入口", "链式入口-自动选择"]),
+    sbTags.slice(0, 8).join(" | "));
   check("rule URLs use the request origin",
     body.includes(BASE + "/rules/"));
 }
@@ -388,6 +394,15 @@ let code = null;
     byName["自动选择"]?.interval === 600 &&
     byName["自动选择"]?.tolerance === 50 &&
     byName["自动选择"]?.hidden === true);
+  check("chain clash entry group visible, auto subgroup hidden, order",
+    byName["链式入口"]?.type === "select" &&
+    byName["链式入口"]?.hidden !== true &&
+    byName["链式入口"]?.proxies?.[0] === "链式入口-自动选择" &&
+    byName["链式入口-自动选择"]?.hidden === true &&
+    JSON.stringify(groups.slice(0, 5).map((g) => g.name)) ===
+      JSON.stringify(["默认代理", "链式落地", "链式落地-自动选择",
+        "链式入口", "链式入口-自动选择"]),
+    JSON.stringify(byName["链式入口"]));
   check("chain clash GLOBAL offers default/chain/region pair",
     byName["GLOBAL"]?.proxies?.includes("默认代理") &&
     byName["GLOBAL"]?.proxies?.includes("链式落地") &&
