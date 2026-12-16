@@ -1369,13 +1369,14 @@ let code = null;
     !clash.includes("network: h2"));
 }
 
-// ------------------------------------------ true-chain alignment + NAT64
+// ------------------------------------------ true-chain alignment
 // Chain policy groups preselect 默认代理 (region preselection
 // would bypass the landing), remote tools default to direct
 // with no 链式落地 injected, entry nodes lose source
 // dialer-proxy, exit nodes lose source ip-version, sing-box
-// carries no ip_version reject, and a pure-IPv6 WireGuard chain
-// exit (only then) gains the NAT64 segment in both formats.
+// carries no ip_version reject, and no public DNS64/NAT64
+// segment is injected for a pure-IPv6 exit -- the exit node's
+// own NAT64 fields are preserved exactly as provided.
 {
   const enc = encodeURIComponent;
   const yamlMod = await import("js-yaml");
@@ -1403,7 +1404,9 @@ let code = null;
     ...wgNode("wg-allowed6", [
       "    ip: 10.0.0.9", "    ipv6: 2001:db8::9",
       "    ip-version: ipv6",
-      "    allowed-ips: ['::/0']",
+      "    remote-dns-resolve: true",
+      "    dns: ['2001:db8::6464']",
+      "    allowed-ips: ['::/0', '64:ff9b::/96']",
     ]),
     // pure via address only (no allowed-ips given)
     ...wgNode("wg-addr6", ["    ipv6: 2001:db8::2"]),
@@ -1434,12 +1437,16 @@ let code = null;
     JSON.stringify(Object.keys(cprox)));
   check("nat64 clash direct specials keep ip-version variants",
     cprox["🇨🇳 直连 | 仅IPv6"]?.["ip-version"] === "ipv6");
-  check("nat64 clash pure-v6 WG exits get DNS64 segment",
-    ["⛓/ wg-allowed6", "⛓/ wg-addr6"].every((n) =>
-      cprox[n]?.["remote-dns-resolve"] === true &&
-      JSON.stringify(cprox[n]?.dns) === JSON.stringify(DNS64) &&
-      cprox[n]?.["allowed-ips"]?.includes("::/0") &&
-      cprox[n]?.["allowed-ips"]?.includes("64:ff9b::/96")),
+  check("nat64 clash own NAT64 fields preserved, none injected",
+    cprox["⛓/ wg-allowed6"]?.["remote-dns-resolve"] === true &&
+    JSON.stringify(cprox["⛓/ wg-allowed6"]?.dns) ===
+      JSON.stringify(["2001:db8::6464"]) &&
+    JSON.stringify(cprox["⛓/ wg-allowed6"]?.["allowed-ips"]) ===
+      JSON.stringify(["::/0", "64:ff9b::/96"]) &&
+    !cprox["⛓/ wg-addr6"]?.dns &&
+    !cprox["⛓/ wg-addr6"]?.["remote-dns-resolve"] &&
+    !(cprox["⛓/ wg-addr6"]?.["allowed-ips"] || [])
+      .includes("64:ff9b::/96"),
     JSON.stringify([cprox["⛓/ wg-allowed6"], cprox["⛓/ wg-addr6"]]));
   check("nat64 clash dual-stack WG + plain exit get no segment",
     !cprox["⛓/ wg-dual"]?.dns &&
@@ -1448,10 +1455,9 @@ let code = null;
     !cprox["⛓/ plain-exit"]?.["remote-dns-resolve"],
     JSON.stringify(cprox["⛓/ wg-dual"]));
   const natRule = "IP-CIDR6,64:ff9b::/96,链式落地,no-resolve";
-  check("nat64 clash head rule before direct rules",
-    cdoc.rules?.[0] === natRule &&
-    cdoc.rules.indexOf(natRule) <
-      cdoc.rules.findIndex((r) => String(r).endsWith(",直连")),
+  check("nat64 clash no public NAT64 rule injected",
+    !cdoc.rules?.includes(natRule) &&
+    !(cdoc.rules || []).some((r) => String(r).includes("64:ff9b")),
     (cdoc.rules || []).slice(0, 4).join(" | "));
   check("nat64 clash DNS64 never in global nameservers",
     !DNS64.some((a) => JSON.stringify(cdoc.dns || {}).includes(a)),
@@ -1474,10 +1480,13 @@ let code = null;
     (sdoc.outbounds || []).map((x) => [x.tag, x]));
   const sservers = Object.fromEntries(
     (sdoc.dns?.servers || []).map((x) => [x.tag, x]));
-  check("nat64 sing-box pure-v6 endpoints gain prefix, dual not",
-    ["⛓/ wg-allowed6", "⛓/ wg-addr6"].every((n) =>
-      eps[n]?.peers?.[0]?.allowed_ips?.includes("64:ff9b::/96") &&
-      eps[n]?.detour === "链式入口") &&
+  check("nat64 sing-box own prefix kept, none injected",
+    eps["⛓/ wg-allowed6"]?.peers?.[0]?.allowed_ips
+      ?.includes("64:ff9b::/96") &&
+    eps["⛓/ wg-allowed6"]?.detour === "链式入口" &&
+    !eps["⛓/ wg-addr6"]?.peers?.[0]?.allowed_ips
+      ?.includes("64:ff9b::/96") &&
+    eps["⛓/ wg-addr6"]?.detour === "链式入口" &&
     !eps["⛓/ wg-dual"]?.peers?.[0]?.allowed_ips
       ?.includes("64:ff9b::/96"),
     JSON.stringify(sdoc.endpoints));
@@ -1485,33 +1494,19 @@ let code = null;
     JSON.stringify(eps["⛓/ wg-addr6"]?.address) ===
       JSON.stringify(["2001:db8::2/128"]),
     JSON.stringify(eps["⛓/ wg-addr6"]?.address));
-  check("nat64 sing-box dns-nat64 server detours via first WG exit",
-    sservers["dns-nat64"]?.type === "udp" &&
-    sservers["dns-nat64"]?.server === DNS64[0] &&
-    sservers["dns-nat64"]?.detour === "⛓/ wg-allowed6" &&
-    (sdoc.dns?.servers || [])
-      .filter((x) => x.tag === "dns-nat64").length === 1 &&
-    !sservers["dns64-nat64"] &&
+  check("nat64 sing-box no dns-nat64 server injected",
+    !sservers["dns-nat64"] &&
+    !DNS64.some((a) => JSON.stringify(sdoc.dns || {}).includes(a)) &&
     sdoc.dns?.final === "dns-remote" &&
     !sservers["dns-remote6"],
     JSON.stringify(sdoc.dns));
   const sdnsRules = sdoc.dns?.rules || [];
-  const cnAaaaIdx = sdnsRules.findIndex((r) =>
-    r.server === "dns-cn6" && (r.query_type || []).includes("AAAA"));
-  const natDnsIdx = sdnsRules.findIndex((r) => r.server === "dns-nat64");
-  const fakeipIdx = sdnsRules.findIndex((r) => r.server === "dns-fakeip");
-  check("nat64 sing-box AAAA rule after CN AAAA, before fakeip",
-    natDnsIdx === cnAaaaIdx + 1 && natDnsIdx < fakeipIdx &&
-    JSON.stringify(sdnsRules[natDnsIdx]?.query_type) ===
-      JSON.stringify(["AAAA"]),
+  check("nat64 sing-box no AAAA dns-nat64 rule injected",
+    !sdnsRules.some((r) => r.server === "dns-nat64"),
     JSON.stringify(sdnsRules));
   const srules = sdoc.route?.rules || [];
-  const natIdx = srules.findIndex((r) =>
-    (r.ip_cidr || []).includes("64:ff9b::/96"));
-  check("nat64 sing-box head route rule before direct rules",
-    natIdx >= 0 && srules[natIdx]?.outbound === "链式落地" &&
-    natIdx < srules.findIndex((r) => r.ip_is_private) &&
-    natIdx < srules.findIndex((r) => r.outbound === "直连"),
+  check("nat64 sing-box no public NAT64 route rule injected",
+    !srules.some((r) => (r.ip_cidr || []).includes("64:ff9b::/96")),
     JSON.stringify(srules.slice(0, 8)));
   check("align sing-box no ip_version reject rule",
     !srules.some((r) => r.ip_version === 6 &&
@@ -1523,7 +1518,7 @@ let code = null;
   check("align sing-box entry carries no detour",
     stags["entry-a"] && !("detour" in stags["entry-a"]));
 
-  // dual-stack-only exit: no NAT64 segment in either format
+  // dual-stack-only exit: no public NAT64 in either format
   const dualYaml = ["proxies:", ...wgNode("wg-dual", [
     "    ip: 10.0.0.2", "    ipv6: 2001:db8::3",
     "    allowed-ips: ['0.0.0.0/0', '::/0']",
@@ -1545,7 +1540,7 @@ let code = null;
       (r.ip_cidr || []).includes("64:ff9b::/96")) &&
     !(dsdoc.route?.rules || []).some((r) => r.ip_version === 6));
 
-  // plain conversion of a pure-IPv6 WG node: no NAT64 segment
+  // plain conversion of a pure-IPv6 WG node: no public NAT64
   const pureYaml = ["proxies:", ...wgNode("wg-addr6", [
     "    ipv6: 2001:db8::2", "    allowed-ips: ['::/0']",
   ])].join("\n");
@@ -1563,7 +1558,7 @@ let code = null;
     psdoc.dns?.final === "dns-remote" &&
     !(psdoc.route?.rules || []).some((r) => r.ip_version === 6));
 
-  // non-WG pure-IPv6 exit (MASQUE): no NAT64 segment
+  // non-WG pure-IPv6 exit (MASQUE): no public NAT64
   const masqueYaml = [
     "proxies:",
     "  - name: masque-v6",

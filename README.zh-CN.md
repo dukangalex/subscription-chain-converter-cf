@@ -200,33 +200,14 @@ sing-box JSON（含 WireGuard `endpoints`）、整块 WireGuard `.conf`
   节点可手动选），策略组居中，地区组最后。出口节点经链式
   入口组拨号（`dialer-proxy` / `detour`；Surge
   `underlying-proxy`、Loon Chain、Quantumult X `via-server`）。
-- **真链式与纯 IPv6 WireGuard 出口的 NAT64。** 链式流量全程
-  入口到出口，IPv4 目标绝不绕入口。仅当链式出口是纯 IPv6 的
-  WireGuard 节点时（接口地址只有 IPv6，或 `allowed-ips` 只含
-  IPv6 路由；双栈 WireGuard 出口永不触发），产物才带 NAT64
-  段，让 IPv4 目标在出口侧翻译：Mihomo 里该出口节点带
-  `remote-dns-resolve: true`，`dns` 列表放公共 DNS64 解析器
-  （`2001:4860:4860::6464`、`2606:4700:4700::64`、
-  `2001:4860:4860::64`、`2606:4700:4700::6400`，Google 与
-  Cloudflare，在隧道内竞速，绝不进全局 nameserver 列表），
-  `allowed-ips` 追加 `64:ff9b::/96`，规则头部、一切直连类
-  规则之前插入 `IP-CIDR6,64:ff9b::/96,链式落地,no-resolve`；
-  sing-box 里新增单个 `dns-nat64` UDP DNS 服务器（Google
-  DNS64 `2001:4860:4860::6464`，detour 指向该 WireGuard
-  endpoint，多个纯 IPv6 出口时指向首个、仍只建一个），并在
-  CN AAAA 规则（`geosite-cn` AAAA 指 `dns-cn6`）之后、fakeip
-  规则之前插入一条指向它的 AAAA DNS 规则，DNS `final` 不改；
-  endpoint 各 peer 的 `allowed_ips` 追加 `64:ff9b::/96`，
-  route 规则头部同样在直连类之前把该前缀指到链式落地。能力显式、不静默：流量
-  经第三方 NAT64 网关翻译，网关能看到连接元数据（目标 IP、
-  端口、时序），DNS 查询发往上述 Google / Cloudflare 公共
-  DNS64。关闭方法：删产物中该节点的 `dns` /
-  `remote-dns-resolve`（sing-box 里删 `dns-nat64` 服务器与其
-  AAAA DNS 规则）与 `64:ff9b::/96` 规则和
-  `allowed-ips` 条目，或出口换双栈 WireGuard。非 WireGuard
-  的纯 IPv6 出口（MASQUE、普通节点）没有 NAT64 配置位：
-  IPv4 目标经它不通，且不回落入口。IP 字面量 IPv4 目标
-  DNS64 管不了，经纯 IPv6 出口同样不通。
+- **真链式，不带公共 NAT64。** 链式流量全程入口到出口，
+  IPv4 目标绝不绕入口。产物不注入公共 DNS64/NAT64 段：
+  纯 IPv6 出口接 IPv4 目标只靠出口自带的 NAT64，节点自身
+  的 NAT64 字段（`dns`、`remote-dns-resolve`、
+  `allowed-ips` / `allowed_ips` 里的 `64:ff9b::/96` 等）
+  原样保留、不删除不改写。出口没有自有 NAT64 时，纯
+  IPv6 出口的 IPv4 就不通——fail-closed，绝不回落入口。
+  IP 字面量 IPv4 目标经纯 IPv6 出口同样不通。
 - **Loon / V2Ray 链式边界。** Loon 只有选中 `⛓ 链式代理`
   Chain 策略时才是真链式；单独选链式落地或某个出口节点会
   绕过入口、直连出口。V2Ray 分享链接没有链式概念：链式请求
