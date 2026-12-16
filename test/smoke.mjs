@@ -1311,6 +1311,48 @@ let code = null;
     (await masqueSb.text()).includes("MASQUE"));
 }
 
+// Single pasted Clash YAML node (no proxies: wrapper) converts too,
+// fields preserved; Surge/Loon render WG without a false skip note.
+{
+  const enc = encodeURIComponent;
+  const single = [
+    'dns: ["1.1.1.1", "1.0.0.1"]',
+    'ip: "172.16.0.2"',
+    'ipv6: "2606:4700:110::2"',
+    "mtu: 1280",
+    "name: WARP-single",
+    "port: 2408",
+    'private-key: "YJ3kQ2mF0aGVyLWtleS1mb3ItdGVzdGluZy1vbmx5MDA="',
+    'public-key: "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo="',
+    "remote-dns-resolve: true",
+    "reserved: [11, 22, 33]",
+    'server: "162.159.192.4"',
+    "type: wireguard",
+    "udp: true",
+  ].join("\n");
+  const clash = await (await call(
+    `/conv?target=clash&url=${enc(single)}`)).text();
+  check("single yaml wg node to clash, fields preserved",
+    clash.includes("name: WARP-single") &&
+    clash.includes("remote-dns-resolve: true") &&
+    clash.includes("1.1.1.1") && clash.includes("mtu: 1280"));
+  const sb = JSON.parse(await (await call(
+    `/conv?target=singbox&url=${enc(single)}`)).text());
+  check("single yaml wg node to sing-box endpoint",
+    sb.endpoints?.[0]?.address?.includes("172.16.0.2/32") &&
+    sb.endpoints[0].peers[0].reserved.join(",") === "11,22,33");
+  const surge = await (await call(
+    `/sub?target=surge&url=${enc(single)}`)).text();
+  check("single yaml wg surge renders, no false skip note",
+    surge.includes("[WireGuard ") && !surge.includes("已跳过"));
+  const chain = await (await call(
+    `/chain?target=clash&entry=${enc(ENTRY)}&exit=${enc(single)}`))
+    .text();
+  check("single yaml wg node as chain exit",
+    chain.includes("⛓/ WARP-single") &&
+    chain.includes("dialer-proxy: 链式入口"));
+}
+
 // WARP MASQUE account JSON -> Mihomo masque node (synthetic keys)
 {
   const enc = encodeURIComponent;

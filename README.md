@@ -175,8 +175,9 @@ Open the Worker root in a browser — no setup beyond deploying:
 
 Input forms: share links, subscription URLs, base64 blocks, whole
 Clash YAML, whole sing-box JSON (including WireGuard `endpoints`),
-and whole WireGuard `.conf` files (wg-quick / wgcf WARP profiles),
-mixed freely line by line.
+whole WireGuard `.conf` files (wg-quick / wgcf WARP profiles), and a
+single pasted Clash YAML node without the `proxies:` wrapper (e.g. one
+WireGuard node copied out of a Mihomo config), mixed freely.
 
 | Protocol | Mihomo | sing-box | Surge | Loon | Quantumult X | V2Ray links |
 |---|---|---|---|---|---|---|

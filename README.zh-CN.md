@@ -153,7 +153,9 @@ Workers 部署不受影响——它们保留原生的定时触发器。
 
 输入形态：分享链接、订阅地址、base64 整块、整块 Clash YAML、整块
 sing-box JSON（含 WireGuard `endpoints`）、整块 WireGuard `.conf`
-（wg-quick / wgcf 的 WARP 配置），可逐行任意混填。
+（wg-quick / wgcf 的 WARP 配置），以及不带 `proxies:` 头的单个
+Clash YAML 节点（如从 Mihomo 配置里复制出的一个 WireGuard 节点），
+可任意混填。
 
 | 协议 | Mihomo | sing-box | Surge | Loon | Quantumult X | V2Ray 链接 |
 |---|---|---|---|---|---|---|
