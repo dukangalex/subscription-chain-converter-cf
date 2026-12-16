@@ -5166,10 +5166,6 @@ var skeleton_singbox_default = {
         outbound: "direct"
       },
       {
-        ip_version: 6,
-        action: "reject"
-      },
-      {
         ip_is_private: true,
         outbound: "\u76F4\u8FDE"
       },
@@ -5909,13 +5905,6 @@ var skeleton_singbox_default = {
         server: "2400:3200::1",
         server_port: 53,
         detour: "direct"
-      },
-      {
-        type: "tcp",
-        tag: "dns-remote6",
-        server: "2606:4700:4700::1111",
-        server_port: 53,
-        detour: "\u9ED8\u8BA4\u4EE3\u7406"
       }
     ],
     rules: [
@@ -6939,10 +6928,11 @@ footer a{color:#5eead4}
 <button class="go" id="goC" data-s="idle" onclick="genC()"><span class="go-l">\u751F\u6210\u94FE\u5F0F\u8BA2\u9605\u94FE\u63A5</span><i class="go-sp" aria-hidden="true"></i><svg class="go-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.5 4.5 8.5-9.5"/></svg><i class="go-ring" aria-hidden="true"></i></button>
 <div class="err" id="errC"></div>
 <div class="out" id="outC"></div>
+<p class="note">\u94FE\u5F0F\u8FB9\u754C\uFF1A\u6D41\u91CF\u5168\u7A0B\u5165\u53E3\u5230\u51FA\u53E3\uFF0CIPv4 \u4E0D\u7ED5\u5165\u53E3\u3002\u51FA\u53E3\u662F\u7EAF IPv6 \u7684 WireGuard \u65F6\uFF0C\u4EA7\u7269\u81EA\u52A8\u5E26 NAT64 \u6BB5\uFF08\u4EC5\u6B64\u60C5\u5F62\u51FA\u73B0\uFF09\uFF1A\u57DF\u540D\u7ECF Google / Cloudflare \u516C\u5171 DNS64 \u5408\u6210 64:ff9b::/96 \u5730\u5740\uFF0C\u518D\u7ECF\u7B2C\u4E09\u65B9 NAT64 \u7F51\u5173\u7FFB\u8BD1\uFF0C\u7F51\u5173\u80FD\u770B\u5230\u8FDE\u63A5\u5143\u6570\u636E\uFF08\u76EE\u6807 IP\u3001\u7AEF\u53E3\u3001\u65F6\u5E8F\uFF09\uFF0CDNS \u67E5\u8BE2\u4E5F\u4F1A\u53D1\u5F80\u4E0A\u8FF0\u516C\u5171 DNS64\uFF1B\u4E0D\u60F3\u7528\u5C31\u5220\u4EA7\u7269\u91CC\u8BE5\u8282\u70B9\u7684 dns / remote-dns-resolve \u4E0E 64:ff9b::/96 \u89C4\u5219\u548C allowed-ips\uFF0C\u6216\u628A\u51FA\u53E3\u6362\u6210\u53CC\u6808 WireGuard\u3002\u975E WireGuard \u7684\u7EAF IPv6 \u51FA\u53E3\uFF08MASQUE\u3001\u666E\u901A\u8282\u70B9\uFF09\u6CA1\u6709 NAT64 \u914D\u7F6E\u4F4D\uFF0CIPv4 \u76EE\u6807\u4E0D\u901A\u4E14\u4E0D\u56DE\u843D\u5165\u53E3\uFF1BIP \u5B57\u9762\u91CF IPv4 \u76EE\u6807 DNS64 \u7BA1\u4E0D\u4E86\uFF0C\u540C\u6837\u4E0D\u901A\u3002Loon \u53EA\u6709\u9009\u4E2D \u26D3 \u94FE\u5F0F\u4EE3\u7406\u65F6\u624D\u662F\u771F\u94FE\u5F0F\uFF0C\u5355\u72EC\u9009\u94FE\u5F0F\u843D\u5730\u6216\u51FA\u53E3\u8282\u70B9\u4F1A\u7ED5\u8FC7\u5165\u53E3\u76F4\u8FDE\u51FA\u53E3\uFF1BV2Ray \u5206\u4EAB\u94FE\u63A5\u6CA1\u6709\u94FE\u5F0F\u6982\u5FF5\uFF0C\u94FE\u5F0F\u8BF7\u6C42\u964D\u7EA7\u4E3A\u53EA\u53D1\u51FA\u53E3\u8282\u70B9\u94FE\u63A5\uFF0C\u5165\u53E3\u88AB\u4E22\u5F03\u3002</p>
 <p class="note">\u751F\u6210\u7684\u94FE\u63A5\u53EF\u76F4\u63A5\u5F53\u8BA2\u9605\u5730\u5740\u586B\u8FDB\u5BA2\u6237\u7AEF\uFF0C\u6BCF\u6B21\u66F4\u65B0\u90FD\u4F1A\u91CD\u65B0\u6309\u5165\u53E3\u5230\u51FA\u53E3\u4E32\u597D\u3002\u77ED\u94FE\u91CC\u7684\u5B57\u6BCD\u4EE3\u8868\u683C\u5F0F\uFF1A/m/ Mihomo\u3001/s/ sing-box\u3001/v/ V2Ray\u3001/g/ Surge\u3001/l/ Loon\u3001/q/ Quantumult X\uFF0C\u540C\u4E00\u4E2A\u7801\u6539\u5B57\u6BCD\u5C31\u80FD\u5207\u6362\u683C\u5F0F\uFF0C\u4E0D\u7528\u91CD\u65B0\u751F\u6210\uFF1B/c/ \u662F\u81EA\u9002\u5E94\u94FE\u63A5\uFF1A\u6309\u6765\u53D6\u8BA2\u9605\u7684\u5BA2\u6237\u7AEF\u81EA\u52A8\u51FA\u5BF9\u5E94\u683C\u5F0F\uFF0C\u8BA4\u4E0D\u51FA\u65F6\u6309\u751F\u6210\u65F6\u9009\u7684\u683C\u5F0F\u51FA\u3002</p>
 </div>
 
-<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.35 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
+<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.36 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -7179,7 +7169,7 @@ function attemptC(force){
 // file with the one built into this page; prompt only when newer.
 // The result is cached for a day; dismissing hides that version.
 (function(){
-  var CURVER="1.1.35";
+  var CURVER="1.1.36";
   var REPO="https://github.com/dukangalex/subscription-chain-converter-cf";
   var KEY="conv_update_check";
   function ver(s){return String(s||"").trim().replace(/^v/,"").split(".").map(function(x){return parseInt(x,10)||0})}
@@ -7250,7 +7240,7 @@ function attemptC(force){
 </body>
 </html>
 `;
-var VERSION = "1.1.35";
+var VERSION = "1.1.36";
 var lastAutoFill = 0;
 var _enc = new TextEncoder();
 var _dec = new TextDecoder();
@@ -7549,7 +7539,10 @@ function wgPeersOf(node) {
     const psk = pr["pre-shared-key"] || pr.presharedkey;
     if (psk) peer["pre-shared-key"] = psk;
     const allowed = pr["allowed-ips"] || node["allowed-ips"];
-    peer["allowed-ips"] = Array.isArray(allowed) && allowed.length ? allowed.map(String) : ["0.0.0.0/0", ...node.ipv6 ? ["::/0"] : []];
+    peer["allowed-ips"] = Array.isArray(allowed) && allowed.length ? allowed.map(String) : [
+      ...node.ip || !node.ipv6 ? ["0.0.0.0/0"] : [],
+      ...node.ipv6 ? ["::/0"] : []
+    ];
     const res = wgReserved(pr.reserved ?? node.reserved);
     if (res) peer.reserved = res;
     const ka = intOr(pr["persistent-keepalive"] ?? node["persistent-keepalive"], 0);
@@ -8401,9 +8394,13 @@ function sbEmit(node) {
     const ep = {
       type: "wireguard",
       tag: String(node.name || t),
+      // An IPv6-only node keeps an IPv6-only address list: the
+      // 172.16.0.2/32 fallback is only for nodes with no address
+      // at all, never invented next to a real IPv6 address.
       address: node._addresses && node._addresses.length ? node._addresses : [
-        node.ip ? `${node.ip}/32` : "172.16.0.2/32",
-        ...node.ipv6 ? [`${node.ipv6}/128`] : []
+        ...node.ip ? [`${node.ip}/32`] : [],
+        ...node.ipv6 ? [`${node.ipv6}/128`] : [],
+        ...!node.ip && !node.ipv6 ? ["172.16.0.2/32"] : []
       ],
       private_key: node["private-key"] || "",
       peers: wgPeersOf(node).map((pr) => {
@@ -9473,15 +9470,86 @@ function sbLeafFix(o) {
   if (o.name && o.name !== o.tag) delete o.name;
   return o;
 }
+var NAT64_PREFIX = "64:ff9b::/96";
+var DNS64_RESOLVERS = [
+  "2001:4860:4860::6464",
+  "2606:4700:4700::64",
+  "2001:4860:4860::64",
+  "2606:4700:4700::6400"
+];
+var CHAIN_POLICY_GROUPS = [
+  "Claude",
+  "AI",
+  "EHentai",
+  "TikTok",
+  "Crypto"
+];
+function pureV6Wg(hasV4Addr, hasV6Addr, allowed) {
+  if (!hasV4Addr && hasV6Addr) return true;
+  const list = (allowed || []).map(String);
+  return list.length > 0 && list.some((a) => a.includes(":")) && !list.some((a) => !a.includes(":"));
+}
+function clashPureV6Wg(node) {
+  if (String(node.type || "").toLowerCase() !== "wireguard") {
+    return false;
+  }
+  const allowed = [...Array.isArray(node["allowed-ips"]) ? node["allowed-ips"] : []];
+  for (const pr of node.peers || []) {
+    if (Array.isArray(pr["allowed-ips"])) {
+      allowed.push(...pr["allowed-ips"]);
+    }
+  }
+  return pureV6Wg(!!node.ip, !!node.ipv6, allowed);
+}
+function sbPureV6Wg(ep) {
+  if (ep.type !== "wireguard") return false;
+  const addr = (ep.address || []).map(String);
+  const allowed = [];
+  for (const pr of ep.peers || []) {
+    if (Array.isArray(pr.allowed_ips)) allowed.push(...pr.allowed_ips);
+  }
+  return pureV6Wg(
+    addr.some((a) => !a.includes(":")),
+    addr.some((a) => a.includes(":")),
+    allowed
+  );
+}
+function withNat64Prefix(list) {
+  const out = Array.isArray(list) ? [...list] : [];
+  if (!out.includes(NAT64_PREFIX)) out.push(NAT64_PREFIX);
+  return out;
+}
 function ownClashChain(eprox, xprox, origin) {
   const sk = materialize(skeleton_clash_default, origin);
   const [en, xn] = dedupeChainNames(
     eprox.map((p) => p.name),
     xprox.map((p) => p.name)
   );
-  const entries = eprox.map((p, i) => ({ ...p, name: en[i] }));
+  const entries = eprox.map((p, i) => {
+    const e = { ...p, name: en[i] };
+    delete e["dialer-proxy"];
+    return e;
+  });
+  let nat64 = false;
   const exits = xprox.map((p, i) => {
     const x = { ...p, name: xn[i], "dialer-proxy": ENTRY_AUTO };
+    delete x["ip-version"];
+    if (Array.isArray(x.peers)) {
+      x.peers = x.peers.map((pr) => ({ ...pr }));
+    }
+    if (clashPureV6Wg(x)) {
+      nat64 = true;
+      x["remote-dns-resolve"] = true;
+      x.dns = [...DNS64_RESOLVERS];
+      if (Array.isArray(x["allowed-ips"]) || !x.peers?.length) {
+        x["allowed-ips"] = withNat64Prefix(
+          Array.isArray(x["allowed-ips"]) ? x["allowed-ips"] : ["::/0"]
+        );
+      }
+      for (const pr of x.peers || []) {
+        pr["allowed-ips"] = withNat64Prefix(pr["allowed-ips"]);
+      }
+    }
     if (String(x.type || "").toLowerCase() === "masque" && !x.network) {
       x.network = "h2";
     }
@@ -9489,8 +9557,15 @@ function ownClashChain(eprox, xprox, origin) {
   });
   const specials = (sk.proxies || []).filter((x) => x !== "@NODES@");
   sk.proxies = [...entries, ...exits, ...specials];
+  if (nat64 && Array.isArray(sk.rules)) {
+    const rule = `IP-CIDR6,${NAT64_PREFIX},${EXIT_AUTO},no-resolve`;
+    if (!sk.rules.includes(rule)) sk.rules = [rule, ...sk.rules];
+  }
   for (const g of sk["proxy-groups"] || []) {
     g.proxies = fillMembers(g.proxies, en, xn);
+    if (CHAIN_POLICY_GROUPS.includes(g.name)) {
+      g["default-selected"] = "\u9ED8\u8BA4\u4EE3\u7406";
+    }
   }
   const plan = regionPlan(en);
   const regionGroups = [];
@@ -9641,6 +9716,46 @@ function ownSingboxChain(enodes, xnodes, origin) {
   }
   chainGroupOrder(out, "tag");
   sk.outbounds = out;
+  const pureExits = exits.filter(sbPureV6Wg);
+  if (pureExits.length) {
+    for (const ep of pureExits) {
+      for (const pr of ep.peers || []) {
+        pr.allowed_ips = withNat64Prefix(pr.allowed_ips);
+      }
+    }
+    const dns = sk.dns || (sk.dns = {});
+    const servers = dns.servers || (dns.servers = []);
+    if (!servers.some((s) => isObj(s) && s.tag === "dns-nat64")) {
+      servers.push({
+        type: "udp",
+        tag: "dns-nat64",
+        server: DNS64_RESOLVERS[0],
+        server_port: 53,
+        detour: pureExits[0].tag
+      });
+    }
+    const dnsRules = dns.rules || (dns.rules = []);
+    if (!dnsRules.some((r) => isObj(r) && r.server === "dns-nat64")) {
+      const cnAaaa = dnsRules.findIndex((r) => isObj(r) && r.server === "dns-cn6" && (r.query_type || []).includes("AAAA"));
+      const fakeip = dnsRules.findIndex((r) => isObj(r) && r.server === "dns-fakeip");
+      const at = cnAaaa >= 0 ? cnAaaa + 1 : fakeip >= 0 ? fakeip : dnsRules.length;
+      dnsRules.splice(
+        at,
+        0,
+        { query_type: ["AAAA"], server: "dns-nat64" }
+      );
+    }
+    const route = sk.route || (sk.route = {});
+    const rules = route.rules || (route.rules = []);
+    if (!rules.some((r) => isObj(r) && (r.ip_cidr || []).includes(NAT64_PREFIX))) {
+      const at = rules.findIndex((r) => isObj(r) && (r.ip_is_private || r.outbound === "\u76F4\u8FDE"));
+      rules.splice(
+        at >= 0 ? at : 0,
+        0,
+        { ip_cidr: [NAT64_PREFIX], outbound: EXIT_AUTO }
+      );
+    }
+  }
   return [JSON.stringify(sk, null, 2), "application/json; charset=utf-8"];
 }
 function echQueryNames(cfg) {
@@ -9804,6 +9919,9 @@ function markChainGroupsClash(cfg) {
         EXIT_AUTO,
         ...g.proxies.filter((m) => m !== EXIT_AUTO)
       ];
+    }
+    if (CHAIN_POLICY_GROUPS.includes(g.name)) {
+      g["default-selected"] = "\u9ED8\u8BA4\u4EE3\u7406";
     }
   }
   return cfg;

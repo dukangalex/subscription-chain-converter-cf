@@ -378,8 +378,7 @@
    "proxies": [
     "链式入口-自动选择",
     "@ENTRIES@"
-   ],
-   "hidden": true
+   ]
   },
   {
    "name": "链式入口-自动选择",

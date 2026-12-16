@@ -383,10 +383,6 @@
     "outbound": "direct"
    },
    {
-    "ip_version": 6,
-    "action": "reject"
-   },
-   {
     "ip_is_private": true,
     "outbound": "直连"
    },
@@ -1126,15 +1122,7 @@
     "server": "2400:3200::1",
     "server_port": 53,
     "detour": "direct"
-   },
-   {
-    "type": "tcp",
-    "tag": "dns-remote6",
-    "server": "2606:4700:4700::1111",
-    "server_port": 53,
-    "detour": "默认代理"
-   }
-  ],
+   }  ],
   "rules": [
    {
     "domain": [

@@ -231,6 +231,50 @@ Notes:
   nodes dial through the 链式入口 group (`dialer-proxy` /
   `detour`; Surge `underlying-proxy`, Loon Chain, Quantumult X
   `via-server`).
+- **True chain, and NAT64 for pure-IPv6 WireGuard exits.**
+  Chain traffic travels entry -> exit the whole way; IPv4
+  destinations never bypass the entry hop. When (and only
+  when) a chain exit is a pure-IPv6 WireGuard node -- IPv6-only
+  interface address, or `allowed-ips` carrying only IPv6
+  routes; a dual-stack WireGuard exit never triggers it -- the
+  output gains a NAT64 segment so IPv4-only destinations are
+  translated on the exit side: in Mihomo the exit node gets
+  `remote-dns-resolve: true`, a `dns` list of public DNS64
+  resolvers (`2001:4860:4860::6464`, `2606:4700:4700::64`,
+  `2001:4860:4860::64`, `2606:4700:4700::6400` -- Google and
+  Cloudflare, raced inside the tunnel, never in the global
+  nameserver lists), `64:ff9b::/96` appended to its
+  `allowed-ips`, and a head rule
+  `IP-CIDR6,64:ff9b::/96,链式落地,no-resolve` ahead of every
+  direct rule; in sing-box a single `dns-nat64` UDP DNS server
+  (Google DNS64 `2001:4860:4860::6464`, detoured through the
+  first such WireGuard endpoint when there are several) plus an
+  AAAA DNS rule pointing at it -- inserted after the CN AAAA
+  rule (`geosite-cn` AAAA -> `dns-cn6`) and before the fakeip
+  rule, with DNS `final` left unchanged -- `64:ff9b::/96`
+  appended to the endpoint peers' `allowed_ips`, and a head
+  route rule sending the prefix to 链式落地 ahead of every
+  direct rule. This is explicit, not
+  silent: traffic passes a third-party NAT64 gateway, which
+  can see connection metadata (destination IP/port, timing),
+  and DNS queries go to the Google/Cloudflare public DNS64
+  resolvers above. To turn it off, delete that node's
+  `dns` / `remote-dns-resolve` (in sing-box, the `dns-nat64`
+  server and its AAAA DNS rule) and the `64:ff9b::/96` rule and
+  `allowed-ips` entries from the generated config, or use a
+  dual-stack WireGuard exit instead. Non-WireGuard pure-IPv6
+  exits (MASQUE, plain nodes) have no NAT64 configuration
+  slot: IPv4 destinations are unreachable through them and
+  never fall back to the entry hop. Literal IPv4 address
+  destinations cannot be synthesized by DNS64 either and are
+  likewise unreachable through a pure-IPv6 exit.
+- **Loon / V2Ray chain boundaries.** Loon is a true chain only
+  while the `⛓ 链式代理` Chain policy is selected; selecting
+  链式落地 or an exit node on its own bypasses the entry hop
+  and connects straight to the exit. V2Ray share links have
+  no chaining concept at all: a chain request for V2Ray
+  degrades to the exit tier's plain link set, with the entry
+  hop dropped.
 - Quantumult X has no WireGuard/MASQUE syntax; such nodes are
   skipped there (with a comment in the output) rather than
   emitted as broken lines.
@@ -335,8 +379,9 @@ fits comfortably in the free tier.
   (AliDNS / DNSPod, v4+v6 DoH endpoints) are tagged `#DIRECT`,
   overseas resolvers (Cloudflare / Google, v4+v6) ride the main
   selector, with no fallback; sing-box runs `prefer_ipv4` with a
-  fake-ip `inet6_range` and dedicated `dns-cn6` / `dns-remote6`
-  servers. The ECH-dedicated `ech-dns` bootstrap stays IPv4.
+  fake-ip `inet6_range` and a dedicated `dns-cn6` server for
+  CN AAAA queries. IPv6 destinations are routed normally, not
+  rejected. The ECH-dedicated `ech-dns` bootstrap stays IPv4.
 - **ECH**: for ECH-carrying entries, the ECHConfigList is fetched
   from AliDNS DoH at generation time and inlined (PEM label
   `ECH CONFIGS`), with a dedicated `ech-dns` route as fallback.
