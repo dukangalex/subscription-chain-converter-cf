@@ -372,10 +372,6 @@
   "dst": "icons/Fcm.svg"
  },
  {
-  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/GitHub.svg",
-  "dst": "icons/GitHub.svg"
- },
- {
   "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Global.svg",
   "dst": "icons/Global.svg"
  },

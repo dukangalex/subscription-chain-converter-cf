@@ -1715,8 +1715,8 @@ let code = null;
   const skeletonIcons = [...new Set(
     JSON.stringify(skeletonClash)
       .match(/\/rules\/icons\/[A-Za-z]+\.svg/g) || [])];
-  check("audit manifest mirrors 30 icons, 112 entries total",
-    manifest.length === 112 && iconEntries.length === 30 &&
+  check("audit manifest mirrors 29 icons, 111 entries total",
+    manifest.length === 111 && iconEntries.length === 29 &&
     iconEntries.every((e) => e.dst.endsWith(".svg")) &&
     skeletonIcons.every((u) =>
       manifest.some((e) => e.dst === u.slice("/rules/".length))),
