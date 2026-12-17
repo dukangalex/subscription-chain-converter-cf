@@ -399,7 +399,7 @@ let code = null;
     JSON.stringify(byName["自动选择"]?.proxies) === JSON.stringify(
       ["🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2"]) &&
     byName["自动选择"]?.interval === 600 &&
-    byName["自动选择"]?.tolerance === 50 &&
+    byName["自动选择"]?.tolerance === 200 &&
     byName["自动选择"]?.hidden === true);
   check("chain clash entry group visible, auto subgroup hidden, order",
     byName["链式入口"]?.type === "select" &&
@@ -468,7 +468,7 @@ let code = null;
     JSON.stringify(tags["自动选择"]?.outbounds) === JSON.stringify(
       ["🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2"]) &&
     tags["自动选择"]?.interval === "10m" &&
-    tags["自动选择"]?.tolerance === 50);
+    tags["自动选择"]?.tolerance === 200);
   check("chain sing-box entry tags original, exits carry ⛓/ marker",
     !!tags["🇯🇵 日本 tokyo-1"] && !!tags["⛓/ 🇯🇵 日本 tokyo-1"] &&
     !(sbDoc.outbounds || []).some((o) =>
@@ -745,6 +745,11 @@ let code = null;
     groups[groups.length - 1]?.name === "新加坡-负载均衡" &&
     groups.findIndex((g) => g.name === "日本-自动选择") >
     groups.findIndex((g) => g.name === "直连"));
+  check("plain clash global auto tolerance 200, 600/lazy kept",
+    byName["自动选择"]?.tolerance === 200 &&
+    byName["自动选择"]?.interval === 600 &&
+    byName["自动选择"]?.lazy === true,
+    JSON.stringify(byName["自动选择"]));
   check("plain clash default = auto/regions only",
     JSON.stringify(byName["默认代理"]?.proxies) === JSON.stringify(
       ["自动选择", "日本", "新加坡"]) &&
@@ -795,6 +800,10 @@ let code = null;
     (doc2.outbounds || []).findIndex((o) => o.tag === "日本-自动选择") >
     (doc2.outbounds || []).findIndex((o) => o.tag === "漏网之鱼") &&
     (doc2.outbounds || []).at(-1)?.tag === "新加坡");
+  check("plain sing-box global auto tolerance 200, 10m kept",
+    tags["自动选择"]?.tolerance === 200 &&
+    tags["自动选择"]?.interval === "10m",
+    JSON.stringify(tags["自动选择"]));
   check("plain sing-box default = auto/regions, default auto",
     JSON.stringify(tags["默认代理"]?.outbounds) === JSON.stringify(
       ["自动选择", "日本", "新加坡"]) &&

@@ -115,7 +115,7 @@
    ],
    "url": "https://www.gstatic.com/generate_204",
    "interval": "10m",
-   "tolerance": 50,
+   "tolerance": 200,
    "idle_timeout": "30m",
    "interrupt_exist_connections": false
   },

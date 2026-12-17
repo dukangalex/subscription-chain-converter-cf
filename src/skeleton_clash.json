@@ -455,7 +455,7 @@
    "max-failed-times": 3,
    "empty-fallback": "REJECT",
    "type": "url-test",
-   "tolerance": 50,
+   "tolerance": 200,
    "exclude-type": "DIRECT",
    "hidden": true,
    "name": "自动选择",
