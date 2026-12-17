@@ -45,11 +45,12 @@ storage and fill the ids in).
    the mirror is empty, opening the page starts the fill in the
    background and the page shows a notice with a **Fill now**
    button if you want it done immediately (no token needed on
-   first run; the fill downloads the bundled manifest's official
-   rule files, 82 in total). Prefer the command line? The same
+   first run; the fill downloads the bundled manifest's files —
+   112 in total: 82 official rule files plus 30 group icons).
+   Prefer the command line? The same
    fill can be triggered with
    `curl -X POST https://<your-worker-domain>/admin/refresh`,
-   which returns a JSON status like `{"ok":82,"failed":[]}`.
+   which returns a JSON status like `{"ok":112,"failed":[]}`.
    From then on a daily Cron Trigger (04:35 CST) keeps the mirror
    current, and this endpoint requires a token (see below).
 4. Optional — set a refresh token for later manual refreshes:
@@ -277,7 +278,8 @@ Fresh one-click and `deploy.sh` deployments start on this tier
 automatically; nothing to configure. What each service holds:
 
 - **R2 — the rule mirror.** Object storage is the natural home
-  for 82 rule files including a ~16.5 MB `geoip.dat`: no KV
+  for the 112 mirrored files (82 rule files including a
+  ~16.5 MB `geoip.dat`, plus 30 group icons): no KV
   25 MB value ceiling to grow into, and reads/writes stop
   counting against the KV quotas. R2's free tier (10 GB storage,
   egress free) covers the mirror many times over.
@@ -316,7 +318,7 @@ sibling VPS repository:
 ## Free-tier feasibility
 
 KV free tier: 1 GB storage, 100k reads/day, 1k writes/day. On a
-KV-only deployment one full rule refresh writes ~83 keys (82
+KV-only deployment one full rule refresh writes ~113 keys (112
 files + status), well under a tenth of the daily write budget;
 the largest single value, `clash/geoip.dat` at about 16.5 MB,
 fits under the 25 MB KV value limit, and the whole mirror is
@@ -326,7 +328,7 @@ a single KV write for the status key, and D1 absorbs the link
 traffic (5M row reads / 100k row writes per day free).
 
 One caveat: the Workers **free plan allows 50 subrequests per
-invocation**, while a full refresh fetches 82 files. On the free
+invocation**, while a full refresh fetches 112 files. On the free
 plan a single refresh run therefore fills the mirror
 incrementally — entries that fail keep their previous copy and
 later runs (cron or manual) top them up. For a guaranteed
@@ -366,6 +368,17 @@ fits comfortably in the free tier.
   tokenless call only while the mirror has never been refreshed.
   The refresh downloads only the bundled manifest's official
   URLs; after the first success the token is always required.
+- **Update prompt**: the page fetches this repository's
+  `VERSION` file and compares it with the version built into
+  the page, showing a notice only when a newer release exists.
+  The check result is cached in the browser for 24 hours (no
+  repeat fetch inside that window), and the notice can be
+  dismissed — a dismissed version stays hidden.
+- **No embedded external UI**: generated clash configs carry
+  no `external-ui` / `external-ui-url` (the former zashboard
+  download was removed), and group icons are served from your
+  own deployment's mirror (`/rules/icons/…`), so a generated
+  config never points clients at a third-party download.
 
 ## Data flow
 
@@ -386,7 +399,7 @@ deploy.sh             one-command deploy + smoke test
 src/worker.js         the Worker (page, ingestion, builders, KV, HTTP)
 src/skeleton_clash.json    config skeleton (groups, rules, DNS)
 src/skeleton_singbox.json  config skeleton
-src/rules_manifest.json    the 82 official rule sources mirrored daily
+src/rules_manifest.json    the 112 mirrored sources (82 rule files + 30 icons)
 test/smoke.mjs        stubbed-KV/fetch test harness: node test/smoke.mjs
 ```
 
@@ -402,6 +415,14 @@ This project stands on the following third-party work:
   [sing-geoip](https://github.com/SagerNet/sing-geoip) for
   sing-box. The mirror exists so a deployment serves these files
   from its own storage, unchanged.
+- **MaxMind GeoLite2** — the mirrored `GeoLite2-ASN.mmdb`
+  ASN database is MaxMind's GeoLite2 data (via the MetaCubeX
+  mirror above); GeoLite2 is a trademark of MaxMind, Inc.
+- **HiClash icons** — the 30 group icons mirrored under
+  `icons/` come from the
+  [HiClash](https://github.com/dukangalex/HiClash) icon set
+  (`assets-v1`); they are re-served from your own deployment
+  unchanged.
 - **js-yaml** ([nodeca/js-yaml](https://github.com/nodeca/js-yaml))
   — the only runtime dependency, used for YAML parsing and
   generation.

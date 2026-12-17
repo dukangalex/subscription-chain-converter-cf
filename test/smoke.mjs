@@ -726,7 +726,7 @@ let code = null;
   check("plain clash region auto uses script test params",
     byName["日本-自动选择"]?.url ===
       "https://www.apple.com/library/test/success.html" &&
-    byName["日本-自动选择"]?.tolerance === 50);
+    byName["日本-自动选择"]?.tolerance === 200);
   check("plain clash has JP region select", !!byName["日本"]);
   check("plain clash has JP auto group", !!byName["日本-自动选择"]);
   check("plain clash has SG region pair", !!byName["新加坡"] && !!byName["新加坡-自动选择"]);
@@ -737,7 +737,7 @@ let code = null;
     byName["日本-负载均衡"]?.type === "load-balance" &&
     byName["日本-负载均衡"]?.hidden === true &&
     byName["日本-负载均衡"]?.interval === 600 &&
-    byName["日本-负载均衡"]?.tolerance === 50 &&
+    byName["日本-负载均衡"]?.tolerance === 200 &&
     JSON.stringify(byName["日本-负载均衡"]?.proxies) ===
       JSON.stringify(["🇯🇵 日本 tokyo-1", "🇯🇵 日本 tokyo-2"]),
     JSON.stringify(byName["日本"]?.proxies));
@@ -760,8 +760,10 @@ let code = null;
   check("plain clash policy = default/auto/regions",
     JSON.stringify(byName["GitHub"]?.proxies) === JSON.stringify(
       ["默认代理", "自动选择", "日本", "新加坡"]) &&
+    // D3: no US region in this subscription, so the skeleton's
+    // 美国 preselection is corrected to a real member.
     ["Claude", "AI", "EHentai"].every((n) =>
-      byName[n]?.["default-selected"] === "美国") &&
+      byName[n]?.["default-selected"] === "默认代理") &&
     ["TikTok", "Crypto"].every((n) =>
       byName[n]?.["default-selected"] === "日本"),
     JSON.stringify(byName["GitHub"]?.proxies));
@@ -1625,6 +1627,161 @@ let code = null;
     !mcdoc.rules?.includes(natRule) &&
     !(mcdoc.proxies || []).some((x) =>
       JSON.stringify(x.dns || []).includes("::6464")));
+}
+
+// ------------------------------------------ dual-repo audit batch 1
+// D2 GLOBAL carries no region load-balance member; D3 every
+// default-selected names a member; D4 chain sing-box TikTok /
+// Crypto default to 默认代理; D6 one region-group field template
+// (tolerance 200, own-origin icons) in plain and chain builds;
+// D9 KV short-link records carry created; group icons mirror
+// from the deployer's own origin; no external-ui / zashboard;
+// SS / CF name tokens never fabricate 南苏丹 / 中非共和国.
+{
+  const yamlMod = await import("js-yaml");
+  const yamlLoad = yamlMod.load || (yamlMod.default && yamlMod.default.load);
+  const node = (uuid, host, name) =>
+    `vless://${uuid}@${host}:443?security=none#` +
+    encodeURIComponent(name);
+  const plainNodes = [
+    node("a1111111-1111-1111-1111-111111111111", "hk1.example.com",
+      "SS 香港 01"),
+    node("a2222222-2222-2222-2222-222222222222", "us1.example.com",
+      "CF 美国 01"),
+    node("a3333333-3333-3333-3333-333333333333", "n1.example.com",
+      "SS node-02"),
+    node("a4444444-4444-4444-4444-444444444444", "n2.example.com",
+      "CF node-03"),
+    node("a5555555-5555-5555-5555-555555555555", "hk2.example.com",
+      "🇭🇰 香港 HK 04"),
+    node("a6666666-6666-6666-6666-666666666666", "us2.example.com",
+      "🇺🇸 美国 US 05"),
+  ].join("|");
+  const pr = await shorten({ target: "clash", url: plainNodes });
+  const pcode2 = (await pr.text()).split("/").pop();
+  const pbody = await (await call("/m/" + pcode2)).text();
+  const pdoc = yamlLoad(pbody);
+  const pg = Object.fromEntries(
+    (pdoc["proxy-groups"] || []).map((x) => [x.name, x]));
+  check("audit regions: 香港/美国 groups normal, SS/CF no false region",
+    !!pg["香港"] && !!pg["美国"] &&
+    !pg["南苏丹"] && !pg["中非共和国"] &&
+    pg["香港"].proxies.some((m) => m.includes("SS 香港")) &&
+    pg["美国"].proxies.some((m) => m.includes("CF 美国")),
+    Object.keys(pg).join(" | "));
+  check("audit D2 plain GLOBAL has region pair, no load-balance member",
+    pg["GLOBAL"].proxies.includes("香港") &&
+    pg["GLOBAL"].proxies.includes("香港-自动选择") &&
+    !pg["GLOBAL"].proxies.some((m) => m.endsWith("-负载均衡")),
+    JSON.stringify(pg["GLOBAL"].proxies));
+  check("audit D3 every default-selected is a group member (plain)",
+    (pdoc["proxy-groups"] || []).every((g) =>
+      !g["default-selected"] ||
+      (g.proxies || []).includes(g["default-selected"])) &&
+    pg["Claude"]["default-selected"] === "美国",
+    JSON.stringify(pg["Claude"]));
+  const jpOnly = node("a7777777-7777-7777-7777-777777777777",
+    "jp9.example.com", "🇯🇵 日本 tokyo-9");
+  const jr = await shorten({ target: "clash", url: jpOnly });
+  const jcode = (await jr.text()).split("/").pop();
+  const jdoc = yamlLoad(await (await call("/m/" + jcode)).text());
+  const jg = Object.fromEntries(
+    (jdoc["proxy-groups"] || []).map((x) => [x.name, x]));
+  check("audit D3 missing preselected region corrected to 默认代理",
+    jg["Claude"]["default-selected"] === "默认代理" &&
+    jg["TikTok"]["default-selected"] === "日本" &&
+    (jdoc["proxy-groups"] || []).every((g) =>
+      !g["default-selected"] ||
+      (g.proxies || []).includes(g["default-selected"])),
+    JSON.stringify(jg["Claude"]));
+  check("audit D9 KV short-link record carries created timestamp",
+    (() => {
+      const rec = JSON.parse(env.KV.map.get("link:" + pcode2));
+      return typeof rec.created === "string" &&
+        !Number.isNaN(Date.parse(rec.created));
+    })());
+  check("audit icons: product icons on own origin, no third-party CDN",
+    !pbody.includes("fastly.jsdelivr.net") &&
+    pbody.includes(BASE + "/rules/icons/") &&
+    pg["香港"].icon === BASE + "/rules/icons/WorldMap.svg" &&
+    pg["香港-自动选择"].icon === BASE + "/rules/icons/Auto.svg" &&
+    pg["GLOBAL"].icon === BASE + "/rules/icons/Global.svg",
+    JSON.stringify(pg["香港"]));
+  check("audit external-ui removed from skeleton and product",
+    !("external-ui" in skeletonClash) &&
+    !("external-ui-url" in skeletonClash) &&
+    !pbody.includes("external-ui") && !pbody.includes("zashboard"));
+  const iconEntries = manifest.filter((e) => e.dst.startsWith("icons/"));
+  const skeletonIcons = [...new Set(
+    JSON.stringify(skeletonClash)
+      .match(/\/rules\/icons\/[A-Za-z]+\.svg/g) || [])];
+  check("audit manifest mirrors 30 icons, 112 entries total",
+    manifest.length === 112 && iconEntries.length === 30 &&
+    iconEntries.every((e) => e.dst.endsWith(".svg")) &&
+    skeletonIcons.every((u) =>
+      manifest.some((e) => e.dst === u.slice("/rules/".length))),
+    `${manifest.length} entries, ${iconEntries.length} icons`);
+  const keysOf = (g) => Object.keys(g || {}).sort().join(",");
+  check("audit D6 plain region template: tolerance 200, unified fields",
+    pg["香港-自动选择"].tolerance === 200 &&
+    pg["香港-负载均衡"].tolerance === 200 &&
+    keysOf(pg["香港-自动选择"]) ===
+      keysOf(pg["香港-负载均衡"]).replace(",strategy", "") &&
+    ["url", "interval", "timeout", "lazy", "max-failed-times",
+     "empty-fallback", "icon", "proxies"].every((k) =>
+      k in pg["香港"] && k in pg["香港-自动选择"]));
+
+  const entry = node("b1111111-1111-1111-1111-111111111111",
+    "hk3.example.com", "🇭🇰 香港 hk-1");
+  const exit = node("b2222222-2222-2222-2222-222222222222",
+    "us3.example.com", "🇺🇸 美国 us-1");
+  const cr = await shorten({ target: "clash", entry, exit });
+  const ccode2 = (await cr.text()).split("/").pop();
+  const cdoc2 = yamlLoad(await (await call("/m/" + ccode2)).text());
+  const cg = Object.fromEntries(
+    (cdoc2["proxy-groups"] || []).map((x) => [x.name, x]));
+  check("audit D2 chain GLOBAL has region pair, no load-balance member",
+    cg["GLOBAL"].proxies.includes("香港") &&
+    cg["GLOBAL"].proxies.includes("香港-自动选择") &&
+    !cg["GLOBAL"].proxies.some((m) => m.endsWith("-负载均衡")),
+    JSON.stringify(cg["GLOBAL"].proxies));
+  check("audit D3 every default-selected is a group member (chain)",
+    (cdoc2["proxy-groups"] || []).every((g) =>
+      !g["default-selected"] ||
+      (g.proxies || []).includes(g["default-selected"])));
+  check("audit D6 chain region fields match plain template",
+    keysOf(cg["香港-自动选择"]) === keysOf(pg["香港-自动选择"]) &&
+    keysOf(cg["香港"]) === keysOf(pg["香港"]) &&
+    keysOf(cg["香港-负载均衡"]) === keysOf(pg["香港-负载均衡"]) &&
+    cg["香港-自动选择"].tolerance === 200 &&
+    cg["香港"].icon === BASE + "/rules/icons/WorldMap.svg");
+  const sbDoc2 = JSON.parse(await (await call("/s/" + ccode2)).text());
+  const sbTags2 = Object.fromEntries(
+    (sbDoc2.outbounds || []).map((o) => [o.tag, o]));
+  check("audit D4 chain sing-box TikTok/Crypto default 默认代理",
+    sbTags2["TikTok"]?.default === "默认代理" &&
+    sbTags2["Crypto"]?.default === "默认代理" &&
+    sbTags2["TikTok"].outbounds.includes("默认代理"),
+    JSON.stringify(sbTags2["TikTok"]));
+  check("audit D6 chain sing-box region tolerance 200, selector default",
+    sbTags2["香港-自动选择"]?.tolerance === 200 &&
+    sbTags2["香港"]?.default === "香港-自动选择");
+  const psb = await shorten({ target: "singbox", url: plainNodes });
+  const psbCode = (await psb.text()).split("/").pop();
+  const psbDoc = JSON.parse(await (await call("/s/" + psbCode)).text());
+  const psbTags = Object.fromEntries(
+    (psbDoc.outbounds || []).map((o) => [o.tag, o]));
+  check("audit D6 plain sing-box region tolerance 200, selector default",
+    psbTags["香港-自动选择"]?.tolerance === 200 &&
+    psbTags["香港"]?.default === "香港-自动选择" &&
+    !psbTags["南苏丹"] && !psbTags["中非共和国"] &&
+    psbTags["TikTok"]?.default === "默认代理");
+  const iconResp = await call("/rules/icons/Global.svg");
+  check("audit icon mirror serves svg from own origin after refresh",
+    iconResp.status === 200 &&
+    (iconResp.headers.get("Content-Type") || "")
+      .includes("image/svg+xml"),
+    `got ${iconResp.status}`);
 }
 
 console.log(failures === 0

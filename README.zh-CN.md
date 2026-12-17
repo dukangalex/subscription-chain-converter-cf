@@ -36,10 +36,11 @@ snell `userkey`、gost-relay `ws`/`ws-opts`、vless xhttp
 3. 不用再做别的：页面会自己填充规则镜像。镜像为空时，打开
    页面就会在后台自动开始填充，页面顶部也会出现提示条，想
    立刻填完点一下「立即填充」按钮即可（第一次不需要令牌；
-   填充内容是内置清单里的官方规则文件，共 82 个）。习惯命令
+   填充内容是内置清单里的文件，共 112 个：82 个官方规则
+   文件加 30 个分组图标）。习惯命令
    行的也可以用
    `curl -X POST https://<你的 Worker 域名>/admin/refresh`
-   触发同一件事，返回形如 `{"ok":82,"failed":[]}` 的 JSON
+   触发同一件事，返回形如 `{"ok":112,"failed":[]}` 的 JSON
    状态。填充完成后，每天由 Cron 触发器（北京时间 04:35）
    保持镜像更新，之后再调用这个接口就需要令牌（见下）。
 4. 可选——给后续手动刷新设一个令牌：Cloudflare 控制台 →
@@ -236,7 +237,8 @@ Clash YAML 节点（如从 Mihomo 配置里复制出的一个 WireGuard 节点�
 全新的一键部署与 `deploy.sh` 部署自动从这一层起步，无需
 配置。每个服务存什么：
 
-- **R2 —— 规则镜像。** 对象存储是 82 个规则文件的天然归宿，
+- **R2 —— 规则镜像。** 对象存储是 112 个镜像文件（82 个
+  规则文件加 30 个分组图标）的天然归宿，
   其中包括约 16.5 MB 的 `geoip.dat`：不用再惦记 KV 单值
   25 MB 的上限，读写也不再占用 KV 的配额。R2 免费层
   （10 GB 存储、出站免费）覆盖这份镜像绰绰有余。
@@ -267,7 +269,7 @@ JSON 返回给页面的恢复框；短码就是它那条记录的持有凭证）
 ## 免费额度可行性
 
 KV 免费层：1 GB 存储、每天 10 万次读、1000 次写。只有 KV 的
-部署里，一次完整的规则刷新写约 83 个键（82 个文件 + 状态），
+部署里，一次完整的规则刷新写约 113 个键（112 个文件 + 状态），
 不到每日写预算的十分之一；最大的单值 `clash/geoip.dat` 约
 16.5 MB，在 KV 单值 25 MB 上限之内，整个镜像远小于 1 GB。
 在进阶层，镜像住在 R2 里（10 GB 免费存储、出站不收费），
@@ -275,7 +277,7 @@ KV 免费层：1 GB 存储、每天 10 万次读、1000 次写。只有 KV 的
 500 万行读 / 10 万行写，免费）。
 
 一个注意事项：Workers **免费计划每次调用只允许 50 个
-子请求**，而一次完整刷新要拉 82 个文件。所以在免费计划上，
+子请求**，而一次完整刷新要拉 112 个文件。所以在免费计划上，
 单次刷新会增量式填镜像——失败的条目保留上次的副本，后续
 运行（定时或手动）会把缺口补上。想要保证一次填满，Workers
 付费计划会提高子请求上限。其余一切（生成、短链、规则提供）
@@ -307,6 +309,14 @@ KV 免费层：1 GB 存储、每天 10 万次读、1000 次写。只有 KV 的
 - **首次启动**：`POST /admin/refresh` 只在镜像从未刷新过时
   接受免令牌调用。刷新只下载打包清单里的官方地址；第一次
   成功之后，令牌永远必填。
+- **版本提示**：页面拉取本仓库的 `VERSION` 文件，与页面
+  内置版本比对，仅在有新版本时显示提示。检查结果在浏览器
+  缓存 24 小时（窗口内不重复拉取），提示可关闭——关闭后
+  该版本不再弹出。
+- **不内嵌外部 UI**：生成的 clash 配置不带 `external-ui` /
+  `external-ui-url`（原 zashboard 下载已移除），分组图标
+  由你自己部署的镜像提供（`/rules/icons/…`），生成配置
+  不再把客户端指向任何第三方下载。
 
 ## 数据流向
 
@@ -325,7 +335,7 @@ deploy.sh             一条命令部署 + 冒烟测试
 src/worker.js         Worker 本体（页面、摄入、构建器、KV、HTTP）
 src/skeleton_clash.json    配置骨架（分组、规则、DNS）
 src/skeleton_singbox.json  配置骨架
-src/rules_manifest.json    每日镜像的 82 个官方规则来源
+src/rules_manifest.json    每日镜像的 112 个来源（82 规则 + 30 图标）
 test/smoke.mjs        打桩 KV/fetch 的测试台：node test/smoke.mjs
 ```
 
@@ -339,6 +349,12 @@ test/smoke.mjs        打桩 KV/fetch 的测试台：node test/smoke.mjs
   [sing-geosite](https://github.com/SagerNet/sing-geosite) 与
   [sing-geoip](https://github.com/SagerNet/sing-geoip)。镜像的
   意义就是让每个部署从自己的存储里原样提供这些文件。
+- **MaxMind GeoLite2** —— 镜像的 `GeoLite2-ASN.mmdb` ASN
+  数据库是 MaxMind 的 GeoLite2 数据（经上述 MetaCubeX
+  镜像）；GeoLite2 是 MaxMind, Inc. 的商标。
+- **HiClash 图标** —— 镜像在 `icons/` 下的 30 个分组图标
+  来自 [HiClash](https://github.com/dukangalex/HiClash)
+  图标集（`assets-v1`），由你自己的部署原样再提供。
 - **js-yaml**（[nodeca/js-yaml](https://github.com/nodeca/js-yaml)）
   ——唯一的运行时依赖，用于 YAML 的解析与生成。
 - **格式参考** —— Surge、Loon、Quantumult X 的原生渲染器是

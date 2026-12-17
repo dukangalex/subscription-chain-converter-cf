@@ -326,5 +326,125 @@
  {
   "src": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs",
   "dst": "clash/cn-domain.mrs"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/AdBlock.svg",
+  "dst": "icons/AdBlock.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Airport.svg",
+  "dst": "icons/Airport.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Apple.svg",
+  "dst": "icons/Apple.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Auto.svg",
+  "dst": "icons/Auto.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Available.svg",
+  "dst": "icons/Available.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Bitcoin.svg",
+  "dst": "icons/Bitcoin.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/ChatGPT.svg",
+  "dst": "icons/ChatGPT.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/China.svg",
+  "dst": "icons/China.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Ehentai.svg",
+  "dst": "icons/Ehentai.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Emby.svg",
+  "dst": "icons/Emby.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Fcm.svg",
+  "dst": "icons/Fcm.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/GitHub.svg",
+  "dst": "icons/GitHub.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Global.svg",
+  "dst": "icons/Global.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Google.svg",
+  "dst": "icons/Google.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Line.svg",
+  "dst": "icons/Line.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Meta.svg",
+  "dst": "icons/Meta.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Microsoft.svg",
+  "dst": "icons/Microsoft.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Netflix.svg",
+  "dst": "icons/Netflix.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Pikpak.svg",
+  "dst": "icons/Pikpak.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Proxy.svg",
+  "dst": "icons/Proxy.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Remote.svg",
+  "dst": "icons/Remote.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Server.svg",
+  "dst": "icons/Server.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Spotify.svg",
+  "dst": "icons/Spotify.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Stack.svg",
+  "dst": "icons/Stack.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Steam.svg",
+  "dst": "icons/Steam.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Telegram.svg",
+  "dst": "icons/Telegram.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/TikTok.svg",
+  "dst": "icons/TikTok.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Twitter.svg",
+  "dst": "icons/Twitter.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/WorldMap.svg",
+  "dst": "icons/WorldMap.svg"
+ },
+ {
+  "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/YouTube.svg",
+  "dst": "icons/YouTube.svg"
  }
 ]

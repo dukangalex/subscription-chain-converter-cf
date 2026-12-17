@@ -3340,8 +3340,6 @@ var skeleton_clash_default = {
   "find-process-mode": "strict",
   "etag-support": true,
   "external-controller": "127.0.0.1:9090",
-  "external-ui": "ui",
-  "external-ui-url": "https://github.com/Zephyruso/zashboard/releases/download/v3.29.1/dist.zip",
   "geodata-mode": false,
   "geodata-loader": "memconservative",
   "geosite-matcher": "succinct",
@@ -3668,7 +3666,7 @@ var skeleton_clash_default = {
         "\u6F0F\u7F51\u4E4B\u9C7C",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Global.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Global.svg"
     },
     {
       interval: 600,
@@ -3683,7 +3681,7 @@ var skeleton_clash_default = {
         "\u94FE\u5F0F\u843D\u5730",
         "\u81EA\u52A8\u9009\u62E9"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Proxy.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Proxy.svg"
     },
     {
       interval: 600,
@@ -3700,7 +3698,7 @@ var skeleton_clash_default = {
       proxies: [
         "@POOL@"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Auto.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Auto.svg"
     },
     {
       interval: 600,
@@ -3716,7 +3714,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Fcm.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Fcm.svg"
     },
     {
       interval: 600,
@@ -3732,7 +3730,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/YouTube.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/YouTube.svg"
     },
     {
       interval: 600,
@@ -3748,7 +3746,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Google.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Google.svg"
     },
     {
       interval: 600,
@@ -3765,7 +3763,7 @@ var skeleton_clash_default = {
         "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u7F8E\u56FD",
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Proxy.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Proxy.svg"
     },
     {
       interval: 600,
@@ -3782,7 +3780,7 @@ var skeleton_clash_default = {
         "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u7F8E\u56FD",
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/ChatGPT.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/ChatGPT.svg"
     },
     {
       interval: 600,
@@ -3798,7 +3796,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/GitHub.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/GitHub.svg"
     },
     {
       interval: 600,
@@ -3814,7 +3812,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Microsoft.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Microsoft.svg"
     },
     {
       interval: 600,
@@ -3830,7 +3828,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Apple.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Apple.svg"
     },
     {
       interval: 600,
@@ -3846,7 +3844,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Telegram.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Telegram.svg"
     },
     {
       interval: 600,
@@ -3862,7 +3860,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Steam.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Steam.svg"
     },
     {
       interval: 600,
@@ -3879,7 +3877,7 @@ var skeleton_clash_default = {
         "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u65E5\u672C",
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/TikTok.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/TikTok.svg"
     },
     {
       interval: 600,
@@ -3895,7 +3893,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Twitter.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Twitter.svg"
     },
     {
       interval: 600,
@@ -3911,7 +3909,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Meta.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Meta.svg"
     },
     {
       interval: 600,
@@ -3927,7 +3925,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Line.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Line.svg"
     },
     {
       interval: 600,
@@ -3943,7 +3941,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Netflix.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Netflix.svg"
     },
     {
       interval: 600,
@@ -3959,7 +3957,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Emby.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Emby.svg"
     },
     {
       interval: 600,
@@ -3975,7 +3973,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Pikpak.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Pikpak.svg"
     },
     {
       interval: 600,
@@ -3991,7 +3989,7 @@ var skeleton_clash_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Spotify.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Spotify.svg"
     },
     {
       interval: 600,
@@ -4008,7 +4006,7 @@ var skeleton_clash_default = {
         "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u65E5\u672C",
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Bitcoin.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Bitcoin.svg"
     },
     {
       interval: 600,
@@ -4025,7 +4023,7 @@ var skeleton_clash_default = {
         "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u7F8E\u56FD",
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Ehentai.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Ehentai.svg"
     },
     {
       interval: 600,
@@ -4042,7 +4040,7 @@ var skeleton_clash_default = {
         "REJECT-DROP"
       ],
       "default-selected": "DIRECT",
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Remote.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Remote.svg"
     },
     {
       interval: 600,
@@ -4058,7 +4056,7 @@ var skeleton_clash_default = {
         "REJECT-DROP",
         "PASS"
       ],
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/AdBlock.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/AdBlock.svg"
     },
     {
       interval: 600,
@@ -4074,7 +4072,7 @@ var skeleton_clash_default = {
         "\u94FE\u5F0F\u843D\u5730"
       ],
       "default-selected": "\u9ED8\u8BA4\u4EE3\u7406",
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Stack.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/Stack.svg"
     },
     {
       interval: 600,
@@ -4093,7 +4091,7 @@ var skeleton_clash_default = {
         "\u{1F1E8}\u{1F1F3} \u76F4\u8FDE | \u4EC5IPv6"
       ],
       hidden: false,
-      icon: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/China.svg"
+      icon: "__PUBLIC_ORIGIN__/rules/icons/China.svg"
     }
   ],
   "rule-providers": {
@@ -5011,7 +5009,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -5091,7 +5090,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -6296,6 +6296,126 @@ var rules_manifest_default = [
   {
     src: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs",
     dst: "clash/cn-domain.mrs"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/AdBlock.svg",
+    dst: "icons/AdBlock.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Airport.svg",
+    dst: "icons/Airport.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Apple.svg",
+    dst: "icons/Apple.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Auto.svg",
+    dst: "icons/Auto.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Available.svg",
+    dst: "icons/Available.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Bitcoin.svg",
+    dst: "icons/Bitcoin.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/ChatGPT.svg",
+    dst: "icons/ChatGPT.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/China.svg",
+    dst: "icons/China.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Ehentai.svg",
+    dst: "icons/Ehentai.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Emby.svg",
+    dst: "icons/Emby.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Fcm.svg",
+    dst: "icons/Fcm.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/GitHub.svg",
+    dst: "icons/GitHub.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Global.svg",
+    dst: "icons/Global.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Google.svg",
+    dst: "icons/Google.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Line.svg",
+    dst: "icons/Line.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Meta.svg",
+    dst: "icons/Meta.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Microsoft.svg",
+    dst: "icons/Microsoft.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Netflix.svg",
+    dst: "icons/Netflix.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Pikpak.svg",
+    dst: "icons/Pikpak.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Proxy.svg",
+    dst: "icons/Proxy.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Remote.svg",
+    dst: "icons/Remote.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Server.svg",
+    dst: "icons/Server.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Spotify.svg",
+    dst: "icons/Spotify.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Stack.svg",
+    dst: "icons/Stack.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Steam.svg",
+    dst: "icons/Steam.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Telegram.svg",
+    dst: "icons/Telegram.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/TikTok.svg",
+    dst: "icons/TikTok.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Twitter.svg",
+    dst: "icons/Twitter.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/WorldMap.svg",
+    dst: "icons/WorldMap.svg"
+  },
+  {
+    src: "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/YouTube.svg",
+    dst: "icons/YouTube.svg"
   }
 ];
 
@@ -6371,7 +6491,7 @@ var REGION_DEFS = [
   ["\u5E03\u9686\u8FEA", "\u{1F1E7}\u{1F1EE}", "\u{1F1E7}\u{1F1EE}|\u5E03\u9686\u8FEA|(?:^|[^A-Za-z])BI(?:$|[^A-Za-z])|burundi"],
   ["\u4F5B\u5F97\u89D2", "\u{1F1E8}\u{1F1FB}", "\u{1F1E8}\u{1F1FB}|\u4F5B\u5F97\u89D2|(?:^|[^A-Za-z])CV(?:$|[^A-Za-z])|cabo[\\s_-]*verde|cape[\\s_-]*verde"],
   ["\u5580\u9EA6\u9686", "\u{1F1E8}\u{1F1F2}", "\u{1F1E8}\u{1F1F2}|\u5580\u9EA6\u9686|(?:^|[^A-Za-z])CM(?:$|[^A-Za-z])|cameroon"],
-  ["\u4E2D\u975E\u5171\u548C\u56FD", "\u{1F1E8}\u{1F1EB}", "\u{1F1E8}\u{1F1EB}|\u4E2D\u975E\u5171\u548C\u56FD|\u4E2D\u975E|(?:^|[^A-Za-z])CF(?:$|[^A-Za-z])|central[\\s_-]*african"],
+  ["\u4E2D\u975E\u5171\u548C\u56FD", "\u{1F1E8}\u{1F1EB}", "\u{1F1E8}\u{1F1EB}|\u4E2D\u975E\u5171\u548C\u56FD|\u4E2D\u975E|central[\\s_-]*african"],
   ["\u4E4D\u5F97", "\u{1F1F9}\u{1F1E9}", "\u{1F1F9}\u{1F1E9}|\u4E4D\u5F97|(?:^|[^A-Za-z])TD(?:$|[^A-Za-z])|\\bchad\\b"],
   ["\u79D1\u6469\u7F57", "\u{1F1F0}\u{1F1F2}", "\u{1F1F0}\u{1F1F2}|\u79D1\u6469\u7F57|(?:^|[^A-Za-z])KM(?:$|[^A-Za-z])|comoros"],
   ["\u521A\u679C\u5171\u548C\u56FD", "\u{1F1E8}\u{1F1EC}", "\u{1F1E8}\u{1F1EC}|\u521A\u679C\u5171\u548C\u56FD|\u521A\u679C\uFF08\u5E03\uFF09|(?:^|[^A-Za-z])CG(?:$|[^A-Za-z])|\\bcongo\\b"],
@@ -6408,7 +6528,7 @@ var REGION_DEFS = [
   ["\u585E\u820C\u5C14", "\u{1F1F8}\u{1F1E8}", "\u{1F1F8}\u{1F1E8}|\u585E\u820C\u5C14|(?:^|[^A-Za-z])SC(?:$|[^A-Za-z])|seychelles"],
   ["\u585E\u62C9\u5229\u6602", "\u{1F1F8}\u{1F1F1}", "\u{1F1F8}\u{1F1F1}|\u585E\u62C9\u5229\u6602|(?:^|[^A-Za-z])SL(?:$|[^A-Za-z])|sierra[\\s_-]*leone"],
   ["\u7D22\u9A6C\u91CC", "\u{1F1F8}\u{1F1F4}", "\u{1F1F8}\u{1F1F4}|\u7D22\u9A6C\u91CC|(?:^|[^A-Za-z])SO(?:$|[^A-Za-z])|somalia"],
-  ["\u5357\u82CF\u4E39", "\u{1F1F8}\u{1F1F8}", "\u{1F1F8}\u{1F1F8}|\u5357\u82CF\u4E39|(?:^|[^A-Za-z])SS(?:$|[^A-Za-z])|south[\\s_-]*sudan"],
+  ["\u5357\u82CF\u4E39", "\u{1F1F8}\u{1F1F8}", "\u{1F1F8}\u{1F1F8}|\u5357\u82CF\u4E39|south[\\s_-]*sudan"],
   ["\u82CF\u4E39", "\u{1F1F8}\u{1F1E9}", "\u{1F1F8}\u{1F1E9}|\u82CF\u4E39|(?:^|[^A-Za-z])SD(?:$|[^A-Za-z])|\\bsudan\\b"],
   ["\u5766\u6851\u5C3C\u4E9A", "\u{1F1F9}\u{1F1FF}", "\u{1F1F9}\u{1F1FF}|\u5766\u6851\u5C3C\u4E9A|(?:^|[^A-Za-z])TZ(?:$|[^A-Za-z])|tanzania"],
   ["\u591A\u54E5", "\u{1F1F9}\u{1F1EC}", "\u{1F1F9}\u{1F1EC}|\u591A\u54E5|(?:^|[^A-Za-z])TG(?:$|[^A-Za-z])|\\btogo\\b"],
@@ -6560,26 +6680,32 @@ var TRAD_RE = new RegExp(`[${Object.keys(TRAD2SIMP).join("")}]`, "g");
 function foldTrad(text) {
   return String(text).replace(TRAD_RE, (ch) => TRAD2SIMP[ch]);
 }
-var ICON_BASE = "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/";
+var ICON_BASE = "__PUBLIC_ORIGIN__/rules/icons/";
+function iconUrl(file, origin) {
+  return ICON_BASE.replace(
+    "__PUBLIC_ORIGIN__",
+    origin || "__PUBLIC_ORIGIN__"
+  ) + file;
+}
 var EXTRA_DEFS = [
   {
     name: "\u4F4E\u500D\u7387\u8282\u70B9",
-    icon: ICON_BASE + "Available.svg",
+    icon: "Available.svg",
     re: new RegExp("^(?!.*(?:\u5269|\u671F)).*(?:(?<!\\d)0\\.[0-5]|(?<=[ \\[\\(|\uFF5C\u4E28\u2223\u2503\\-\u2010\u2013\u2014\u2212\uFF0D\uFE63])0[*\xD7\u2715\u2716\u2A2F\u2A09x\u500D])|(?:(?<=[ \\[\\(|\uFF5C\u4E28\u2223\u2503\\-\u2010\u2013\u2014\u2212\uFF0D\uFE63])[*\xD7\u2715\u2716\u2A2F\u2A09x]0(?=[ \\)\\]]|\u500D|$))|^(?!.*(?:\u5BA2\u6237\u7AEF|\u8F6F\u4EF6)).*\u4E0B\u8F7D|\u4F4E\u500D|\u514D\u8D39|(?<![A-Za-z])free(?![A-Za-z])", "i")
   },
   {
     name: "\u9AD8\u500D\u7387\u8282\u70B9",
-    icon: ICON_BASE + "Airport.svg",
+    icon: "Airport.svg",
     re: new RegExp("(?<=[ \\[\\(|\uFF5C\u4E28\u2223\u2503\\-\u2010\u2013\u2014\u2212\uFF0D\uFE63])((?:[*\xD7\u2715\u2716\u2A2F\u2A09x]\\s*(?:[2-9]\\d*|[1-9]\\d+)(?:\\.\\d+)?)|(?:(?<![\\d.])(?:[2-9]\\d*|[1-9]\\d+)(?:\\.\\d+)?\\s*(?:\u500D|[*\xD7\u2715\u2716\u2A2F\u2A09x])))", "i")
   },
   {
     name: "\u5BB6\u5BBD\u8282\u70B9",
-    icon: ICON_BASE + "Server.svg",
+    icon: "Server.svg",
     re: new RegExp("\u5BB6\u5BBD|\u4F4F\u5B85|\u539F\u751F\\s*IP|\u5BB6\u5EAD\u5BBD\u5E26|\\bISP\\b|\\bRES\\b|residential", "i")
   }
 ];
-var AUTO_ICON = ICON_BASE + "Auto.svg";
-var OTHER_ICON = ICON_BASE + "WorldMap.svg";
+var AUTO_ICON = "Auto.svg";
+var OTHER_ICON = "WorldMap.svg";
 function matchedRegions(name) {
   const text = foldTrad(name);
   let best = -1;
@@ -6587,8 +6713,9 @@ function matchedRegions(name) {
   for (let i = 0; i < REGION_RES.length; i++) {
     const m = text.match(REGION_RES[i][1]);
     if (m) {
-      hits.push([i, m[0].length]);
-      if (m[0].length > best) best = m[0].length;
+      const len = m[0].replace(/^[\s\-_|\[\]()]+|[\s\-_|\[\]()]+$/g, "").length;
+      hits.push([i, len]);
+      if (len > best) best = len;
     }
   }
   const geo = hits.filter(([, len]) => len === best).map(([i]) => i);
@@ -6598,7 +6725,7 @@ function matchedRegions(name) {
   }
   return { geo, extras };
 }
-function regionPlan(names) {
+function regionPlan(names, origin) {
   const buckets = /* @__PURE__ */ new Map();
   const add = (key, pname, icon, n) => {
     if (!buckets.has(key)) {
@@ -6611,7 +6738,14 @@ function regionPlan(names) {
     if (STRONG_INFO.test(n)) continue;
     const { geo, extras } = matchedRegions(n);
     for (const i of geo) add("g" + i, REGION_DEFS[i][0], "", n);
-    for (const i of extras) add("x" + i, EXTRA_DEFS[i].name, EXTRA_DEFS[i].icon, n);
+    for (const i of extras) {
+      add(
+        "x" + i,
+        EXTRA_DEFS[i].name,
+        iconUrl(EXTRA_DEFS[i].icon, origin),
+        n
+      );
+    }
     if (geo.length) matched.add(n);
   }
   const pairs = [];
@@ -6627,7 +6761,11 @@ function regionPlan(names) {
     (n) => !matched.has(n) && !STRONG_INFO.test(n)
   );
   if (other.length) {
-    pairs.push({ name: "\u5176\u4ED6\u8282\u70B9", icon: OTHER_ICON, members: other });
+    pairs.push({
+      name: "\u5176\u4ED6\u8282\u70B9",
+      icon: iconUrl(OTHER_ICON, origin),
+      members: other
+    });
   }
   const selectNames = pairs.map((q) => q.name);
   const pairNames = [];
@@ -6932,7 +7070,7 @@ footer a{color:#5eead4}
 <p class="note">\u751F\u6210\u7684\u94FE\u63A5\u53EF\u76F4\u63A5\u5F53\u8BA2\u9605\u5730\u5740\u586B\u8FDB\u5BA2\u6237\u7AEF\uFF0C\u6BCF\u6B21\u66F4\u65B0\u90FD\u4F1A\u91CD\u65B0\u6309\u5165\u53E3\u5230\u51FA\u53E3\u4E32\u597D\u3002\u77ED\u94FE\u91CC\u7684\u5B57\u6BCD\u4EE3\u8868\u683C\u5F0F\uFF1A/m/ Mihomo\u3001/s/ sing-box\u3001/v/ V2Ray\u3001/g/ Surge\u3001/l/ Loon\u3001/q/ Quantumult X\uFF0C\u540C\u4E00\u4E2A\u7801\u6539\u5B57\u6BCD\u5C31\u80FD\u5207\u6362\u683C\u5F0F\uFF0C\u4E0D\u7528\u91CD\u65B0\u751F\u6210\uFF1B/c/ \u662F\u81EA\u9002\u5E94\u94FE\u63A5\uFF1A\u6309\u6765\u53D6\u8BA2\u9605\u7684\u5BA2\u6237\u7AEF\u81EA\u52A8\u51FA\u5BF9\u5E94\u683C\u5F0F\uFF0C\u8BA4\u4E0D\u51FA\u65F6\u6309\u751F\u6210\u65F6\u9009\u7684\u683C\u5F0F\u51FA\u3002</p>
 </div>
 
-<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.39 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
+<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.40 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -7169,7 +7307,7 @@ function attemptC(force){
 // file with the one built into this page; prompt only when newer.
 // The result is cached for a day; dismissing hides that version.
 (function(){
-  var CURVER="1.1.39";
+  var CURVER="1.1.40";
   var REPO="https://github.com/dukangalex/subscription-chain-converter-cf";
   var KEY="conv_update_check";
   function ver(s){return String(s||"").trim().replace(/^v/,"").split(".").map(function(x){return parseInt(x,10)||0})}
@@ -7186,7 +7324,7 @@ function attemptC(force){
     x.onclick=function(){bar.className="hide";save({v:v,at:Date.now(),dismissed:v})};
     bar.appendChild(x);bar.className="updatenote";
   }
-  if(store&&store.v&&newer(store.v,CURVER)&&(Date.now()-(store.at||0)<86400000))show(store.v);
+  if(store&&store.at&&(Date.now()-store.at<86400000)){if(store.v&&newer(store.v,CURVER))show(store.v);return;}
   fetch("https://raw.githubusercontent.com/dukangalex/subscription-chain-converter-cf/main/VERSION")
     .then(function(r){return r.ok?r.text():null})
     .then(function(t){
@@ -7240,7 +7378,7 @@ function attemptC(force){
 </body>
 </html>
 `;
-var VERSION = "1.1.39";
+var VERSION = "1.1.40";
 var lastAutoFill = 0;
 var _enc = new TextEncoder();
 var _dec = new TextDecoder();
@@ -9157,8 +9295,7 @@ function quanxEmit(node) {
   return parts.join(", ");
 }
 var TEXT_EMITTERS = { surge: surgeEmit, loon: loonEmit, quanx: quanxEmit };
-var wgSectionSeq = 0;
-function renderPairs(target, nodes) {
+function renderPairs(target, nodes, wgState = { seq: 0 }) {
   const emit = TEXT_EMITTERS[target];
   const out = [];
   for (const n of nodes) {
@@ -9166,7 +9303,7 @@ function renderPairs(target, nodes) {
     if (body === null) continue;
     const pair = { name: txtName(n.name), body };
     if (target === "surge" && body.includes("__WGSECTION__")) {
-      const sec = `wg${++wgSectionSeq}`;
+      const sec = `wg${++wgState.seq}`;
       pair.body = body.replace("__WGSECTION__", sec);
       pair.section = surgeWgSection(n, sec);
     }
@@ -9389,8 +9526,9 @@ async function mergeTextChain(target, entryItems, exitItems, opts, sink) {
   const xnodes = applyXhttpPolicy(chainPool(await gather(exitItems, sink)), target, opts);
   if (!xnodes.length) throw new Error("\u6CA1\u6709\u53EF\u7528\u8282\u70B9");
   STAGE.cur = "merge";
-  const entries = renderPairs(target, enodes);
-  const exits = renderPairs(target, xnodes);
+  const wgState = { seq: 0 };
+  const entries = renderPairs(target, enodes, wgState);
+  const exits = renderPairs(target, xnodes, wgState);
   dedupeTextPairs(entries, exits);
   if (!entries.length || !exits.length) {
     throw new Error(`\u6CA1\u6709 ${TEXT_FORMAT_NAMES[target]} \u53EF\u7528\u7684\u5165\u53E3\u6216\u51FA\u53E3\u8282\u70B9\uFF08\u8BE5\u5BA2\u6237\u7AEF\u4E0D\u652F\u6301\u6240\u7ED9\u534F\u8BAE\uFF09`);
@@ -9485,6 +9623,87 @@ var CHAIN_POLICY_GROUPS = [
   "TikTok",
   "Crypto"
 ];
+function fixDefaultSelected(groups) {
+  for (const g of groups || []) {
+    if (!isObj(g) || !g["default-selected"] || !Array.isArray(g.proxies)) continue;
+    if (g.proxies.includes(g["default-selected"])) continue;
+    if (g.proxies.includes("\u9ED8\u8BA4\u4EE3\u7406")) {
+      g["default-selected"] = "\u9ED8\u8BA4\u4EE3\u7406";
+    } else if (g.proxies.length) {
+      g["default-selected"] = g.proxies[0];
+    } else {
+      delete g["default-selected"];
+    }
+  }
+  return groups;
+}
+function clashRegionGroups(plan, origin, test) {
+  const groups = [];
+  for (const r of plan.pairs) {
+    const autoName = `${r.name}-\u81EA\u52A8\u9009\u62E9`;
+    const balanceName = `${r.name}-\u8D1F\u8F7D\u5747\u8861`;
+    const base = {
+      url: test.url,
+      interval: test.interval,
+      timeout: test.timeout,
+      lazy: test.lazy,
+      "max-failed-times": 3,
+      "empty-fallback": "REJECT"
+    };
+    groups.push({
+      name: autoName,
+      type: "url-test",
+      ...base,
+      tolerance: 200,
+      "exclude-type": "DIRECT",
+      icon: iconUrl(AUTO_ICON, origin),
+      hidden: true,
+      proxies: r.members
+    });
+    groups.push({
+      name: r.name,
+      type: "select",
+      ...base,
+      icon: r.icon || iconUrl(OTHER_ICON, origin),
+      proxies: [autoName, ...r.members, balanceName]
+    });
+    groups.push({
+      name: balanceName,
+      type: "load-balance",
+      strategy: "sticky-sessions",
+      ...base,
+      tolerance: 200,
+      "exclude-type": "DIRECT",
+      icon: iconUrl(AUTO_ICON, origin),
+      hidden: true,
+      proxies: r.members
+    });
+  }
+  return groups;
+}
+function singboxRegionPairs(plan, interval) {
+  const pairs = [];
+  for (const r of plan.pairs) {
+    const autoTag = `${r.name}-\u81EA\u52A8\u9009\u62E9`;
+    pairs.push({
+      type: "urltest",
+      tag: autoTag,
+      outbounds: r.members,
+      url: "https://www.gstatic.com/generate_204",
+      interval,
+      tolerance: 200,
+      interrupt_exist_connections: false
+    });
+    pairs.push({
+      type: "selector",
+      tag: r.name,
+      outbounds: [autoTag, ...r.members],
+      default: autoTag,
+      interrupt_exist_connections: false
+    });
+  }
+  return pairs;
+}
 function ownClashChain(eprox, xprox, origin) {
   const sk = materialize(skeleton_clash_default, origin);
   const [en, xn] = dedupeChainNames(
@@ -9515,41 +9734,13 @@ function ownClashChain(eprox, xprox, origin) {
       g["default-selected"] = "\u9ED8\u8BA4\u4EE3\u7406";
     }
   }
-  const plan = regionPlan(en);
-  const regionGroups = [];
-  for (const r of plan.pairs) {
-    const autoName = `${r.name}-\u81EA\u52A8\u9009\u62E9`;
-    const balanceName = `${r.name}-\u8D1F\u8F7D\u5747\u8861`;
-    regionGroups.push({
-      name: autoName,
-      type: "url-test",
-      hidden: true,
-      url: "https://www.gstatic.com/generate_204",
-      interval: 180,
-      tolerance: 200,
-      "empty-fallback": "REJECT",
-      proxies: r.members
-    });
-    const sel = {
-      name: r.name,
-      type: "select",
-      "empty-fallback": "REJECT",
-      proxies: [autoName, ...r.members, balanceName]
-    };
-    if (r.icon) sel.icon = r.icon;
-    regionGroups.push(sel);
-    regionGroups.push({
-      name: balanceName,
-      type: "load-balance",
-      hidden: true,
-      strategy: "sticky-sessions",
-      url: "https://www.gstatic.com/generate_204",
-      interval: 180,
-      tolerance: 200,
-      "empty-fallback": "REJECT",
-      proxies: r.members
-    });
-  }
+  const plan = regionPlan(en, origin);
+  const regionGroups = clashRegionGroups(plan, origin, {
+    url: "https://www.gstatic.com/generate_204",
+    interval: 180,
+    timeout: 5e3,
+    lazy: false
+  });
   if (regionGroups.length) {
     const NO_INJECT = /* @__PURE__ */ new Set([
       "\u81EA\u52A8\u9009\u62E9",
@@ -9579,6 +9770,7 @@ function ownClashChain(eprox, xprox, origin) {
     sk["proxy-groups"] = [...sk["proxy-groups"] || [], ...regionGroups];
   }
   chainGroupOrder(sk["proxy-groups"] || [], "name");
+  fixDefaultSelected(sk["proxy-groups"] || []);
   return [
     dump(sk, { noRefs: true, lineWidth: 80 }),
     "text/yaml; charset=utf-8"
@@ -9618,26 +9810,7 @@ function ownSingboxChain(enodes, xnodes, origin) {
     out.push(o);
   }
   const plan = regionPlan(en);
-  const regionPairs = [];
-  for (const r of plan.pairs) {
-    const autoTag = `${r.name}-\u81EA\u52A8\u9009\u62E9`;
-    regionPairs.push({
-      type: "urltest",
-      tag: autoTag,
-      outbounds: r.members,
-      url: "https://www.gstatic.com/generate_204",
-      interval: "180s",
-      tolerance: 200,
-      interrupt_exist_connections: false
-    });
-    regionPairs.push({
-      type: "selector",
-      tag: r.name,
-      outbounds: [autoTag, ...r.members],
-      default: autoTag,
-      interrupt_exist_connections: false
-    });
-  }
+  const regionPairs = singboxRegionPairs(plan, "180s");
   if (regionPairs.length) {
     const NO_INJECT = /* @__PURE__ */ new Set([
       "\u81EA\u52A8\u9009\u62E9",
@@ -9832,6 +10005,7 @@ function markChainGroupsClash(cfg) {
       g["default-selected"] = "\u9ED8\u8BA4\u4EE3\u7406";
     }
   }
+  fixDefaultSelected(groups);
   return cfg;
 }
 function finishChainClash(body) {
@@ -9863,6 +10037,9 @@ function markChainGroupsSingbox(cfg) {
         ...o.outbounds.filter((m) => m !== EXIT_AUTO)
       ];
       o.default = EXIT_AUTO;
+    }
+    if (["ClaudeAI", "AI", "EHentai", "TikTok", "Crypto"].includes(o.tag) && Array.isArray(o.outbounds) && o.outbounds.includes("\u9ED8\u8BA4\u4EE3\u7406")) {
+      o.default = "\u9ED8\u8BA4\u4EE3\u7406";
     }
   }
   return cfg;
@@ -9971,26 +10148,7 @@ async function buildConfig(target, items, origin, opts, sink) {
       }
     }
     const sbPlan = regionPlan(tags);
-    const sbPairs = [];
-    const addSbPair = (rname, members) => {
-      const autoTag = `${rname}-\u81EA\u52A8\u9009\u62E9`;
-      sbPairs.push({
-        type: "urltest",
-        tag: autoTag,
-        outbounds: members,
-        url: "https://www.gstatic.com/generate_204",
-        interval: "1m",
-        tolerance: 100,
-        interrupt_exist_connections: false
-      });
-      sbPairs.push({
-        type: "selector",
-        tag: rname,
-        outbounds: [autoTag, ...members],
-        interrupt_exist_connections: false
-      });
-    };
-    for (const p of sbPlan.pairs) addSbPair(p.name, p.members);
+    const sbPairs = singboxRegionPairs(sbPlan, "1m");
     if (sbPairs.length) {
       sbOut.push(...sbPairs);
       const SB_NO_APPEND = /* @__PURE__ */ new Set([
@@ -10059,56 +10217,13 @@ async function buildConfig(target, items, origin, opts, sink) {
     }
     groups.push(g);
   }
-  const plan = regionPlan(names);
-  const regionGroups = [];
-  for (const p of plan.pairs) {
-    const autoName = `${p.name}-\u81EA\u52A8\u9009\u62E9`;
-    regionGroups.push({
-      name: autoName,
-      type: "url-test",
-      interval: 600,
-      timeout: 3e3,
-      url: "https://www.apple.com/library/test/success.html",
-      lazy: true,
-      "max-failed-times": 3,
-      "empty-fallback": "REJECT",
-      tolerance: 50,
-      "exclude-type": "DIRECT",
-      icon: AUTO_ICON,
-      hidden: true,
-      proxies: p.members
-    });
-    const balanceName = `${p.name}-\u8D1F\u8F7D\u5747\u8861`;
-    const sel = {
-      name: p.name,
-      type: "select",
-      interval: 600,
-      timeout: 3e3,
-      url: "https://www.apple.com/library/test/success.html",
-      lazy: true,
-      "max-failed-times": 3,
-      "empty-fallback": "REJECT",
-      proxies: [autoName, ...p.members, balanceName]
-    };
-    if (p.icon) sel.icon = p.icon;
-    regionGroups.push(sel);
-    regionGroups.push({
-      name: balanceName,
-      type: "load-balance",
-      interval: 600,
-      timeout: 3e3,
-      url: "https://www.apple.com/library/test/success.html",
-      lazy: true,
-      "max-failed-times": 3,
-      "empty-fallback": "REJECT",
-      tolerance: 50,
-      "exclude-type": "DIRECT",
-      icon: AUTO_ICON,
-      strategy: "sticky-sessions",
-      hidden: true,
-      proxies: p.members
-    });
-  }
+  const plan = regionPlan(names, origin);
+  const regionGroups = clashRegionGroups(plan, origin, {
+    url: "https://www.apple.com/library/test/success.html",
+    interval: 600,
+    timeout: 3e3,
+    lazy: true
+  });
   if (regionGroups.length) {
     groups.push(...regionGroups);
     const NO_APPEND = /* @__PURE__ */ new Set([
@@ -10144,6 +10259,7 @@ async function buildConfig(target, items, origin, opts, sink) {
       ];
     }
   }
+  fixDefaultSelected(groups);
   defaultGroupFirst(groups, "name");
   sk["proxy-groups"] = groups;
   return [
@@ -10392,6 +10508,12 @@ async function dbStoreLink(env, record, wantCode, hash, force) {
   ).run();
   return code;
 }
+function stampCreated(record, existing) {
+  return {
+    ...record,
+    created: existing && existing.created || record.created || (/* @__PURE__ */ new Date()).toISOString()
+  };
+}
 async function storeLink(env, record, wantCode, force) {
   const hash = await sha256Hex(linkIdentity(record));
   if (env.DB) {
@@ -10405,6 +10527,10 @@ async function storeLink(env, record, wantCode, force) {
     if (existing) {
       if (samePayload(existing, record)) {
         let dirty = false;
+        if (!existing.created) {
+          existing.created = (/* @__PURE__ */ new Date()).toISOString();
+          dirty = true;
+        }
         if (record.name && existing.name !== record.name) {
           existing.name = record.name;
           dirty = true;
@@ -10435,7 +10561,10 @@ async function storeLink(env, record, wantCode, force) {
       }
       if (!force) return null;
     }
-    await env.KV.put("link:" + wantCode, JSON.stringify(record));
+    await env.KV.put(
+      "link:" + wantCode,
+      JSON.stringify(stampCreated(record, existing))
+    );
     await env.KV.put("idx:" + hash, wantCode);
     return wantCode;
   }
@@ -10445,6 +10574,10 @@ async function storeLink(env, record, wantCode, force) {
     const rec = await env.KV.get("link:" + existingCode, "json");
     if (rec && samePayload(rec, record)) {
       let dirty = false;
+      if (!rec.created) {
+        rec.created = (/* @__PURE__ */ new Date()).toISOString();
+        dirty = true;
+      }
       if (record.name && rec.name !== record.name) {
         rec.name = record.name;
         dirty = true;
@@ -10473,7 +10606,10 @@ async function storeLink(env, record, wantCode, force) {
   }
   let code = genCode();
   while (await env.KV.get("link:" + code)) code = genCode();
-  await env.KV.put("link:" + code, JSON.stringify(record));
+  await env.KV.put(
+    "link:" + code,
+    JSON.stringify(stampCreated(record))
+  );
   await env.KV.put(idxKey, code);
   return code;
 }
@@ -10514,11 +10650,11 @@ function validRule(entry, bytes) {
   if (dst.endsWith(".srs")) {
     return bytes.length >= 16 && bytes[0] === 83 && bytes[1] === 82 && bytes[2] === 83;
   }
-  if (bytes.length < 64) return false;
   if (dst.endsWith(".svg")) {
     const head = _dec.decode(bytes.slice(0, 2048));
     return head.includes("<svg") || head.trimStart().startsWith("<?xml");
   }
+  if (bytes.length < 64) return false;
   let i = 0;
   while (i < bytes.length && [32, 9, 10, 13, 11, 12].includes(bytes[i])) i++;
   if (i < bytes.length && bytes[i] === 60) return false;

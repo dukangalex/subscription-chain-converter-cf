@@ -228,7 +228,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",
@@ -308,7 +309,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",

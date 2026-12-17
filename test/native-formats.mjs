@@ -255,8 +255,8 @@ function checkMainGroupNoDirect(label, groupLines, kind, builtin) {
   const surgeGroups = sections.get("Proxy Group") || [];
   const surgeMain = surgeGroups.find((l) => l.startsWith("Proxy ="));
   check("surge: main = auto/region/nodes, region defaults to auto",
-    groupMembersOf(surgeMain, "ini").slice(0, 3).join(",") ===
-      "自动测速,南苏丹,其他节点" &&
+    groupMembersOf(surgeMain, "ini").slice(0, 2).join(",") ===
+      "自动测速,其他节点" && !body.includes("南苏丹") &&
     surgeGroups.some((l) => l.startsWith(
       "其他节点 = select, 其他节点-自动选择, ")) &&
     !surgeGroups.some((l) => l.startsWith("其他节点 =") &&
@@ -297,8 +297,8 @@ function checkMainGroupNoDirect(label, groupLines, kind, builtin) {
   const loonMain = (sections.get("Proxy Group") || [])
     .find((l) => l.startsWith("Proxy ="));
   check("loon: main = auto/region/nodes",
-    groupMembersOf(loonMain, "ini").slice(0, 3).join(",") ===
-      "自动测速,南苏丹,其他节点", loonMain);
+    groupMembersOf(loonMain, "ini").slice(0, 2).join(",") ===
+      "自动测速,其他节点" && !body.includes("南苏丹"), loonMain);
   check("loon: rules intent",
     body.includes("GEOIP,CN,DIRECT") && body.includes("FINAL,Proxy"));
 }
@@ -338,8 +338,8 @@ function checkMainGroupNoDirect(label, groupLines, kind, builtin) {
   const quanxMain = (sections.get("policy") || [])
     .find((l) => l.startsWith("static=Proxy"));
   check("quanx: main = auto/region/nodes",
-    groupMembersOf(quanxMain, "quanx").slice(0, 3).join(",") ===
-      "自动测速,南苏丹,其他节点", quanxMain);
+    groupMembersOf(quanxMain, "quanx").slice(0, 2).join(",") ===
+      "自动测速,其他节点" && !body.includes("南苏丹"), quanxMain);
   check("quanx: filter intent",
     body.includes("geoip, cn, direct") && body.includes("final, Proxy") &&
     body.includes("ip-cidr, 192.168.0.0/16, direct"));
@@ -384,7 +384,7 @@ const chainUrl = (target) =>
     l.startsWith("Proxy ="));
   check("surge chain: main = chain/auto/region/entry nodes",
     JSON.stringify(groupMembersOf(surgeChainMain, "ini")) ===
-      JSON.stringify(["链式落地", "自动测速", "南苏丹",
+      JSON.stringify(["链式落地", "自动测速",
         "其他节点", "SS-Node", "Trojan-Node"]),
     surgeChainMain);
   check("surge chain: group order proxy/landing/entry/auto",
@@ -395,9 +395,9 @@ const chainUrl = (target) =>
     surgeChainGroups.join(" | "));
   check("surge chain: region select defaults auto, ends with chain",
     surgeChainGroups.some((l) => l ===
-      "南苏丹 = select, 南苏丹-自动选择, SS-Node, 链式落地") &&
-    surgeChainGroups.some((l) => l ===
-      "其他节点 = select, 其他节点-自动选择, Trojan-Node, 链式落地"),
+      "其他节点 = select, 其他节点-自动选择, SS-Node, " +
+      "Trojan-Node, 链式落地") &&
+    !surgeChainGroups.some((l) => l.includes("南苏丹")),
     surgeChainGroups.join(" | "));
   const surgeAuto = surgeChainGroups.find((l) =>
     l.startsWith("自动测速 ="));
@@ -447,7 +447,7 @@ const chainUrl = (target) =>
   check("loon chain: main = chain-policy/chain/auto/region/entries",
     JSON.stringify(groupMembersOf(loonChainMain, "ini")) ===
       JSON.stringify(["⛓ 链式代理", "链式落地", "自动测速",
-        "南苏丹", "其他节点", "SS-Node", "Trojan-Node"]),
+        "其他节点", "SS-Node", "Trojan-Node"]),
     loonChainMain);
   check("loon chain: group order proxy/landing/entry/auto",
     JSON.stringify((sections.get("Proxy Group") || [])
@@ -457,9 +457,10 @@ const chainUrl = (target) =>
     (sections.get("Proxy Group") || []).join(" | "));
   check("loon chain: region select defaults auto, ends with chain",
     (sections.get("Proxy Group") || []).some((l) => l ===
-      "南苏丹 = select,南苏丹-自动选择,SS-Node,链式落地") &&
-    (sections.get("Proxy Group") || []).some((l) => l ===
-      "其他节点 = select,其他节点-自动选择,Trojan-Node,链式落地"),
+      "其他节点 = select,其他节点-自动选择,SS-Node," +
+      "Trojan-Node,链式落地") &&
+    !(sections.get("Proxy Group") || []).some((l) =>
+      l.includes("南苏丹")),
     (sections.get("Proxy Group") || []).join(" | "));
   const loonAuto = (sections.get("Proxy Group") || [])
     .find((l) => l.startsWith("自动测速 ="));
@@ -497,7 +498,7 @@ const chainUrl = (target) =>
     .find((l) => l.startsWith("static=Proxy"));
   check("quanx chain: main = chain/auto/region/entry nodes",
     JSON.stringify(groupMembersOf(quanxChainMain, "quanx")) ===
-      JSON.stringify(["链式落地", "自动测速", "南苏丹",
+      JSON.stringify(["链式落地", "自动测速",
         "其他节点", "SS-Node", "Trojan-Node"]),
     quanxChainMain);
   check("quanx chain: policy order proxy/landing/entry/auto",
@@ -508,9 +509,10 @@ const chainUrl = (target) =>
     (sections.get("policy") || []).join(" | "));
   check("quanx chain: region static defaults auto, ends with chain",
     (sections.get("policy") || []).some((l) => l ===
-      "static=南苏丹, 南苏丹-自动选择, SS-Node, 链式落地") &&
-    (sections.get("policy") || []).some((l) => l ===
-      "static=其他节点, 其他节点-自动选择, Trojan-Node, 链式落地"),
+      "static=其他节点, 其他节点-自动选择, SS-Node, " +
+      "Trojan-Node, 链式落地") &&
+    !(sections.get("policy") || []).some((l) =>
+      l.includes("南苏丹")),
     (sections.get("policy") || []).join(" | "));
   const quanxAuto = (sections.get("policy") || [])
     .find((l) => l.startsWith("url-latency-benchmark=自动测速"));
@@ -593,6 +595,45 @@ const chainUrl = (target) =>
   check("same chain code still serves clash via /m/",
     g3.status === 200 &&
     (await g3.text()).includes("dialer-proxy"));
+}
+
+// D7: Surge WireGuard section numbering restarts every build
+// (no cross-request accumulation), while entry + exit tiers of
+// one chain build share the sequence without colliding.
+{
+  const wgYaml = (names) => [
+    "proxies:",
+    ...names.flatMap((name) => [
+      `  - name: ${name}`,
+      "    type: wireguard",
+      `    server: ${name}.example.com`,
+      "    port: 51820",
+      "    private-key: YJ3kQ2mF0aGVyLWtleS1mb3ItdGVzdGluZy1vbmx5MDA=",
+      "    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+      "    ip: 10.0.0.2",
+    ]),
+  ].join("\n");
+  const sections = (body) =>
+    [...body.matchAll(/section-name=(wg\d+)/g)].map((m) => m[1]);
+  const first = await conv("surge", [wgYaml(["wg-a", "wg-b"])]);
+  const second = await conv("surge", [wgYaml(["wg-a", "wg-b"])]);
+  check("surge WG sections restart at wg1 on every build",
+    first.status === 200 && second.status === 200 &&
+    JSON.stringify(sections(first.body)) ===
+      JSON.stringify(["wg1", "wg2"]) &&
+    JSON.stringify(sections(second.body)) ===
+      JSON.stringify(["wg1", "wg2"]) &&
+    !second.body.includes("wg3"),
+    sections(second.body).join(","));
+  const chain = await call("/chain?target=surge&entry=" +
+    encodeURIComponent(wgYaml(["wg-entry"])) + "&exit=" +
+    encodeURIComponent(wgYaml(["wg-exit"])));
+  const chainBody = await chain.text();
+  check("surge WG chain tiers share sequence without collision",
+    chain.status === 200 &&
+    JSON.stringify(sections(chainBody)) ===
+      JSON.stringify(["wg1", "wg2"]),
+    `got ${chain.status}: ${sections(chainBody).join(",")}`);
 }
 
 console.log(failures === 0

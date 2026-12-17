@@ -104,8 +104,6 @@
  "find-process-mode": "strict",
  "etag-support": true,
  "external-controller": "127.0.0.1:9090",
- "external-ui": "ui",
- "external-ui-url": "https://github.com/Zephyruso/zashboard/releases/download/v3.29.1/dist.zip",
  "geodata-mode": false,
  "geodata-loader": "memconservative",
  "geosite-matcher": "succinct",
@@ -432,7 +430,7 @@
     "漏网之鱼",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Global.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Global.svg"
   },
   {
    "interval": 600,
@@ -447,7 +445,7 @@
     "链式落地",
     "自动选择"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Proxy.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Proxy.svg"
   },
   {
    "interval": 600,
@@ -464,7 +462,7 @@
    "proxies": [
     "@POOL@"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Auto.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Auto.svg"
   },
   {
    "interval": 600,
@@ -480,7 +478,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Fcm.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Fcm.svg"
   },
   {
    "interval": 600,
@@ -496,7 +494,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/YouTube.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/YouTube.svg"
   },
   {
    "interval": 600,
@@ -512,7 +510,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Google.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Google.svg"
   },
   {
    "interval": 600,
@@ -529,7 +527,7 @@
     "链式落地"
    ],
    "default-selected": "美国",
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Proxy.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Proxy.svg"
   },
   {
    "interval": 600,
@@ -546,7 +544,7 @@
     "链式落地"
    ],
    "default-selected": "美国",
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/ChatGPT.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/ChatGPT.svg"
   },
   {
    "interval": 600,
@@ -562,7 +560,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/GitHub.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/GitHub.svg"
   },
   {
    "interval": 600,
@@ -578,7 +576,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Microsoft.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Microsoft.svg"
   },
   {
    "interval": 600,
@@ -594,7 +592,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Apple.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Apple.svg"
   },
   {
    "interval": 600,
@@ -610,7 +608,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Telegram.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Telegram.svg"
   },
   {
    "interval": 600,
@@ -626,7 +624,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Steam.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Steam.svg"
   },
   {
    "interval": 600,
@@ -643,7 +641,7 @@
     "链式落地"
    ],
    "default-selected": "日本",
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/TikTok.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/TikTok.svg"
   },
   {
    "interval": 600,
@@ -659,7 +657,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Twitter.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Twitter.svg"
   },
   {
    "interval": 600,
@@ -675,7 +673,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Meta.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Meta.svg"
   },
   {
    "interval": 600,
@@ -691,7 +689,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Line.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Line.svg"
   },
   {
    "interval": 600,
@@ -707,7 +705,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Netflix.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Netflix.svg"
   },
   {
    "interval": 600,
@@ -723,7 +721,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Emby.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Emby.svg"
   },
   {
    "interval": 600,
@@ -739,7 +737,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Pikpak.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Pikpak.svg"
   },
   {
    "interval": 600,
@@ -755,7 +753,7 @@
     "自动选择",
     "链式落地"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Spotify.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Spotify.svg"
   },
   {
    "interval": 600,
@@ -772,7 +770,7 @@
     "链式落地"
    ],
    "default-selected": "日本",
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Bitcoin.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Bitcoin.svg"
   },
   {
    "interval": 600,
@@ -789,7 +787,7 @@
     "链式落地"
    ],
    "default-selected": "美国",
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Ehentai.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Ehentai.svg"
   },
   {
    "interval": 600,
@@ -806,7 +804,7 @@
     "REJECT-DROP"
    ],
    "default-selected": "DIRECT",
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Remote.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Remote.svg"
   },
   {
    "interval": 600,
@@ -822,7 +820,7 @@
     "REJECT-DROP",
     "PASS"
    ],
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/AdBlock.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/AdBlock.svg"
   },
   {
    "interval": 600,
@@ -838,7 +836,7 @@
     "链式落地"
    ],
    "default-selected": "默认代理",
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/Stack.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/Stack.svg"
   },
   {
    "interval": 600,
@@ -857,7 +855,7 @@
     "🇨🇳 直连 | 仅IPv6"
    ],
    "hidden": false,
-   "icon": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/China.svg"
+   "icon": "__PUBLIC_ORIGIN__/rules/icons/China.svg"
   }
  ],
  "rule-providers": {
