@@ -46,11 +46,11 @@ storage and fill the ids in).
    background and the page shows a notice with a **Fill now**
    button if you want it done immediately (no token needed on
    first run; the fill downloads the bundled manifest's files —
-   111 in total: 82 official rule files plus 29 group icons).
+   113 in total: 82 official rule files plus 31 group icons).
    Prefer the command line? The same
    fill can be triggered with
    `curl -X POST https://<your-worker-domain>/admin/refresh`,
-   which returns a JSON status like `{"ok":111,"failed":[]}`.
+   which returns a JSON status like `{"ok":113,"failed":[]}`.
    From then on a daily Cron Trigger (04:35 CST) keeps the mirror
    current, and this endpoint requires a token (see below).
 4. Optional — set a refresh token for later manual refreshes:
@@ -278,8 +278,8 @@ Fresh one-click and `deploy.sh` deployments start on this tier
 automatically; nothing to configure. What each service holds:
 
 - **R2 — the rule mirror.** Object storage is the natural home
-  for the 111 mirrored files (82 rule files including a
-  ~16.5 MB `geoip.dat`, plus 29 group icons): no KV
+  for the 113 mirrored files (82 rule files including a
+  ~16.5 MB `geoip.dat`, plus 31 group icons): no KV
   25 MB value ceiling to grow into, and reads/writes stop
   counting against the KV quotas. R2's free tier (10 GB storage,
   egress free) covers the mirror many times over.
@@ -318,7 +318,7 @@ sibling VPS repository:
 ## Free-tier feasibility
 
 KV free tier: 1 GB storage, 100k reads/day, 1k writes/day. On a
-KV-only deployment one full rule refresh writes ~111 keys (111
+KV-only deployment one full rule refresh writes ~113 keys (113
 files + status), well under a tenth of the daily write budget;
 the largest single value, `clash/geoip.dat` at about 16.5 MB,
 fits under the 25 MB KV value limit, and the whole mirror is
@@ -328,7 +328,7 @@ a single KV write for the status key, and D1 absorbs the link
 traffic (5M row reads / 100k row writes per day free).
 
 One caveat: the Workers **free plan allows 50 subrequests per
-invocation**, while a full refresh fetches 111 files. On the free
+invocation**, while a full refresh fetches 113 files. On the free
 plan a single refresh run therefore fills the mirror
 incrementally — entries that fail keep their previous copy and
 later runs (cron or manual) top them up. For a guaranteed
@@ -399,7 +399,7 @@ deploy.sh             one-command deploy + smoke test
 src/worker.js         the Worker (page, ingestion, builders, KV, HTTP)
 src/skeleton_clash.json    config skeleton (groups, rules, DNS)
 src/skeleton_singbox.json  config skeleton
-src/rules_manifest.json    the 111 mirrored sources (82 rule files + 29 icons)
+src/rules_manifest.json    the 113 mirrored sources (82 rule files + 31 icons)
 test/smoke.mjs        stubbed-KV/fetch test harness: node test/smoke.mjs
 ```
 
@@ -418,11 +418,18 @@ This project stands on the following third-party work:
 - **MaxMind GeoLite2** — the mirrored `GeoLite2-ASN.mmdb`
   ASN database is MaxMind's GeoLite2 data (via the MetaCubeX
   mirror above); GeoLite2 is a trademark of MaxMind, Inc.
-- **HiClash icons** — the 29 group icons mirrored under
+- **HiClash icons** — 29 of the group icons mirrored under
   `icons/` come from the
   [HiClash](https://github.com/dukangalex/HiClash) icon set
   (`assets-v1`); they are re-served from your own deployment
   unchanged.
+- **Simple Icons** — the Claude and GitHub group icons
+  (`assets/icons/Claude.svg`, `assets/icons/GitHub.svg`) are
+  built from the Claude and GitHub glyphs in
+  [Simple Icons](https://simpleicons.org/) (CC0 1.0). Claude
+  is a trademark of Anthropic and GitHub is a trademark of
+  GitHub, Inc.; the marks belong to their respective owners
+  and are used only to label the corresponding proxy groups.
 - **js-yaml** ([nodeca/js-yaml](https://github.com/nodeca/js-yaml))
   — the only runtime dependency, used for YAML parsing and
   generation.

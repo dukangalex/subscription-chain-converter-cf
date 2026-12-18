@@ -866,6 +866,32 @@ let code = null;
     missing.length === 0, missing.join(","));
 }
 
+// ------------------------------------------ skeleton group icons
+// Every skeleton group must carry a non-empty icon that exists in
+// the mirror manifest; Claude/GitHub must use their own brand
+// icons, not the generic Proxy placeholder.
+{
+  const dsts = new Set(manifest.map((e) => e.dst));
+  const bad = [];
+  for (const g of skeletonClash["proxy-groups"] || []) {
+    const icon = String((g && g.icon) || "");
+    const rel = icon.replace("__PUBLIC_ORIGIN__/rules/", "");
+    if (!icon || !dsts.has(rel)) bad.push(`${g && g.name}:${icon || "(none)"}`);
+  }
+  check("every skeleton group icon non-empty and in manifest",
+    bad.length === 0, bad.join(","));
+  const byName = new Map((skeletonClash["proxy-groups"] || [])
+    .map((g) => [g.name, String(g.icon || "")]));
+  check("Claude/GitHub icons are brand icons, not Proxy",
+    byName.get("Claude") === "__PUBLIC_ORIGIN__/rules/icons/Claude.svg" &&
+    byName.get("GitHub") === "__PUBLIC_ORIGIN__/rules/icons/GitHub.svg",
+    `${byName.get("Claude")} ${byName.get("GitHub")}`);
+  check("manifest carries 113 entries / 31 icons",
+    manifest.length === 113 &&
+    manifest.filter((e) => e.dst.startsWith("icons/")).length === 31,
+    `${manifest.length}`);
+}
+
 // ------------------------------------------ DNS dual-stack (IPv4+IPv6)
 // Generated clash + sing-box configs must carry IPv6 DNS endpoints
 // with the direct/proxy posture intact: domestic resolvers tagged
@@ -1724,8 +1750,8 @@ let code = null;
   const skeletonIcons = [...new Set(
     JSON.stringify(skeletonClash)
       .match(/\/rules\/icons\/[A-Za-z]+\.svg/g) || [])];
-  check("audit manifest mirrors 29 icons, 111 entries total",
-    manifest.length === 111 && iconEntries.length === 29 &&
+  check("audit manifest mirrors 31 icons, 113 entries total",
+    manifest.length === 113 && iconEntries.length === 31 &&
     iconEntries.every((e) => e.dst.endsWith(".svg")) &&
     skeletonIcons.every((u) =>
       manifest.some((e) => e.dst === u.slice("/rules/".length))),

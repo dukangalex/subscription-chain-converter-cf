@@ -442,5 +442,13 @@
  {
   "src": "https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v1/Icons/svg/YouTube.svg",
   "dst": "icons/YouTube.svg"
+ },
+ {
+  "src": "https://raw.githubusercontent.com/dukangalex/subscription-chain-converter-cf/main/assets/icons/Claude.svg",
+  "dst": "icons/Claude.svg"
+ },
+ {
+  "src": "https://raw.githubusercontent.com/dukangalex/subscription-chain-converter-cf/main/assets/icons/GitHub.svg",
+  "dst": "icons/GitHub.svg"
  }
 ]
