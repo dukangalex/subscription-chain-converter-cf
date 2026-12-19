@@ -6782,6 +6782,7 @@ function regionPlan(names, origin) {
 }
 function keepPlainNode(name) {
   if (STRONG_INFO.test(name)) return false;
+  if (RESERVED_NAMES.has(name)) return true;
   if (matchedRegions(name).geo.length) return true;
   return !EXCLUDE_FILTER.test(name);
 }
@@ -7078,7 +7079,7 @@ footer a{color:#5eead4}
 <p class="note">\u751F\u6210\u7684\u94FE\u63A5\u53EF\u76F4\u63A5\u5F53\u8BA2\u9605\u5730\u5740\u586B\u8FDB\u5BA2\u6237\u7AEF\uFF0C\u6BCF\u6B21\u66F4\u65B0\u90FD\u4F1A\u91CD\u65B0\u6309\u5165\u53E3\u5230\u51FA\u53E3\u4E32\u597D\u3002\u77ED\u94FE\u91CC\u7684\u5B57\u6BCD\u4EE3\u8868\u683C\u5F0F\uFF1A/m/ Mihomo\u3001/s/ sing-box\u3001/v/ V2Ray\u3001/g/ Surge\u3001/l/ Loon\u3001/q/ Quantumult X\uFF0C\u540C\u4E00\u4E2A\u7801\u6539\u5B57\u6BCD\u5C31\u80FD\u5207\u6362\u683C\u5F0F\uFF0C\u4E0D\u7528\u91CD\u65B0\u751F\u6210\uFF1B/c/ \u662F\u81EA\u9002\u5E94\u94FE\u63A5\uFF1A\u6309\u6765\u53D6\u8BA2\u9605\u7684\u5BA2\u6237\u7AEF\u81EA\u52A8\u51FA\u5BF9\u5E94\u683C\u5F0F\uFF0C\u8BA4\u4E0D\u51FA\u65F6\u6309\u751F\u6210\u65F6\u9009\u7684\u683C\u5F0F\u51FA\u3002</p>
 </div>
 
-<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.45 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
+<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.46 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -7315,7 +7316,7 @@ function attemptC(force){
 // file with the one built into this page; prompt only when newer.
 // The result is cached for a day; dismissing hides that version.
 (function(){
-  var CURVER="1.1.45";
+  var CURVER="1.1.46";
   var REPO="https://github.com/dukangalex/subscription-chain-converter-cf";
   var KEY="conv_update_check";
   function ver(s){return String(s||"").trim().replace(/^v/,"").split(".").map(function(x){return parseInt(x,10)||0})}
@@ -7386,7 +7387,7 @@ function attemptC(force){
 </body>
 </html>
 `;
-var VERSION = "1.1.45";
+var VERSION = "1.1.46";
 var lastAutoFill = 0;
 var _enc = new TextEncoder();
 var _dec = new TextDecoder();
@@ -8134,7 +8135,8 @@ function parseUri(line) {
       return node;
     }
     if (scheme === "tuic") {
-      const [uuid, pwd] = partition(user, ":");
+      const [uuid, userPwd] = partition(user, ":");
+      const pwd = u.password ? safeDecode(u.password) : userPwd;
       const node = {
         name,
         type: "tuic",
@@ -8344,7 +8346,7 @@ function sbToNode(o) {
     }
     return wgNormalize(node2);
   }
-  const node = { name: o.tag, type: t, server: o.server, port: o.server_port };
+  const node = { name: o.tag || t, type: t, server: o.server, port: o.server_port };
   const tls = o.tls || {};
   if (tls.enabled) {
     node.tls = true;
@@ -8365,7 +8367,8 @@ function sbToNode(o) {
     node.network = "ws";
     const ws = {};
     if (tr.path) ws.path = tr.path;
-    const host = (tr.headers || {}).Host;
+    const hdrs = tr.headers || {};
+    const host = hdrs.Host ?? hdrs[Object.keys(hdrs).find((k) => k.toLowerCase() === "host")];
     if (host) ws.headers = { Host: host };
     if (Object.keys(ws).length) node["ws-opts"] = ws;
   } else if (tr.type === "grpc") {
@@ -8391,6 +8394,15 @@ function sbToNode(o) {
     if (o.congestion_control) node["congestion-controller"] = o.congestion_control;
     if (o.udp_relay_mode) node["udp-relay-mode"] = o.udp_relay_mode;
   }
+  if (t === "socks") {
+    node.type = "socks5";
+    if (o.username) node.username = o.username;
+    if (o.password) node.password = o.password;
+  }
+  if (t === "http") {
+    if (o.username) node.username = o.username;
+    if (o.password) node.password = o.password;
+  }
   if (t === "hysteria2") {
     node.password = o.password || o.auth;
     if (isObj(o.obfs) && Object.keys(o.obfs).length) {
@@ -8402,8 +8414,88 @@ function sbToNode(o) {
   }
   return node;
 }
+function isSbOutbound(o) {
+  if (!isObj(o) || !o.type) return false;
+  if (!o.server && !(o.type === "wireguard" && Array.isArray(o.peers))) {
+    return false;
+  }
+  return "server_port" in o || "tag" in o || isObj(o.tls) || "transport" in o;
+}
+function nodeOrSb(o) {
+  return isSbOutbound(o) ? sbToNode(o) : o;
+}
+function dedentCandidates(text) {
+  const lines = String(text).split(/\r\n|\r|\n/);
+  const nonEmpty = lines.filter((l) => l.trim());
+  if (nonEmpty.length < 2) return [];
+  const indentOf = (l) => l.match(/^[ \t]*/)[0];
+  const commonPrefix = (arr) => {
+    let pre2 = indentOf(arr[0]);
+    for (const l of arr.slice(1)) {
+      const ind = indentOf(l);
+      let i = 0;
+      while (i < pre2.length && i < ind.length && pre2[i] === ind[i]) i++;
+      pre2 = pre2.slice(0, i);
+      if (!pre2) break;
+    }
+    return pre2;
+  };
+  const out = [];
+  const push = (cand) => {
+    if (cand && cand !== text && !out.includes(cand)) out.push(cand);
+  };
+  const pre = commonPrefix(nonEmpty);
+  if (pre) {
+    push(lines.map((l) => l.startsWith(pre) ? l.slice(pre.length) : l).join("\n"));
+  }
+  const firstIdx = lines.findIndex((l) => l.trim());
+  const rest = lines.slice(firstIdx + 1).filter((l) => l.trim());
+  if (rest.length) {
+    const restPre = commonPrefix(rest);
+    const first = lines[firstIdx].trimStart();
+    let shift = 0;
+    if (/^-(\s|$)/.test(first)) {
+      const dashAtCommon = rest.some((l) => indentOf(l) === restPre && /^-(\s|$)/.test(l.trimStart()));
+      shift = dashAtCommon ? restPre.length : restPre.length - 2;
+    } else if (/^[^:\s][^:]*:(\s|$)/.test(first)) {
+      shift = restPre.length;
+    }
+    if (shift > 0 && rest.every((l) => indentOf(l).length >= shift)) {
+      push(lines.map((l, i) => {
+        if (i <= firstIdx || !l.trim()) return l;
+        return l.slice(shift);
+      }).join("\n"));
+    }
+  }
+  return out;
+}
+async function classifyYaml(text, depth) {
+  const doc = load(text);
+  if (Array.isArray(doc)) {
+    const items = doc.filter((o) => isObj(o) && o.type && (o.server || isSbOutbound(o)));
+    if (items.length) return items.map(nodeOrSb);
+  }
+  if (isObj(doc)) {
+    if (doc.type && (doc.server || isSbOutbound(doc))) {
+      return [nodeOrSb(doc)];
+    }
+    if (Array.isArray(doc.proxies) && doc.proxies.length) {
+      return doc.proxies.filter(isObj).map(nodeOrSb);
+    }
+    if (nonEmptyObj(doc["proxy-providers"]) && depth < 2) {
+      const nodes = [];
+      for (const pv of Object.values(doc["proxy-providers"])) {
+        const url = isObj(pv) ? pv.url : void 0;
+        if (url) nodes.push(...await nodesFromUrl(url, depth + 1));
+      }
+      if (nodes.length) return nodes;
+    }
+  }
+  return [];
+}
 async function classifyText(text, depth) {
-  text = String(text).trim();
+  const original = String(text);
+  text = original.trim();
   if (!text) return [];
   if (/\[interface\]/i.test(text) && /privatekey\s*=/i.test(text)) {
     const confNodes = parseWgConf(text);
@@ -8414,7 +8506,9 @@ async function classifyText(text, depth) {
       const doc = JSON.parse(text);
       const masqueNode = parseWarpMasqueAccount(doc);
       if (masqueNode) return [masqueNode];
-      if (isObj(doc) && doc.type && doc.server) return [doc];
+      if (isObj(doc) && doc.type && (doc.server || isSbOutbound(doc))) {
+        return [nodeOrSb(doc)];
+      }
       if (isObj(doc) && (Array.isArray(doc.outbounds) || Array.isArray(doc.endpoints))) {
         const leaves = (doc.outbounds || []).filter((o) => isObj(o) && !GROUP_TYPES.has(o.type) && !BUILTIN_TYPES.has(o.type) && o.server);
         const eps = (doc.endpoints || []).filter((o) => isObj(o) && o.type === "wireguard");
@@ -8424,27 +8518,16 @@ async function classifyText(text, depth) {
     } catch {
     }
   }
-  try {
-    const doc = load(text);
-    if (Array.isArray(doc)) {
-      const items = doc.filter((o) => isObj(o) && o.type && o.server);
-      if (items.length) return items;
+  for (const cand of /* @__PURE__ */ new Set([
+    text,
+    ...dedentCandidates(original),
+    ...dedentCandidates(text)
+  ])) {
+    try {
+      const nodes = await classifyYaml(cand, depth);
+      if (nodes.length) return nodes;
+    } catch {
     }
-    if (isObj(doc)) {
-      if (doc.type && doc.server) return [doc];
-      if (Array.isArray(doc.proxies) && doc.proxies.length) {
-        return doc.proxies.filter(isObj);
-      }
-      if (nonEmptyObj(doc["proxy-providers"]) && depth < 2) {
-        const nodes = [];
-        for (const pv of Object.values(doc["proxy-providers"])) {
-          const url = isObj(pv) ? pv.url : void 0;
-          if (url) nodes.push(...await nodesFromUrl(url, depth + 1));
-        }
-        if (nodes.length) return nodes;
-      }
-    }
-  } catch {
   }
   try {
     const decoded = b64ToText(text);
@@ -8519,6 +8602,16 @@ async function nodesFromUrl(url, depth, sink) {
   }
   return [];
 }
+function wsHostNormalize(node) {
+  const ws = node["ws-opts"];
+  if (!isObj(ws) || !isObj(ws.headers)) return node;
+  const keys = Object.keys(ws.headers).filter((k) => k !== "Host" && k.toLowerCase() === "host");
+  if (!keys.length) return node;
+  const headers = { ...ws.headers };
+  if (headers.Host === void 0) headers.Host = headers[keys[0]];
+  for (const k of keys) delete headers[k];
+  return { ...node, "ws-opts": { ...ws, headers } };
+}
 async function gather(items, sink) {
   const nodes = [];
   const seen = /* @__PURE__ */ new Map();
@@ -8545,6 +8638,7 @@ async function gather(items, sink) {
       if (!n.server || !n.type) continue;
       n = obfsNormalize(wgNormalize(n));
       if (!n) continue;
+      n = wsHostNormalize(n);
       if (["username", "password"].some((k) => typeof n[k] === "string" && ["none", "null"].includes(n[k].trim().toLowerCase()))) {
         n = { ...n };
         for (const k of ["username", "password"]) {
@@ -8594,7 +8688,8 @@ function transportSb(node) {
   if (net === "ws") {
     const ws = node["ws-opts"] || {};
     const tr = { type: "ws", path: ws.path || "/" };
-    const host = (ws.headers || {}).Host;
+    const hdrs = ws.headers || {};
+    const host = hdrs.Host ?? hdrs.host;
     if (host) tr.headers = { Host: host };
     return tr;
   }
@@ -8701,6 +8796,11 @@ function sbEmit(node) {
     if (node.username) ob.username = node.username;
     if (node.password) ob.password = node.password;
     if (node.tls) ob.tls = tlsSb(node);
+  } else if (t === "socks5" || t === "socks") {
+    ob.type = "socks";
+    ob.version = "5";
+    if (node.username) ob.username = node.username;
+    if (node.password) ob.password = node.password;
   } else {
     throw new Error(`unsupported node type for sing-box: ${t}`);
   }
@@ -8717,6 +8817,8 @@ var SB_SUPPORTED = /* @__PURE__ */ new Set([
   "hy2",
   "anytls",
   "http",
+  "socks5",
+  "socks",
   "wireguard"
 ]);
 function sbEmitAll(nodes) {
@@ -8778,7 +8880,8 @@ function sniOf(node) {
   return node.servername || node.sni || "";
 }
 function wsHostOf(node) {
-  return ((node["ws-opts"] || {}).headers || {}).Host || "";
+  const h = (node["ws-opts"] || {}).headers || {};
+  return h.Host || h.host || "";
 }
 function wsPathOf(node) {
   return (node["ws-opts"] || {}).path || "";

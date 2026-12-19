@@ -2087,6 +2087,210 @@ let code = null;
 }
 
 
+// Single-node shape defects (2026-12-19 audit): TUIC link password,
+// bare sing-box outbound (JSON / array / YAML), indented YAML paste,
+// reserved group name as node name, socks5 sing-box emit, lowercase
+// ws-opts host header.
+{
+  const yamlMod = await import("js-yaml");
+  const yamlLoad = yamlMod.load || (yamlMod.default && yamlMod.default.load);
+  const enc = encodeURIComponent;
+  const clashOf = async (items) => {
+    const doc = yamlLoad(await (await call(
+      `/conv?target=clash&url=${enc(items)}`)).text());
+    return Object.fromEntries(
+      (doc.proxies || []).filter((x) => x && x.name)
+        .map((x) => [x.name, x]));
+  };
+  const sbOf = async (items) => {
+    const doc = JSON.parse(await (await call(
+      `/conv?target=singbox&url=${enc(items)}`)).text());
+    return Object.fromEntries(
+      (doc.outbounds || []).filter((x) => x && x.tag)
+        .map((x) => [x.tag, x]));
+  };
+  const UUID = "11111111-1111-1111-1111-111111111111";
+
+  // 1. TUIC share link: password is the URL password part.
+  const tuicLink =
+    `tuic://${UUID}:tuicpw@tuic.example.com:443` +
+    `?sni=tuic.example.com#TuicNode`;
+  const tuicClash = await clashOf(tuicLink);
+  check("single/tuic link clash password kept",
+    tuicClash["TuicNode"]?.uuid === UUID &&
+    tuicClash["TuicNode"]?.password === "tuicpw",
+    JSON.stringify(tuicClash["TuicNode"]));
+  const tuicSb = await sbOf(tuicLink);
+  check("single/tuic link singbox password kept",
+    tuicSb["TuicNode"]?.password === "tuicpw",
+    JSON.stringify(tuicSb["TuicNode"]));
+  const tuicV2 = Buffer.from(await (await call(
+    `/sub?target=v2ray&url=${enc(tuicLink)}`)).text(),
+    "base64").toString("utf8");
+  check("single/tuic link v2ray round-trip password kept",
+    tuicV2.includes(`tuic://${UUID}:tuicpw@`), tuicV2.trim());
+
+  // 2. Bare sing-box outbound: JSON object, JSON array, YAML.
+  const sbSingle = JSON.stringify({
+    type: "vless", tag: "SbSingle", server: "sb.example.com",
+    server_port: 443, uuid: UUID,
+    tls: { enabled: true, server_name: "sb.example.com" },
+    transport: { type: "ws", path: "/ws",
+      headers: { host: "ws.example.com" } },
+  });
+  const sbClash = await clashOf(sbSingle);
+  check("single/sb json outbound becomes clash node",
+    sbClash["SbSingle"]?.port === 443 &&
+    sbClash["SbSingle"]?.network === "ws" &&
+    sbClash["SbSingle"]?.tls === true &&
+    !("tag" in (sbClash["SbSingle"] || {})) &&
+    !("server_port" in (sbClash["SbSingle"] || {})) &&
+    !("transport" in (sbClash["SbSingle"] || {})),
+    JSON.stringify(sbClash["SbSingle"]));
+  check("single/sb json ws host header folded to Host",
+    sbClash["SbSingle"]?.["ws-opts"]?.headers?.Host ===
+      "ws.example.com" &&
+    !("host" in (sbClash["SbSingle"]?.["ws-opts"]?.headers || {})),
+    JSON.stringify(sbClash["SbSingle"]?.["ws-opts"]));
+  const sbArr = JSON.stringify([{
+    type: "shadowsocks", tag: "SbArr", server: "arr.example.com",
+    server_port: 8388, method: "aes-256-gcm", password: "pw",
+  }]);
+  const arrClash = await clashOf(sbArr);
+  check("single/sb json array outbound becomes clash ss node",
+    arrClash["SbArr"]?.type === "ss" &&
+    arrClash["SbArr"]?.port === 8388 &&
+    arrClash["SbArr"]?.cipher === "aes-256-gcm" &&
+    arrClash["SbArr"]?.password === "pw",
+    JSON.stringify(arrClash["SbArr"]));
+  const sbYaml = [
+    "type: vless", "tag: SbYaml", "server: sby.example.com",
+    "server_port: 443", `uuid: ${UUID}`,
+    "tls:", "  enabled: true", "  server_name: sby.example.com",
+    "transport:", "  type: ws", "  path: /ws",
+    "  headers:", "    host: wsy.example.com",
+  ].join("\n");
+  const sbYamlClash = await clashOf(sbYaml);
+  check("single/sb yaml outbound becomes clash node",
+    sbYamlClash["SbYaml"]?.port === 443 &&
+    sbYamlClash["SbYaml"]?.network === "ws" &&
+    sbYamlClash["SbYaml"]?.["ws-opts"]?.headers?.Host ===
+      "wsy.example.com" &&
+    !("server_port" in (sbYamlClash["SbYaml"] || {})),
+    JSON.stringify(sbYamlClash["SbYaml"]));
+
+  // 3. Indented YAML paste (copied from under proxies:).
+  const indentedList = [
+    "  - name: IndentA", "    type: vless",
+    "    server: a.example.com", "    port: 443",
+    `    uuid: ${UUID}`,
+    "  - name: IndentB", "    type: ss",
+    "    server: b.example.com", "    port: 8388",
+    "    cipher: aes-256-gcm", "    password: pw",
+  ].join("\n");
+  const indClash = await clashOf(indentedList);
+  check("single/indented yaml list both nodes kept",
+    indClash["IndentA"]?.type === "vless" &&
+    indClash["IndentB"]?.type === "ss" &&
+    indClash["IndentB"]?.port === 8388,
+    JSON.stringify(Object.keys(indClash)));
+  const indentedSingle = [
+    "  - name: IndentSingle", "    type: vless",
+    "    server: c.example.com", "    port: 443",
+    `    uuid: ${UUID}`,
+  ].join("\n");
+  const indSingle = await clashOf(indentedSingle);
+  check("single/indented yaml single list item kept",
+    indSingle["IndentSingle"]?.server === "c.example.com",
+    JSON.stringify(Object.keys(indSingle)));
+  const indentedMap = [
+    "  name: IndentMap", "  type: vless",
+    "  server: d.example.com", "  port: 443",
+    `  uuid: ${UUID}`,
+  ].join("\n");
+  const indMap = await clashOf(indentedMap);
+  check("single/indented yaml single mapping kept",
+    indMap["IndentMap"]?.server === "d.example.com",
+    JSON.stringify(Object.keys(indMap)));
+
+  // 4. Node named exactly a reserved group name survives, renamed.
+  const reservedYaml = [
+    "proxies:",
+    `  - {name: 自动选择, type: vless, server: r1.example.com, port: 443, uuid: ${UUID}}`,
+    `  - {name: 默认代理, type: vless, server: r2.example.com, port: 443, uuid: ${UUID}}`,
+    `  - {name: GLOBAL, type: vless, server: r3.example.com, port: 443, uuid: ${UUID}}`,
+  ].join("\n");
+  const resClash = await clashOf(reservedYaml);
+  check("single/reserved names renamed not dropped (clash)",
+    !!resClash["节点-自动选择"] && !!resClash["节点-默认代理"] &&
+    !!resClash["节点-GLOBAL"],
+    JSON.stringify(Object.keys(resClash)));
+  const resSb = await sbOf(reservedYaml);
+  check("single/reserved names renamed not dropped (singbox)",
+    !!resSb["节点-自动选择"] && !!resSb["节点-默认代理"] &&
+    !!resSb["节点-GLOBAL"],
+    JSON.stringify(Object.keys(resSb)));
+
+  // 5. socks5 node emits a sing-box socks outbound; ssr stays an
+  // explicit error.
+  const socksYaml = [
+    "name: SocksNode", "type: socks5",
+    "server: socks.example.com", "port: 1080",
+    "username: su", "password: sp",
+  ].join("\n");
+  const socksSb = await sbOf(socksYaml);
+  check("single/socks5 singbox socks outbound",
+    socksSb["SocksNode"]?.type === "socks" &&
+    socksSb["SocksNode"]?.version === "5" &&
+    socksSb["SocksNode"]?.server_port === 1080 &&
+    socksSb["SocksNode"]?.username === "su" &&
+    socksSb["SocksNode"]?.password === "sp",
+    JSON.stringify(socksSb["SocksNode"]));
+  const ssrYaml = [
+    "name: SsrNode", "type: ssr", "server: ssr.example.com",
+    "port: 8388", "cipher: aes-256-gcm", "password: pw",
+    "protocol: origin", "obfs: plain",
+  ].join("\n");
+  const ssrResp = await call(
+    `/conv?target=singbox&url=${enc(ssrYaml)}`);
+  const ssrBody = await ssrResp.text();
+  check("single/ssr singbox explicit error",
+    ssrResp.status !== 200 || ssrBody.includes("没有可用节点"),
+    `status ${ssrResp.status}: ${ssrBody.slice(0, 120)}`);
+
+  // 6. Lowercase ws-opts host from YAML and JSON entrances.
+  const wsYaml = [
+    "name: WsYaml", "type: vless", "server: w.example.com",
+    "port: 443", `uuid: ${UUID}`, "network: ws",
+    "ws-opts:", "  path: /ws", "  headers:",
+    "    host: wshost.example.com",
+  ].join("\n");
+  const wsYamlClash = await clashOf(wsYaml);
+  check("single/ws yaml lowercase host folded to Host",
+    wsYamlClash["WsYaml"]?.["ws-opts"]?.headers?.Host ===
+      "wshost.example.com" &&
+    !("host" in (wsYamlClash["WsYaml"]?.["ws-opts"]?.headers || {})),
+    JSON.stringify(wsYamlClash["WsYaml"]?.["ws-opts"]));
+  const wsYamlSb = await sbOf(wsYaml);
+  check("single/ws yaml singbox transport Host kept",
+    wsYamlSb["WsYaml"]?.transport?.headers?.Host ===
+      "wshost.example.com",
+    JSON.stringify(wsYamlSb["WsYaml"]?.transport));
+  const wsJson = JSON.stringify({
+    name: "WsJson", type: "vless", server: "wj.example.com",
+    port: 443, uuid: UUID, network: "ws",
+    "ws-opts": { path: "/ws",
+      headers: { host: "wjhost.example.com" } },
+  });
+  const wsJsonClash = await clashOf(wsJson);
+  check("single/ws json lowercase host folded to Host",
+    wsJsonClash["WsJson"]?.["ws-opts"]?.headers?.Host ===
+      "wjhost.example.com" &&
+    !("host" in (wsJsonClash["WsJson"]?.["ws-opts"]?.headers || {})),
+    JSON.stringify(wsJsonClash["WsJson"]?.["ws-opts"]));
+}
+
+
 console.log(failures === 0
   ? "SMOKE OK — all assertions passed"
   : `SMOKE FAILED — ${failures} assertion(s) failed`);
