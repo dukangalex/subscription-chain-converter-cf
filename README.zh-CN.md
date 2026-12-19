@@ -181,7 +181,11 @@ Clash YAML 节点（如从 Mihomo 配置里复制出的一个 WireGuard 节点�
   （如 wgcf 生成的 `.conf`），本工具不注册 WARP 账号。wgcf 配置不
   带 `reserved`（client_id）——端点需要时，在 `[Peer]` 段加一行
   `Reserved = a,b,c` 或在链接里加 `reserved=a,b,c`；缺失时部分
-  WARP 端点会拒绝握手。
+  WARP 端点会拒绝握手。多 `Address` 的 `.conf`（如 ULA 与公网
+  /64 并存，多行或逗号分隔）同样支持：单值字段（Mihomo
+  `ip`/`ipv6`、Surge `self-ip`、Loon `interface-ip`）不论顺序都
+  以公网地址作出口源，sing-box/V2Ray 保留全部地址且公网在前，
+  `AllowedIPs = ::/0` 原样保留；只有 ULA 时如实保留，不编造。
 - MASQUE 输入是 Mihomo YAML 节点（`type: masque`，如 usque 为 WARP
   CONNECT-IP 生成的配置），或整块 WARP MASQUE 账号 JSON
   （`private_key` + `endpoint_pub_key` + `endpoint_v4`/`endpoint_v6`，

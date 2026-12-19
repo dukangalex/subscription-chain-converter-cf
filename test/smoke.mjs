@@ -1354,6 +1354,58 @@ let code = null;
     (await masqueSb.text()).includes("MASQUE"));
 }
 
+// Multi-Address .conf (ULA + public /64): the public address is
+// the exit source in single-value fields regardless of order;
+// sing-box keeps every address, public first; AllowedIPs ::/0
+// is preserved verbatim; ULA-only stays ULA (never invented).
+{
+  const enc = encodeURIComponent;
+  const mk = (addrs) => [
+    "[Interface]",
+    "PrivateKey = YJ3kQ2mF0aGVyLWtleS1mb3ItdGVzdGluZy1vbmx5MDA=",
+    ...addrs,
+    "DNS = 1.1.1.1, 2606:4700:4700::1111",
+    "MTU = 1420",
+    "[Peer]",
+    "PublicKey = bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+    "AllowedIPs = ::/0",
+    "Endpoint = wg.example.com:51820",
+    "PersistentKeepalive = 25",
+  ].join("\n");
+  for (const [label, conf] of [
+    ["ula-first", mk(["Address = fd00:db8::2/64",
+      "Address = 2001:db8:1::2/64"])],
+    ["public-first", mk(["Address = 2001:db8:1::2/64",
+      "Address = fd00:db8::2/64"])],
+    ["comma", mk(["Address = fd00:db8::2/64, 2001:db8:1::2/64"])],
+  ]) {
+    const clash = await (await call(
+      `/conv?target=clash&url=${enc(conf)}`)).text();
+    check(`wg multi-address ${label} clash picks public ipv6`,
+      clash.includes("ipv6: 2001:db8:1::2") &&
+      !clash.includes("ipv6: fd00") && clash.includes("- ::/0"));
+    const sb = JSON.parse(await (await call(
+      `/conv?target=singbox&url=${enc(conf)}`)).text());
+    check(`wg multi-address ${label} sing-box keeps all, public first`,
+      JSON.stringify(sb.endpoints[0].address) ===
+        JSON.stringify(["2001:db8:1::2/64", "fd00:db8::2/64"]) &&
+      JSON.stringify(sb.endpoints[0].peers[0].allowed_ips) ===
+        JSON.stringify(["::/0"]));
+    const surge = await (await call(
+      `/sub?target=surge&url=${enc(conf)}`)).text();
+    const loon = await (await call(
+      `/sub?target=loon&url=${enc(conf)}`)).text();
+    check(`wg multi-address ${label} surge/loon pick public`,
+      surge.includes("self-ip-v6 = 2001:db8:1::2") &&
+      loon.includes("interface-ipv6=2001:db8:1::2"));
+  }
+  const ulaOnly = mk(["Address = fd7a::2/64"]);
+  const clashUla = await (await call(
+    `/conv?target=clash&url=${enc(ulaOnly)}`)).text();
+  check("wg ula-only kept as-is",
+    clashUla.includes("ipv6: fd7a::2"));
+}
+
 // Single pasted Clash YAML node (no proxies: wrapper) converts too,
 // fields preserved; Surge/Loon render WG without a false skip note.
 {
