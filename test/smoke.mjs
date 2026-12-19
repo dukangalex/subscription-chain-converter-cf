@@ -1819,6 +1819,222 @@ let code = null;
     `got ${iconResp.status}`);
 }
 
+// ------------------------------------------ obfs=none normalization
+// Providers hand out hysteria2 obfs=none for "no obfuscation";
+// Mihomo reads any obfs value as enabled and rejects the whole
+// config for the missing obfs password. none/empty (any case)
+// strips obfs fields in every entrance (link / Clash YAML /
+// sing-box JSON) and every output; salamander without a password
+// drops the node; salamander with a password and snell http/tls
+// survive verbatim.
+{
+  const yamlMod = await import("js-yaml");
+  const yamlLoad = yamlMod.load || (yamlMod.default && yamlMod.default.load);
+  const enc = encodeURIComponent;
+  const linkPool = [
+    "vless://99999999-9999-9999-9999-999999999999@vl.example.com:443?security=none#VL-Plain",
+    "hysteria2://pw@hy2none.example.com:443?sni=hy2none.example.com&obfs=none#HY2None",
+    "hy2://pw@hy2caps.example.com:443?obfs=NONE&obfs-password=orphan#HY2Caps",
+    "hysteria2://pw@hy2empty.example.com:443?obfs=&obfs-password=orphan#HY2Empty",
+    "hysteria2://pw@hy2sala.example.com:443?obfs=salamander&obfs-password=obfspw#HY2Sala",
+    "hysteria2://pw@hy2nopw.example.com:443?obfs=salamander#HY2SalaNoPw",
+    "hysteria2://pw@hy2plain.example.com:443#HY2Plain",
+    "snell://psk@snnone.example.com:443?version=4&obfs=none&obfs-host=x.example.com#SnellNone",
+    "snell://psk@snhttp.example.com:443?version=4&obfs=http&obfs-host=bing.com#SnellHttp",
+    "snell://psk@sntls.example.com:443?version=4&obfs=tls&obfs-host=bing.com#SnellTls",
+  ].join("|");
+  const noObfsKeys = (p) => p && !("obfs" in p) &&
+    !("obfs-password" in p) && !("obfs-opts" in p);
+
+  const clashDoc = yamlLoad(await (await call(
+    `/conv?target=clash&url=${enc(linkPool)}`)).text());
+  const cp = Object.fromEntries(
+    (clashDoc.proxies || []).map((p) => [p.name, p]));
+  check("obfs/link clash hy2 obfs=none stripped",
+    noObfsKeys(cp["HY2None"]), JSON.stringify(cp["HY2None"]));
+  check("obfs/link clash hy2 obfs=NONE+orphan password stripped",
+    noObfsKeys(cp["HY2Caps"]), JSON.stringify(cp["HY2Caps"]));
+  check("obfs/link clash hy2 obfs empty+orphan password stripped",
+    noObfsKeys(cp["HY2Empty"]), JSON.stringify(cp["HY2Empty"]));
+  check("obfs/link clash hy2 salamander+password kept",
+    cp["HY2Sala"]?.obfs === "salamander" &&
+    cp["HY2Sala"]?.["obfs-password"] === "obfspw",
+    JSON.stringify(cp["HY2Sala"]));
+  check("obfs/link clash hy2 salamander without password dropped",
+    !cp["HY2SalaNoPw"]);
+  check("obfs/link clash hy2 no obfs params stays clean",
+    noObfsKeys(cp["HY2Plain"]), JSON.stringify(cp["HY2Plain"]));
+  check("obfs/link clash snell obfs=none stripped",
+    noObfsKeys(cp["SnellNone"]), JSON.stringify(cp["SnellNone"]));
+  check("obfs/link clash snell obfs=http kept",
+    cp["SnellHttp"]?.["obfs-opts"]?.mode === "http" &&
+    cp["SnellHttp"]?.["obfs-opts"]?.host === "bing.com",
+    JSON.stringify(cp["SnellHttp"]));
+  check("obfs/link clash snell obfs=tls kept",
+    cp["SnellTls"]?.["obfs-opts"]?.mode === "tls",
+    JSON.stringify(cp["SnellTls"]));
+
+  const sbDoc = JSON.parse(await (await call(
+    `/conv?target=singbox&url=${enc(linkPool)}`)).text());
+  const so = Object.fromEntries(
+    (sbDoc.outbounds || []).map((o) => [o.tag, o]));
+  check("obfs/link singbox hy2 obfs=none has no obfs object",
+    so["HY2None"] && !("obfs" in so["HY2None"]),
+    JSON.stringify(so["HY2None"]));
+  check("obfs/link singbox hy2 salamander+password kept",
+    so["HY2Sala"]?.obfs?.type === "salamander" &&
+    so["HY2Sala"]?.obfs?.password === "obfspw",
+    JSON.stringify(so["HY2Sala"]));
+  check("obfs/link singbox salamander-no-password dropped, snell skipped",
+    !so["HY2SalaNoPw"] && !so["SnellNone"] && !so["SnellHttp"]);
+
+  const v2 = Buffer.from(await (await call(
+    `/sub?target=v2ray&url=${enc(linkPool)}`)).text(),
+    "base64").toString("utf8");
+  const v2line = (frag) => v2.split("\n")
+    .find((l) => l.includes("#" + frag)) || "";
+  check("obfs/link v2ray hy2 obfs=none link has no obfs params",
+    v2line("HY2None").startsWith("hysteria2://") &&
+    !v2line("HY2None").includes("obfs"),
+    v2line("HY2None"));
+  check("obfs/link v2ray hy2 salamander params kept",
+    v2line("HY2Sala").includes("obfs=salamander") &&
+    v2line("HY2Sala").includes("obfs-" + "password=obfspw") &&
+    v2line("HY2Sala"));
+  check("obfs/link v2ray salamander-no-password and snell absent",
+    !v2.includes("HY2SalaNoPw") && !v2.includes("SnellNone"));
+
+  for (const target of ["surge", "loon"]) {
+    const body = await (await call(
+      `/sub?target=${target}&url=${enc(linkPool)}`)).text();
+    const line = (name) => body.split("\n")
+      .find((l) => l.startsWith(name + " =") ||
+        l.startsWith(name + "=")) || "";
+    check(`obfs/link ${target} hy2 obfs=none line has no obfs`,
+      line("HY2None").includes("hysteria2") &&
+      !line("HY2None").includes("obfs"), line("HY2None"));
+    check(`obfs/link ${target} hy2 salamander kept`,
+      line("HY2Sala").includes("obfs=salamander") &&
+      line("HY2Sala").includes("obfs-" + "password=obfspw") &&
+      line("HY2Sala"));
+    check(`obfs/link ${target} snell none stripped, http kept`,
+      line("SnellNone").includes("snell") &&
+      !line("SnellNone").includes("obfs") &&
+      line("SnellHttp").includes("obfs=http"),
+      line("SnellNone") + " || " + line("SnellHttp"));
+    check(`obfs/link ${target} salamander-no-password absent`,
+      !body.includes("HY2SalaNoPw"));
+  }
+  const quanxBody = await (await call(
+    `/sub?target=quanx&url=${enc(linkPool)}`)).text();
+  check("obfs/link quanx hy2/snell skipped, vless present",
+    quanxBody.includes("VL-Plain") &&
+    !quanxBody.includes("HY2None") && !quanxBody.includes("SnellNone"));
+
+  // Clash YAML entrance.
+  const yamlPool = [
+    "proxies:",
+    "  - {name: YNone, type: hysteria2, server: y1.example.com, port: 443, password: pw, obfs: none}",
+    "  - {name: YEmpty, type: hysteria2, server: y2.example.com, port: 443, password: pw, obfs: '', obfs-password: orphan}",
+    "  - {name: YSala, type: hysteria2, server: y3.example.com, port: 443, password: pw, obfs: salamander, obfs-password: obfspw}",
+    "  - {name: YNoPw, type: hysteria2, server: y4.example.com, port: 443, password: pw, obfs: salamander}",
+    "  - {name: YSnellNone, type: snell, server: y5.example.com, port: 443, psk: p, version: 4, obfs-opts: {mode: none, host: x.example.com}}",
+    "  - {name: YSnellHttp, type: snell, server: y6.example.com, port: 443, psk: p, version: 4, obfs-opts: {mode: http, host: bing.com}}",
+    "  - {name: YSnellFlat, type: snell, server: y7.example.com, port: 443, psk: p, version: 4, obfs: tls}",
+  ].join("\n");
+  const yDoc = yamlLoad(await (await call(
+    `/conv?target=clash&url=${enc(yamlPool)}`)).text());
+  const yp = Object.fromEntries(
+    (yDoc.proxies || []).map((p) => [p.name, p]));
+  check("obfs/yaml clash hy2 obfs none/empty stripped",
+    noObfsKeys(yp["YNone"]) && noObfsKeys(yp["YEmpty"]),
+    JSON.stringify([yp["YNone"], yp["YEmpty"]]));
+  check("obfs/yaml clash salamander kept, no-password dropped",
+    yp["YSala"]?.obfs === "salamander" &&
+    yp["YSala"]?.["obfs-password"] === "obfspw" && !yp["YNoPw"]);
+  check("obfs/yaml clash snell mode none stripped, http kept",
+    noObfsKeys(yp["YSnellNone"]) &&
+    yp["YSnellHttp"]?.["obfs-opts"]?.mode === "http",
+    JSON.stringify([yp["YSnellNone"], yp["YSnellHttp"]]));
+  check("obfs/yaml clash snell flat obfs tls normalized to obfs-opts",
+    yp["YSnellFlat"]?.["obfs-opts"]?.mode === "tls" &&
+    !("obfs" in (yp["YSnellFlat"] || {})),
+    JSON.stringify(yp["YSnellFlat"]));
+
+  // sing-box JSON entrance.
+  const sbIn = JSON.stringify({ outbounds: [
+    { type: "hysteria2", tag: "JNone", server: "j1.example.com",
+      server_port: 443, password: "pw", obfs: { type: "none" } },
+    { type: "hysteria2", tag: "JSala", server: "j2.example.com",
+      server_port: 443, password: "pw",
+      obfs: { type: "salamander", password: "obfspw" } },
+    { type: "hysteria2", tag: "JNoPw", server: "j3.example.com",
+      server_port: 443, password: "pw", obfs: { type: "salamander" } },
+    { type: "hysteria2", tag: "JPwOnly", server: "j4.example.com",
+      server_port: 443, password: "pw", obfs: { password: "obfspw" } },
+    { type: "hysteria2", tag: "JEmpty", server: "j5.example.com",
+      server_port: 443, password: "pw", obfs: {} },
+  ] });
+  const jDoc = yamlLoad(await (await call(
+    `/conv?target=clash&url=${enc(sbIn)}`)).text());
+  const jp = Object.fromEntries(
+    (jDoc.proxies || []).map((p) => [p.name, p]));
+  check("obfs/json clash obfs type none stripped",
+    noObfsKeys(jp["JNone"]), JSON.stringify(jp["JNone"]));
+  check("obfs/json clash salamander kept, no-password dropped",
+    jp["JSala"]?.obfs === "salamander" &&
+    jp["JSala"]?.["obfs-password"] === "obfspw" && !jp["JNoPw"]);
+  check("obfs/json clash password-only defaults salamander, empty clean",
+    jp["JPwOnly"]?.obfs === "salamander" &&
+    jp["JPwOnly"]?.["obfs-password"] === "obfspw" &&
+    noObfsKeys(jp["JEmpty"]),
+    JSON.stringify([jp["JPwOnly"], jp["JEmpty"]]));
+
+  // Chain: exit hy2 obfs=none + salamander, entry plain vless.
+  const exitPool = [
+    "hysteria2://pw@chainnone.example.com:443?obfs=none#ChainNone",
+    "hysteria2://pw@chainsala.example.com:443?obfs=salamander&obfs-password=obfspw#ChainSala",
+    "hysteria2://pw@chainnopw.example.com:443?obfs=salamander#ChainNoPw",
+  ].join("|");
+  const chainDoc = yamlLoad(await (await call(
+    `/chain?target=clash&entry=${enc(ENTRY)}&exit=${enc(exitPool)}`))
+    .text());
+  const chainExit = (chainDoc.proxies || [])
+    .filter((p) => p["dialer-proxy"]);
+  const cNone = chainExit.find((p) => p.name.includes("ChainNone"));
+  const cSala = chainExit.find((p) => p.name.includes("ChainSala"));
+  check("obfs/chain clash exit obfs=none stripped, dialer kept",
+    !!cNone && noObfsKeys(cNone), JSON.stringify(cNone));
+  check("obfs/chain clash exit salamander kept, no-password dropped",
+    cSala?.obfs === "salamander" &&
+    cSala?.["obfs-password"] === "obfspw" &&
+    !chainExit.some((p) => p.name.includes("ChainNoPw")),
+    JSON.stringify(cSala));
+  const chainSb = JSON.parse(await (await call(
+    `/chain?target=singbox&entry=${enc(ENTRY)}&exit=${enc(exitPool)}`))
+    .text());
+  const csNone = (chainSb.outbounds || [])
+    .find((o) => String(o.tag).includes("ChainNone"));
+  const csSala = (chainSb.outbounds || [])
+    .find((o) => String(o.tag).includes("ChainSala"));
+  check("obfs/chain singbox exit obfs=none clean with detour",
+    !!csNone && !("obfs" in csNone) && !!csNone.detour,
+    JSON.stringify(csNone));
+  check("obfs/chain singbox exit salamander kept",
+    csSala?.obfs?.type === "salamander" &&
+    csSala?.obfs?.password === "obfspw", JSON.stringify(csSala));
+
+  // Sole salamander-without-password node: explicit error, never a
+  // broken config.
+  const sole = await call(`/conv?target=clash&url=${enc(
+    "hysteria2://pw@sole.example.com:443?obfs=salamander#SoleNoPw")}`);
+  const soleBody = await sole.text();
+  check("obfs/sole salamander-no-password errors explicitly",
+    sole.status !== 200 || soleBody.includes("没有可用节点"),
+    `status ${sole.status}: ${soleBody.slice(0, 120)}`);
+}
+
+
 console.log(failures === 0
   ? "SMOKE OK — all assertions passed"
   : `SMOKE FAILED — ${failures} assertion(s) failed`);
