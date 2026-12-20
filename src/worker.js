@@ -742,7 +742,7 @@ function applyXhttpPolicy(nodes, target, opts) {
         xh.mode = "packet-up";
         // Packet-up appends the session id after the path, so a
         // query string or a /proxyip= segment in it breaks
-        // session routing (cmwkus, measured 2026-12-13): strip
+        // session routing (measured on a live deployment, 2026-12-13): strip
         // both, an empty remainder becomes "/".
         if (xh.path) {
           let p = String(xh.path).split("?")[0];
