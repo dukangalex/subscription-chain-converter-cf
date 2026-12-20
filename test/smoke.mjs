@@ -2291,6 +2291,46 @@ let code = null;
 }
 
 
+// ss2022 (SIP022): plain method:password userinfo, password kept.
+{
+  const K16 = "AAECAwQFBgcICQoLDA0ODw==";
+  const K32 = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=";
+  const cases = [
+    [`ss://2022-blake3-aes-128-gcm:${encodeURIComponent(K16)}@a.example.com:8388#SS2022A`,
+     "2022-blake3-aes-128-gcm", K16, "SS2022A"],
+    [`ss://2022-blake3-aes-256-gcm:${encodeURIComponent(K32)}@a.example.com:8388#SS2022B`,
+     "2022-blake3-aes-256-gcm", K32, "SS2022B"],
+    [`ss://2022-blake3-chacha20-poly1305:${encodeURIComponent(K32)}@a.example.com:8388#SS2022C`,
+     "2022-blake3-chacha20-poly1305", K32, "SS2022C"],
+    ["ss://aes-256-gcm:plainpw@a.example.com:8388#SSPlain",
+     "aes-256-gcm", "plainpw", "SSPlain"],
+  ];
+  for (const [link, cipher, pwd, name] of cases) {
+    const r = await call(`/conv?target=clash&url=${encodeURIComponent(link)}`);
+    const body = await r.text();
+    check(`ss2022/clash ${name} cipher+password kept`,
+      body.includes(`cipher: ${cipher}`) &&
+      body.includes(`password: ${pwd}`), body.slice(0, 200));
+    const r2 = await call(
+      `/conv?target=singbox&url=${encodeURIComponent(link)}`);
+    const ob = (JSON.parse(await r2.text()).outbounds || [])
+      .find((o) => o.tag === name);
+    check(`ss2022/singbox ${name} method+password kept`,
+      ob?.method === cipher && ob?.password === pwd,
+      JSON.stringify(ob));
+    const r3 = await call(
+      `/conv?target=v2ray&url=${encodeURIComponent(link)}`);
+    const out = Buffer.from((await r3.text()).trim(), "base64")
+      .toString("utf8");
+    check(`ss2022/v2ray ${name} link form`,
+      cipher.startsWith("2022-")
+        ? out.startsWith(`ss://${cipher}:`) &&
+          out.includes(encodeURIComponent(pwd))
+        : out.startsWith("ss://"), out);
+  }
+}
+
+
 console.log(failures === 0
   ? "SMOKE OK — all assertions passed"
   : `SMOKE FAILED — ${failures} assertion(s) failed`);
