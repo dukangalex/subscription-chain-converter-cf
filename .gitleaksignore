@@ -1,0 +1,33 @@
+# Known test-fixture / upstream-example fingerprints from full-history
+# gitleaks scan (2026-12-24). Registered per fingerprint; rules unchanged.
+095ba697abcae46da67a798724d9dfcf06403e10:test/smoke.mjs:uuid-credential:642
+152626fa2efd3881851b28fbf3a4190b19f563c2:test/smoke.mjs:uuid-credential:361
+152626fa2efd3881851b28fbf3a4190b19f563c2:test/smoke.mjs:uuid-credential:363
+152626fa2efd3881851b28fbf3a4190b19f563c2:test/smoke.mjs:uuid-credential:365
+152626fa2efd3881851b28fbf3a4190b19f563c2:test/smoke.mjs:uuid-credential:367
+17ea8acc739d8482fe34d0fa4f4ec4e6c4040257:test/smoke.mjs:uuid-credential:1835
+1b3b77e5a5a2e436e011e0b5e8a29ac1ae651267:test/smoke.mjs:uuid-credential:308
+1b3b77e5a5a2e436e011e0b5e8a29ac1ae651267:test/smoke.mjs:uuid-credential:312
+2d0696ce173efb444d14cef920efc6dab92acde4:test/smoke.mjs:generic-api-key:1216
+3790afce3633fd210e5e393bbf8b08e619946352:test/smoke.mjs:generic-api-key:1396
+3790afce3633fd210e5e393bbf8b08e619946352:test/smoke.mjs:uuid-credential:1416
+3c51361d82b2ce146b4cac7dbf5a1df4fda9b7f2:test/smoke.mjs:uuid-credential:99
+4752cad0004c466af0eee5b8d880d72de598cafc:test/smoke.mjs:uuid-credential:1316
+4c4c1596ba349c70ec5c9fea24f433e5d9e60643:test/smoke.mjs:generic-api-key:1365
+78c1f80b9c386ce14d935fab8162d47851be2917:test/smoke.mjs:uuid-credential:911
+7fa200eaf62c1d69517abc35924d193422fb7fce:test/native-formats.mjs:uuid-credential:26
+7fa200eaf62c1d69517abc35924d193422fb7fce:test/native-formats.mjs:uuid-credential:27
+7fa200eaf62c1d69517abc35924d193422fb7fce:test/native-formats.mjs:uuid-credential:28
+7fa200eaf62c1d69517abc35924d193422fb7fce:test/native-formats.mjs:uuid-credential:29
+7fa200eaf62c1d69517abc35924d193422fb7fce:test/native-formats.mjs:uuid-credential:71
+cfe3601c7b6160c3b94c9dbd3eef884b43151329:test/native-formats.mjs:generic-api-key:611
+cfe3601c7b6160c3b94c9dbd3eef884b43151329:test/smoke.mjs:uuid-credential:1647
+cfe3601c7b6160c3b94c9dbd3eef884b43151329:test/smoke.mjs:uuid-credential:1649
+cfe3601c7b6160c3b94c9dbd3eef884b43151329:test/smoke.mjs:uuid-credential:1651
+cfe3601c7b6160c3b94c9dbd3eef884b43151329:test/smoke.mjs:uuid-credential:1653
+cfe3601c7b6160c3b94c9dbd3eef884b43151329:test/smoke.mjs:uuid-credential:1655
+cfe3601c7b6160c3b94c9dbd3eef884b43151329:test/smoke.mjs:uuid-credential:1657
+cfe3601c7b6160c3b94c9dbd3eef884b43151329:test/smoke.mjs:uuid-credential:1683
+cfe3601c7b6160c3b94c9dbd3eef884b43151329:test/smoke.mjs:uuid-credential:1734
+cfe3601c7b6160c3b94c9dbd3eef884b43151329:test/smoke.mjs:uuid-credential:1736
+dc0209b1dd06bfb03d0db62ddd8b5564f8dcaba9:test/smoke.mjs:generic-api-key:1325
