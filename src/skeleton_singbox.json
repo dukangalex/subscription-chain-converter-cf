@@ -125,7 +125,8 @@
    "outbounds": [
     "REJECT"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "REJECT"
   },
   {
    "type": "selector",
@@ -146,7 +147,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",
@@ -156,7 +158,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",
@@ -188,7 +191,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",
@@ -198,7 +202,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",
@@ -208,7 +213,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",
@@ -218,7 +224,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",
@@ -239,7 +246,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",
@@ -249,7 +257,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",
@@ -259,7 +268,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",
@@ -269,7 +279,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",
@@ -279,7 +290,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",
@@ -289,7 +301,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",
@@ -299,7 +312,8 @@
     "自动选择",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   },
   {
    "type": "selector",
@@ -327,13 +341,13 @@
    "type": "selector",
    "tag": "远控工具",
    "outbounds": [
-    "REJECT",
-    "默认代理",
+    "直连",
     "direct",
-    "直连"
+    "默认代理",
+    "REJECT"
    ],
    "interrupt_exist_connections": false,
-   "default": "direct"
+   "default": "直连"
   },
   {
    "type": "selector",
@@ -344,9 +358,11 @@
     "🇨🇳 直连 | IPv4优先",
     "🇨🇳 直连 | IPv6优先",
     "🇨🇳 直连 | 仅IPv4",
-    "🇨🇳 直连 | 仅IPv6"
+    "🇨🇳 直连 | 仅IPv6",
+    "REJECT"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "direct"
   },
   {
    "type": "selector",
@@ -356,7 +372,8 @@
     "直连",
     "链式落地"
    ],
-   "interrupt_exist_connections": false
+   "interrupt_exist_connections": false,
+   "default": "默认代理"
   }
  ],
  "route": {
@@ -1124,7 +1141,8 @@
     "server": "2400:3200::1",
     "server_port": 53,
     "detour": "direct"
-   }  ],
+   }
+  ],
   "rules": [
    {
     "domain": [

@@ -4910,7 +4910,8 @@ var skeleton_singbox_default = {
       outbounds: [
         "REJECT"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "REJECT"
     },
     {
       type: "selector",
@@ -4931,7 +4932,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -4941,7 +4943,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -4973,7 +4976,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -4983,7 +4987,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -4993,7 +4998,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -5003,7 +5009,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -5024,7 +5031,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -5034,7 +5042,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -5044,7 +5053,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -5054,7 +5064,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -5064,7 +5075,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -5074,7 +5086,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -5084,7 +5097,8 @@ var skeleton_singbox_default = {
         "\u81EA\u52A8\u9009\u62E9",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     },
     {
       type: "selector",
@@ -5112,13 +5126,13 @@ var skeleton_singbox_default = {
       type: "selector",
       tag: "\u8FDC\u63A7\u5DE5\u5177",
       outbounds: [
-        "REJECT",
-        "\u9ED8\u8BA4\u4EE3\u7406",
+        "\u76F4\u8FDE",
         "direct",
-        "\u76F4\u8FDE"
+        "\u9ED8\u8BA4\u4EE3\u7406",
+        "REJECT"
       ],
       interrupt_exist_connections: false,
-      default: "direct"
+      default: "\u76F4\u8FDE"
     },
     {
       type: "selector",
@@ -5129,9 +5143,11 @@ var skeleton_singbox_default = {
         "\u{1F1E8}\u{1F1F3} \u76F4\u8FDE | IPv4\u4F18\u5148",
         "\u{1F1E8}\u{1F1F3} \u76F4\u8FDE | IPv6\u4F18\u5148",
         "\u{1F1E8}\u{1F1F3} \u76F4\u8FDE | \u4EC5IPv4",
-        "\u{1F1E8}\u{1F1F3} \u76F4\u8FDE | \u4EC5IPv6"
+        "\u{1F1E8}\u{1F1F3} \u76F4\u8FDE | \u4EC5IPv6",
+        "REJECT"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "direct"
     },
     {
       type: "selector",
@@ -5141,7 +5157,8 @@ var skeleton_singbox_default = {
         "\u76F4\u8FDE",
         "\u94FE\u5F0F\u843D\u5730"
       ],
-      interrupt_exist_connections: false
+      interrupt_exist_connections: false,
+      default: "\u9ED8\u8BA4\u4EE3\u7406"
     }
   ],
   route: {
@@ -7079,7 +7096,7 @@ footer a{color:#5eead4}
 <p class="note">\u751F\u6210\u7684\u94FE\u63A5\u53EF\u76F4\u63A5\u5F53\u8BA2\u9605\u5730\u5740\u586B\u8FDB\u5BA2\u6237\u7AEF\uFF0C\u6BCF\u6B21\u66F4\u65B0\u90FD\u4F1A\u91CD\u65B0\u6309\u5165\u53E3\u5230\u51FA\u53E3\u4E32\u597D\u3002\u77ED\u94FE\u91CC\u7684\u5B57\u6BCD\u4EE3\u8868\u683C\u5F0F\uFF1A/m/ Mihomo\u3001/s/ sing-box\u3001/v/ V2Ray\u3001/g/ Surge\u3001/l/ Loon\u3001/q/ Quantumult X\uFF0C\u540C\u4E00\u4E2A\u7801\u6539\u5B57\u6BCD\u5C31\u80FD\u5207\u6362\u683C\u5F0F\uFF0C\u4E0D\u7528\u91CD\u65B0\u751F\u6210\uFF1B/c/ \u662F\u81EA\u9002\u5E94\u94FE\u63A5\uFF1A\u6309\u6765\u53D6\u8BA2\u9605\u7684\u5BA2\u6237\u7AEF\u81EA\u52A8\u51FA\u5BF9\u5E94\u683C\u5F0F\uFF0C\u8BA4\u4E0D\u51FA\u65F6\u6309\u751F\u6210\u65F6\u9009\u7684\u683C\u5F0F\u51FA\u3002</p>
 </div>
 
-<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.47 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
+<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.48 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -7316,7 +7333,7 @@ function attemptC(force){
 // file with the one built into this page; prompt only when newer.
 // The result is cached for a day; dismissing hides that version.
 (function(){
-  var CURVER="1.1.47";
+  var CURVER="1.1.48";
   var REPO="https://github.com/dukangalex/subscription-chain-converter-cf";
   var KEY="conv_update_check";
   function ver(s){return String(s||"").trim().replace(/^v/,"").split(".").map(function(x){return parseInt(x,10)||0})}
@@ -7387,7 +7404,7 @@ function attemptC(force){
 </body>
 </html>
 `;
-var VERSION = "1.1.47";
+var VERSION = "1.1.48";
 var lastAutoFill = 0;
 var _enc = new TextEncoder();
 var _dec = new TextDecoder();

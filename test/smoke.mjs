@@ -459,10 +459,10 @@ let code = null;
     JSON.stringify(tags["漏网之鱼"]?.outbounds) === JSON.stringify(
       ["默认代理", "直连", "日本", "链式落地"]),
     JSON.stringify(tags["漏网之鱼"]?.outbounds));
-  check("chain sing-box remote = skeleton, direct default",
+  check("chain sing-box remote = skeleton, 直连 default",
     JSON.stringify(tags["远控工具"]?.outbounds) === JSON.stringify(
-      ["REJECT", "默认代理", "direct", "直连"]) &&
-    tags["远控工具"]?.default === "direct",
+      ["直连", "direct", "默认代理", "REJECT"]) &&
+    tags["远控工具"]?.default === "直连",
     JSON.stringify(tags["远控工具"]));
   check("chain sing-box auto pool is entry-side, skeleton params",
     JSON.stringify(tags["自动选择"]?.outbounds) === JSON.stringify(
@@ -821,10 +821,10 @@ let code = null;
     JSON.stringify(tags["漏网之鱼"]?.outbounds) === JSON.stringify(
       ["默认代理", "直连", "日本", "新加坡"]),
     JSON.stringify(tags["漏网之鱼"]?.outbounds));
-  check("plain sing-box remote = skeleton, direct default",
+  check("plain sing-box remote = skeleton, 直连 default",
     JSON.stringify(tags["远控工具"]?.outbounds) === JSON.stringify(
-      ["REJECT", "默认代理", "direct", "直连"]) &&
-    tags["远控工具"]?.default === "direct",
+      ["直连", "direct", "默认代理", "REJECT"]) &&
+    tags["远控工具"]?.default === "直连",
     JSON.stringify(tags["远控工具"]));
 }
 
@@ -1648,8 +1648,8 @@ let code = null;
   check("align sing-box no ip_version reject rule",
     !srules.some((r) => r.ip_version === 6 &&
       r.action === "reject"));
-  check("align sing-box chain remote direct default, no inject",
-    stags["远控工具"]?.default === "direct" &&
+  check("align sing-box chain remote 直连 default, no inject",
+    stags["远控工具"]?.default === "直连" &&
     !stags["远控工具"]?.outbounds?.includes("链式落地"),
     JSON.stringify(stags["远控工具"]));
   check("align sing-box entry carries no detour",
@@ -2327,6 +2327,56 @@ let code = null;
         ? out.startsWith(`ss://${cipher}:`) &&
           out.includes(encodeURIComponent(pwd))
         : out.startsWith("ss://"), out);
+  }
+}
+
+
+// sing-box selector defaults explicit (2026-12-26): every
+// selector names a default member; 直连 defaults to direct
+// (REJECT only as an explicit choice), 远控工具 to 直连,
+// AdBlock to REJECT, policy groups and 漏网之鱼 to 默认代理.
+{
+  const hk = "vless://11111111-1111-1111-1111-111111111111" +
+    "@example.com:443?encryption=none&security=tls" +
+    "&sni=example.com&type=ws&host=example.com&path=%2Fws" +
+    "#%F0%9F%87%AD%F0%9F%87%B0%20HongKong-01";
+  const us = "vless://22222222-2222-2222-2222-222222222222" +
+    "@example.org:443?encryption=none&security=tls" +
+    "&sni=example.org&type=ws&host=example.org&path=%2Fws" +
+    "#%F0%9F%87%BA%F0%9F%87%B8%20US-01";
+  const want = { "直连": "direct", "远控工具": "直连",
+    "AdBlock": "REJECT", "漏网之鱼": "默认代理",
+    "YouTube": "默认代理", "TikTok": "默认代理",
+    "香港": "香港-自动选择" };
+  for (const [label, path, mainDefault] of [
+    ["plain", `/conv?target=singbox&url=` +
+      encodeURIComponent(hk + "\n" + us), "自动选择"],
+    ["chain", `/chain?target=singbox&entry=` +
+      encodeURIComponent(hk) + "&exit=" +
+      encodeURIComponent(us), "链式落地"],
+  ]) {
+    const cfg = JSON.parse(await (await call(path)).text());
+    const sels = (cfg.outbounds || [])
+      .filter((o) => o.type === "selector");
+    check(`sb-default/${label} every selector explicit default`,
+      sels.length > 0 && sels.every((o) => o.default &&
+        (o.outbounds || []).includes(o.default)),
+      JSON.stringify(sels.filter((o) => !o.default)
+        .map((o) => o.tag)));
+    for (const [tag, def] of Object.entries(want)) {
+      const g = sels.find((o) => o.tag === tag);
+      check(`sb-default/${label} ${tag} defaults ${def}`,
+        g?.default === def, JSON.stringify(g));
+    }
+    const main = sels.find((o) => o.tag === "默认代理");
+    check(`sb-default/${label} 默认代理 defaults ${mainDefault}`,
+      main?.default === mainDefault, JSON.stringify(main));
+    const direct = sels.find((o) => o.tag === "直连");
+    check(`sb-default/${label} 直连 members direct first, ` +
+      "REJECT last choice",
+      direct?.outbounds?.[0] === "direct" &&
+      direct.outbounds.includes("REJECT"),
+      JSON.stringify(direct?.outbounds));
   }
 }
 
