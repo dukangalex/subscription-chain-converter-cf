@@ -161,6 +161,10 @@ Clash YAML 节点（如从 Mihomo 配置里复制出的一个 WireGuard 节点�
 | 协议 | Mihomo | sing-box | Surge | Loon | Quantumult X | V2Ray 链接 |
 |---|---|---|---|---|---|---|
 | Shadowsocks | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| SSR | ✓ | — | — | — | — | — |
+| SOCKS5 | ✓ | — | — | — | — | — |
+| Hysteria | ✓ | — | — | — | — | — |
+| NaiveProxy | ✓ | — | — | — | — | — |
 | VMess | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | VLESS | ✓ | ✓ | — | ✓ | ✓ | ✓ |
 | Trojan | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

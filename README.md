@@ -183,6 +183,10 @@ WireGuard node copied out of a Mihomo config), mixed freely.
 | Protocol | Mihomo | sing-box | Surge | Loon | Quantumult X | V2Ray links |
 |---|---|---|---|---|---|---|
 | Shadowsocks | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| SSR | ✓ | — | — | — | — | — |
+| SOCKS5 | ✓ | — | — | — | — | — |
+| Hysteria | ✓ | — | — | — | — | — |
+| NaiveProxy | ✓ | — | — | — | — | — |
 | VMess | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | VLESS | ✓ | ✓ | — | ✓ | ✓ | ✓ |
 | Trojan | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
