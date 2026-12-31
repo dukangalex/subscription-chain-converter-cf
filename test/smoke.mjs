@@ -390,6 +390,17 @@ let code = null;
     ["Claude", "AI", "EHentai", "TikTok", "Crypto"].every((n) =>
       byName[n]?.["default-selected"] === "默认代理"),
     JSON.stringify(byName["GitHub"]?.proxies));
+  check("chain clash every policy group defaults 默认代理, chain kept",
+    groups.filter((g) => g.name !== "默认代理" &&
+      (g.proxies || []).includes("默认代理") &&
+      (g.proxies || []).includes("链式落地"))
+      .every((g) => g.proxies[0] === "默认代理" &&
+        g["default-selected"] === "默认代理") &&
+    groups.filter((g) => (g.proxies || []).includes("链式落地") &&
+      (g.proxies || []).includes("默认代理")).length >= 20,
+    JSON.stringify(groups.filter((g) =>
+      (g.proxies || []).includes("链式落地"))
+      .map((g) => [g.name, g["default-selected"]])));
   check("chain clash has no manual/fallback/balance top groups",
     !byName["手动选择"] && !byName["故障转移"] &&
     !byName["负载均衡"] &&
@@ -451,6 +462,15 @@ let code = null;
       ["默认代理", "自动选择", "日本", "链式落地"]) &&
     tags["YouTube"]?.outbounds?.at(-1) === "链式落地",
     JSON.stringify(tags["YouTube"]?.outbounds));
+  check("chain sing-box every policy selector defaults 默认代理",
+    (sbDoc.outbounds || []).filter((o) => o.tag !== "默认代理" &&
+      (o.outbounds || []).includes("默认代理") &&
+      (o.outbounds || []).includes("链式落地"))
+      .every((o) => o.outbounds[0] === "默认代理" &&
+        o.default === "默认代理") &&
+    tags["漏网之鱼"]?.default === "默认代理" &&
+    tags["AdBlock"]?.default === "REJECT" &&
+    tags["直连"]?.default === "direct");
   check("chain sing-box has no manual/fallback/balance top groups",
     !tags["手动选择"] && !tags["故障转移"] && !tags["负载均衡"] &&
     (sbDoc.outbounds || []).every((o) => !(o.outbounds || []).some(

@@ -7019,7 +7019,7 @@ footer a{color:#5eead4}
 <div class="hero-badge">SUBSCRIPTION CONVERTER</div>
 <h1>\u8BA2\u9605\u8F6C\u6362</h1>
 <p class="sub">\u628A\u8282\u70B9\u3001\u8BA2\u9605\u8F6C\u6210\u5BA2\u6237\u7AEF\u80FD\u76F4\u63A5\u7528\u7684\u8BA2\u9605\u94FE\u63A5\uFF0C\u652F\u6301\u666E\u901A\u8F6C\u6362\u4E0E\u94FE\u5F0F\u4EE3\u7406\u3002</p>
-<p class="note" style="text-align:center">\u652F\u6301\u8F93\u5165\uFF1AShadowsocks\u3001VMess\u3001VLESS\u3001Trojan\u3001Hysteria2\u3001TUIC\u3001AnyTLS\u3001Snell\u3001GOST Relay\u3001HTTP(S) \u7AEF\u70B9\u3001WireGuard / WARP\uFF08.conf \u6216 wireguard:// \u94FE\u63A5\uFF09\u3001MASQUE\uFF08Mihomo YAML \u8282\u70B9\u6216 WARP MASQUE \u8D26\u53F7 JSON\uFF0C\u4EC5\u8F93\u51FA Mihomo\uFF09\uFF1B\u4E5F\u53EF\u6574\u5757\u7C98\u8D34 Clash YAML\u3001sing-box JSON\u3001base64 \u8BA2\u9605\u3002Quantumult X \u4E0D\u652F\u6301 WireGuard / MASQUE\u3002</p>
+<p class="note" style="text-align:center">\u652F\u6301\u8F93\u5165\uFF1AShadowsocks\u3001SSR\u3001VMess\u3001VLESS\u3001Trojan\u3001Hysteria\u3001Hysteria2\u3001TUIC\u3001AnyTLS\u3001Snell\u3001NaiveProxy\u3001SOCKS5\u3001GOST Relay\u3001HTTP(S) \u7AEF\u70B9\u3001WireGuard / WARP\uFF08.conf \u6216 wireguard:// \u94FE\u63A5\uFF09\u3001MASQUE\uFF08Mihomo YAML \u8282\u70B9\u6216 WARP MASQUE \u8D26\u53F7 JSON\uFF0C\u4EC5\u8F93\u51FA Mihomo\uFF09\uFF1B\u4E5F\u53EF\u6574\u5757\u7C98\u8D34 Clash YAML\u3001sing-box JSON\u3001base64 \u8BA2\u9605\u3002Quantumult X \u4E0D\u652F\u6301 WireGuard / MASQUE\u3002</p>
 </header>
 
 <div class="card">
@@ -7096,7 +7096,7 @@ footer a{color:#5eead4}
 <p class="note">\u751F\u6210\u7684\u94FE\u63A5\u53EF\u76F4\u63A5\u5F53\u8BA2\u9605\u5730\u5740\u586B\u8FDB\u5BA2\u6237\u7AEF\uFF0C\u6BCF\u6B21\u66F4\u65B0\u90FD\u4F1A\u91CD\u65B0\u6309\u5165\u53E3\u5230\u51FA\u53E3\u4E32\u597D\u3002\u77ED\u94FE\u91CC\u7684\u5B57\u6BCD\u4EE3\u8868\u683C\u5F0F\uFF1A/m/ Mihomo\u3001/s/ sing-box\u3001/v/ V2Ray\u3001/g/ Surge\u3001/l/ Loon\u3001/q/ Quantumult X\uFF0C\u540C\u4E00\u4E2A\u7801\u6539\u5B57\u6BCD\u5C31\u80FD\u5207\u6362\u683C\u5F0F\uFF0C\u4E0D\u7528\u91CD\u65B0\u751F\u6210\uFF1B/c/ \u662F\u81EA\u9002\u5E94\u94FE\u63A5\uFF1A\u6309\u6765\u53D6\u8BA2\u9605\u7684\u5BA2\u6237\u7AEF\u81EA\u52A8\u51FA\u5BF9\u5E94\u683C\u5F0F\uFF0C\u8BA4\u4E0D\u51FA\u65F6\u6309\u751F\u6210\u65F6\u9009\u7684\u683C\u5F0F\u51FA\u3002</p>
 </div>
 
-<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.48 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
+<footer>\u8FD0\u884C\u5728\u4F60\u81EA\u5DF1\u7684 Cloudflare \u8D26\u53F7\u4E0A\uFF08Workers + KV\uFF09\uFF0C\u8BA2\u9605\u5185\u5BB9\u53EA\u4FDD\u5B58\u5728\u4F60\u7684 KV \u4E2D\uFF0C\u4E0D\u7ECF\u8FC7\u4EFB\u4F55\u7B2C\u4E09\u65B9\u3002<br>v1.1.50 \xB7 \u4ED3\u5E93 <a href="https://github.com/dukangalex/subscription-chain-converter-cf" target="_blank" rel="noopener">GitHub</a> \xB7 \u9891\u9053 <a href="https://t.me/AngelaNexus" target="_blank" rel="noopener">Telegram @AngelaNexus</a></footer>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -7333,7 +7333,7 @@ function attemptC(force){
 // file with the one built into this page; prompt only when newer.
 // The result is cached for a day; dismissing hides that version.
 (function(){
-  var CURVER="1.1.48";
+  var CURVER="1.1.50";
   var REPO="https://github.com/dukangalex/subscription-chain-converter-cf";
   var KEY="conv_update_check";
   function ver(s){return String(s||"").trim().replace(/^v/,"").split(".").map(function(x){return parseInt(x,10)||0})}
@@ -7404,7 +7404,7 @@ function attemptC(force){
 </body>
 </html>
 `;
-var VERSION = "1.1.48";
+var VERSION = "1.1.50";
 var lastAutoFill = 0;
 var _enc = new TextEncoder();
 var _dec = new TextDecoder();
@@ -8070,6 +8070,45 @@ function parseUri(line) {
       }
       return node;
     }
+    if (scheme === "ssr") {
+      const payload = b64ToText(rest.split("#")[0]);
+      const qIdx = payload.indexOf("/?");
+      const main = qIdx >= 0 ? payload.slice(0, qIdx) : payload;
+      const parts = main.split(":");
+      if (parts.length < 6) return null;
+      const params = {};
+      if (qIdx >= 0) {
+        for (const kv of payload.slice(qIdx + 2).split("&")) {
+          const eq = kv.indexOf("=");
+          if (eq > 0) {
+            try {
+              params[kv.slice(0, eq)] = b64ToText(kv.slice(eq + 1));
+            } catch {
+            }
+          }
+        }
+      }
+      const dec = (v) => {
+        try {
+          return b64ToText(v);
+        } catch {
+          return v;
+        }
+      };
+      const node = {
+        name: params.remarks || "ssr",
+        type: "ssr",
+        server: parts[0],
+        port: intOr(parts[1], 8388),
+        protocol: parts[2],
+        cipher: parts[3],
+        obfs: parts[4],
+        password: dec(parts.slice(5).join(":"))
+      };
+      if (params.obfsparam) node["obfs-param"] = params.obfsparam;
+      if (params.protoparam) node["protocol-param"] = params.protoparam;
+      return node;
+    }
     const u = new URL(line);
     const host = (u.hostname || "").replace(/^\[(.*)\]$/, "$1") || null;
     const port = u.port ? Number(u.port) : null;
@@ -8316,6 +8355,44 @@ function parseUri(line) {
       if (ka > 0) node["persistent-keepalive"] = ka;
       return wgNormalize(node);
     }
+    if (scheme === "socks5" || scheme === "socks" || scheme === "socks5h") {
+      const node = { name, type: "socks5", server: host, port: port || 1080 };
+      if (user) node.username = user;
+      if (u.password) node.password = safeDecode(u.password);
+      if (q1(q, "udp") === "1" || q1(q, "udp") === "true") node.udp = true;
+      return node;
+    }
+    if (scheme === "hysteria") {
+      const node = { name, type: "hysteria", server: host, port: port || 443 };
+      const proto = q1(q, "protocol");
+      if (proto) node.protocol = proto;
+      const auth = q1(q, "auth") || user;
+      if (auth) node["auth-str"] = auth;
+      const peer = q1(q, "peer") || q1(q, "sni");
+      if (peer) node.sni = peer;
+      const ins = q1(q, "insecure");
+      if (ins === "1" || ins === "true") node["skip-cert-verify"] = true;
+      const up = intOr(q1(q, "upmbps") || q1(q, "up"), 0);
+      if (up > 0) node.up = up + " Mbps";
+      const down = intOr(q1(q, "downmbps") || q1(q, "down"), 0);
+      if (down > 0) node.down = down + " Mbps";
+      const obfs = q1(q, "obfsParam") || q1(q, "obfs");
+      if (obfs) node.obfs = obfs;
+      const alpn = q1(q, "alpn");
+      if (alpn) node.alpn = [alpn];
+      return node;
+    }
+    if (scheme === "naive") {
+      const node = { name, type: "naive", server: host, port: port || 443 };
+      if (user) node.username = user;
+      if (u.password) node.password = safeDecode(u.password);
+      const sni = q1(q, "sni");
+      if (sni) node.sni = sni;
+      const proto = q1(q, "protocol");
+      if (proto) node.protocol = proto;
+      if (q1(q, "udp") === "1" || q1(q, "udp") === "true") node.udp = true;
+      return node;
+    }
     if (scheme === "http" || scheme === "https") {
       if (!host || !port || u.pathname !== "" && u.pathname !== "/" || u.search) {
         return null;
@@ -8412,6 +8489,30 @@ function sbToNode(o) {
     node.type = "ss";
     node.cipher = o.method;
     node.password = o.password;
+  }
+  if (t === "socks") {
+    node.type = "socks5";
+    if (o.username) node.username = o.username;
+    if (o.password) node.password = o.password;
+  }
+  if (t === "http" || t === "naive") {
+    if (o.username) node.username = o.username;
+    if (o.password) node.password = o.password;
+  }
+  if (t === "shadowtls") {
+    if (o.version) node.version = o.version;
+    if (o.password) node.password = o.password;
+  }
+  if (t === "hysteria") {
+    if (o.auth_str) node["auth-str"] = o.auth_str;
+    if (o.up_mbps) node.up = o.up_mbps + " Mbps";
+    if (o.down_mbps) node.down = o.down_mbps + " Mbps";
+    if (o.obfs) node.obfs = o.obfs;
+  }
+  if (t === "ssh") {
+    if (o.user) node.username = o.user;
+    if (o.password) node.password = o.password;
+    if (o.private_key) node["private-key"] = o.private_key;
   }
   if (t === "tuic") {
     node.password = o.password;
@@ -9816,13 +9917,6 @@ function sbLeafFix(o) {
   if (o.name && o.name !== o.tag) delete o.name;
   return o;
 }
-var CHAIN_POLICY_GROUPS = [
-  "Claude",
-  "AI",
-  "EHentai",
-  "TikTok",
-  "Crypto"
-];
 function fixDefaultSelected(groups) {
   for (const g of groups || []) {
     if (!isObj(g) || !g["default-selected"] || !Array.isArray(g.proxies)) continue;
@@ -9930,7 +10024,11 @@ function ownClashChain(eprox, xprox, origin) {
   sk.proxies = [...entries, ...exits, ...specials];
   for (const g of sk["proxy-groups"] || []) {
     g.proxies = fillMembers(g.proxies, en, xn);
-    if (CHAIN_POLICY_GROUPS.includes(g.name)) {
+    if (g.name !== "\u9ED8\u8BA4\u4EE3\u7406" && Array.isArray(g.proxies) && g.proxies.includes("\u9ED8\u8BA4\u4EE3\u7406") && g.proxies.includes(EXIT_AUTO)) {
+      g.proxies = [
+        "\u9ED8\u8BA4\u4EE3\u7406",
+        ...g.proxies.filter((m) => m !== "\u9ED8\u8BA4\u4EE3\u7406")
+      ];
       g["default-selected"] = "\u9ED8\u8BA4\u4EE3\u7406";
     }
   }
@@ -10201,7 +10299,11 @@ function markChainGroupsClash(cfg) {
         ...g.proxies.filter((m) => m !== EXIT_AUTO)
       ];
     }
-    if (CHAIN_POLICY_GROUPS.includes(g.name)) {
+    if (g.name !== "\u9ED8\u8BA4\u4EE3\u7406" && Array.isArray(g.proxies) && g.proxies.includes("\u9ED8\u8BA4\u4EE3\u7406") && g.proxies.includes(EXIT_AUTO)) {
+      g.proxies = [
+        "\u9ED8\u8BA4\u4EE3\u7406",
+        ...g.proxies.filter((m) => m !== "\u9ED8\u8BA4\u4EE3\u7406")
+      ];
       g["default-selected"] = "\u9ED8\u8BA4\u4EE3\u7406";
     }
   }
@@ -10238,7 +10340,11 @@ function markChainGroupsSingbox(cfg) {
       ];
       o.default = EXIT_AUTO;
     }
-    if (["ClaudeAI", "AI", "EHentai", "TikTok", "Crypto"].includes(o.tag) && Array.isArray(o.outbounds) && o.outbounds.includes("\u9ED8\u8BA4\u4EE3\u7406")) {
+    if (o.tag !== "\u9ED8\u8BA4\u4EE3\u7406" && Array.isArray(o.outbounds) && o.outbounds.includes("\u9ED8\u8BA4\u4EE3\u7406") && o.outbounds.includes(EXIT_AUTO)) {
+      o.outbounds = [
+        "\u9ED8\u8BA4\u4EE3\u7406",
+        ...o.outbounds.filter((m) => m !== "\u9ED8\u8BA4\u4EE3\u7406")
+      ];
       o.default = "\u9ED8\u8BA4\u4EE3\u7406";
     }
   }
